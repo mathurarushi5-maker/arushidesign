@@ -415,7 +415,7 @@ def index():
     {email}
     <div class="social">{socials()}</div>
     <div class="sticker c2" data-drag data-pop><span>let's<br>talk!</span></div>
-    <div class="sticker c3" data-drag data-pop aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 5L17.5 10.5L12.5 12.5L10.5 17.5Z" fill="#6b4eff" stroke="#6b4eff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+    <div class="sticker c3" data-drag data-pop aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 5L17.5 10.5L12.5 12.5L10.5 17.5Z" fill="#6b4eff" stroke="#6b4eff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><svg class="ckflower" viewBox="0 0 100 100" stroke="#33271c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M50 96V54" fill="none"/><path d="M50 82c-14-1-21-9-23-17 12 0 21 6 23 17z" fill="#7a9556"/><g fill="#e8a3b4"><circle cx="50" cy="24" r="16"/><circle cx="29" cy="38" r="14"/><circle cx="71" cy="38" r="14"/><circle cx="36" cy="58" r="13"/><circle cx="64" cy="58" r="13"/></g><circle cx="50" cy="42" r="10" fill="#f2c14e"/></svg></div>
   </section>
 </main>
 <footer><span>© {2026} Arushi</span><span>Designed &amp; built by hand</span></footer>
@@ -683,14 +683,14 @@ def screen_links(links):
 def lab_page(v2=False):
     g = json.load(open(f"{ROOT}/content/lab.json", encoding="utf-8"))
     gj = json.dumps(g["items"], ensure_ascii=False).replace("</", "<\\/")
-    return head("Lab — Arushi", g["intro"]).replace("</head>", f'<link rel="stylesheet" href="/assets/css/lab2.css?v={ASSET_V}">\n</head>') + f"""
+    return head("AI Garden — Arushi", g["intro"]).replace("</head>", f'<link rel="stylesheet" href="/assets/css/lab2.css?v={ASSET_V}">\n</head>') + f"""
 <body>
 <div class="grain"></div>
 {nav('life')}
 <main class="li">
   <div class="li-top"><a class="li-back" href="/#life">← Beyond the portfolio</a></div>
-  <h1>My Lab</h1>
-  <p class="li-sub">A corkboard of AI side projects, half-finished ideas and happy accidents. Prompts, prototypes and the occasional face-plant, all in one place.</p>
+  <h1>My AI Garden</h1>
+  <p class="li-sub">A little garden of AI side projects: finished blooms, seedlings still growing and ideas waiting to be planted. Prompts, prototypes and the occasional face-plant.</p>
   <div id="views"></div>
   <span class="sample">Entries marked “Sample …” are placeholders until I add real experiments.</span>
 </main>
