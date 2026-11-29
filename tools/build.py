@@ -400,6 +400,7 @@ def index():
       <ul class="exp" data-v="path">{exp}
       </ul></div>
       <script src="/assets/js/journey-v.js?v={ASSET_V}" defer></script>
+      <script src="/assets/js/journey-alt.js?v={ASSET_V}" defer></script>
     </div>
     <div class="sticker a1" data-drag><span>ex-bank<br>teller</span></div>
     <div class="sticker a4" data-drag><span>now:<br>designer</span></div>

@@ -203,3 +203,15 @@ if (themer) {
 
 if (document.documentElement.classList.contains("embed"))
   addEventListener("click", (e) => { if (!e.target.closest(".rl-card,.pm-desk,.pop-x,.es-stage")) parent.postMessage({popClose: 1}, "*"); });
+
+;(function(){
+  // nav logo turns with scroll progress and leans toward the cursor
+  var d=document.querySelector('.pill .dot');if(!d)return;
+  var mx=0,my=0,t=0;
+  function u(){var h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-innerHeight);
+    d.style.setProperty('--lr',(p*360)+'deg');d.style.setProperty('--lx',mx+'px');d.style.setProperty('--ly',my+'px');t=0}
+  addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});
+  addEventListener('mousemove',function(e){var r=d.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),k=Math.min(1,Math.hypot(dx,dy)/300)||0.001,m=Math.hypot(dx,dy)||1;
+    mx=dx/m*2.5*(1-k*.4);my=dy/m*2.5*(1-k*.4);if(!t)t=requestAnimationFrame(u)});
+  u();
+})();
