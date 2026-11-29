@@ -146,6 +146,19 @@
       }, back));
     });
     leaves = L;
+    const JP = window.JA_PLANTS;
+    if (JP) {
+      if (!document.getElementById("jpet")) document.body.insertAdjacentHTML("afterbegin", JP.defs);
+      const sp = (cls, i) => '<svg class="pm-fl ' + cls + '" viewBox="10 0 110 175" aria-hidden="true">' + JP.draw(i) + "</svg>";
+      const seq = [0, 2, 5, 7, 1, 3];
+      L.forEach((lf, n) => {
+        if (n === 0) lf.querySelector(".bk-front").insertAdjacentHTML("beforeend", sp("pm-c1", 0) + sp("pm-c2", 1) + '<svg class="pm-bf" viewBox="0 0 70 60" aria-hidden="true"><g class="bw bwl"><path d="M35 28C24 8 6 6 4 18c-2 12 12 16 31 12z" fill="#d9ccf0" stroke="#33271c" stroke-width="2" stroke-linejoin="round"/><path d="M35 32C22 34 10 44 16 52c6 6 18-2 19-20z" fill="#f4b3a3" stroke="#33271c" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="19" r="3.5" fill="#fbf3df"/></g><g class="bw bwr"><path d="M35 28C46 8 64 6 66 18c2 12-12 16-31 12z" fill="#d9ccf0" stroke="#33271c" stroke-width="2" stroke-linejoin="round"/><path d="M35 32C48 34 60 44 54 52c-6 6-18-2-19-20z" fill="#f4b3a3" stroke="#33271c" stroke-width="2" stroke-linejoin="round"/><circle cx="54" cy="19" r="3.5" fill="#fbf3df"/></g><rect x="32.5" y="18" width="5" height="32" rx="2.5" fill="#33271c"/><path d="M34 19Q30 8 24 6M36 19Q40 8 46 6" fill="none" stroke="#33271c" stroke-width="1.8" stroke-linecap="round"/></svg>');
+        else lf.querySelector(".bk-front").insertAdjacentHTML("beforeend", sp("pm-s1", seq[n % 6]));
+        const bk = lf.querySelector(".bk-back");
+        if (n > 0) bk.insertAdjacentHTML("beforeend", sp("pm-s2", seq[(n + 3) % 6]));
+      });
+      bookEl.insertAdjacentHTML("beforeend", '<svg class="pm-mark" viewBox="0 0 60 130" aria-hidden="true"><path d="M22 0H38V86L30 78L22 86Z" fill="#c0623f" stroke="#33271c" stroke-width="2" stroke-linejoin="round"/><path d="M27 0V76" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><g transform="translate(0 6)">' + JP.cosmos(30, 98, 18) + "</g></svg>");
+    }
     L.forEach((x) => bookEl.appendChild(x));
     wrap.appendChild(bookEl);
     desk.appendChild(wrap);
