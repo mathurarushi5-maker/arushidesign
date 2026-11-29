@@ -215,3 +215,16 @@ if (document.documentElement.classList.contains("embed"))
     mx=dx/m*2.5*(1-k*.4);my=dy/m*2.5*(1-k*.4);if(!t)t=requestAnimationFrame(u)});
   u();
 })();
+
+// cottage: petals puff out where you click
+addEventListener("pointerdown", (e) => {
+  if (document.documentElement.dataset.theme !== "cottage" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const C = ["#fbf3e0", "#f4a6bd", "#f5e2a0", "#cfdcb8"];
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * 6.283 + Math.random() * .5, d = 26 + Math.random() * 22, p = document.createElement("i");
+    p.className = "cpetal";
+    p.style.cssText = `left:${e.clientX - 5}px;top:${e.clientY - 7}px;background:${C[i % 4]};--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d + 14}px;--r:${Math.random() * 360}deg`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 850);
+  }
+});

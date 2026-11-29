@@ -1,0 +1,63 @@
+/* Cottage potting bench for "Beyond the portfolio" */
+.cv-pot,.cv-can,.cv-trowel,.cv-br,.cv-vine,.cv-hang{display:none}
+
+/* shared Cottage palette */
+html[data-theme="cottage"]{--cream:#f6efde;--ink:#33271c}
+html[data-theme="cottage"] .tr-sec{color:#33271c;position:relative}
+html[data-theme="cottage"] .tr-head h2,html[data-theme="cottage"] .tr-lede{color:#33271c}
+html[data-theme="cottage"] .tr-eyebrow{color:#c0623f}
+html[data-theme="cottage"] .tr-lime{background:#cfdcb8;color:#33271c}
+html[data-theme="cottage"] .tr-salmon{background:#f0c9cf;color:#33271c}
+html[data-theme="cottage"] .tr-white{background:#f5e2a0;color:#33271c}
+html[data-theme="cottage"] .tr-blue{background:#c0623f;color:#fbf3e0}
+html[data-theme="cottage"] .tr-card h3{color:#8c2f4b}
+html[data-theme="cottage"] .tr-blue h3{color:#f5e2a0}
+html[data-theme="cottage"] .otc-open,html[data-theme="cottage"] .tr-card .otc-open{color:#8c2f4b}
+html[data-theme="cottage"] .tr-blue .otc-open{color:#f5e2a0}
+html[data-theme="cottage"] .tr-icon svg [stroke="#16150f"]{stroke:#4a3524}
+html[data-theme="cottage"] .tr-focus,html[data-theme="cottage"] .tr-char:focus-visible{outline-color:#c0623f}
+html[data-theme="cottage"] .tr-bubble{border-color:#4a3524;background:#fbf3e0}
+html[data-theme="cottage"] .tr-bb button{background:#c0623f;border-color:#4a3524}
+html[data-theme="cottage"] .tr-bb .tr-ghost{background:transparent;color:#33271c}
+html[data-theme="cottage"] .tr-cards,html[data-theme="cottage"] .tr-head,html[data-theme="cottage"] .tr-lede{position:relative;z-index:2}
+
+/* ---------- B. potting bench ---------- */
+html[data-theme="cottage"]:not(.inroom) .tr-sec{background:repeating-linear-gradient(90deg,transparent 0 118px,#8a5a2e22 118px 120px),#ecdcbc}
+html[data-theme="cottage"] .tr-cell{padding-bottom:26px}
+html[data-theme="cottage"] .tr-card{position:relative;z-index:1}
+html[data-theme="cottage"] #trSlot .cv-pot,.cv-can,.cv-trowel,.cv-br,.cv-vine,.cv-hang{display:none}
+
+
+/* chalkboard label */
+html[data-theme="cottage"] .tr-eyebrow{position:relative;color:#f4f1e4;font-size:clamp(22px,2.3vw,34px);padding:4px 22px 9px;border:6px solid #a8743f;border-radius:6px;transform:rotate(-1.5deg);text-shadow:0 0 2px #fff9,1px 1px 0 #0003;
+ background:radial-gradient(ellipse 70% 50% at 30% 30%,#ffffff14,transparent 70%),radial-gradient(ellipse 60% 40% at 80% 80%,#ffffff10,transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='140' height='80' filter='url(%23n)'/%3E%3C/svg%3E"),#3b4a40;
+ box-shadow:inset 0 0 14px #0006,inset 0 0 0 2px #00000030,3px 5px 0 #00000030}
+html[data-theme="cottage"] .tr-eyebrow::before{content:"";position:absolute;left:14px;right:14px;bottom:-6px;height:4px;background:#d8cfbd;border-radius:2px;opacity:.85}
+html[data-theme="cottage"] .tr-eyebrow::after{content:"";position:absolute;right:22px;bottom:-14px;width:16px;height:5px;border-radius:2px;background:#f4f1e4;box-shadow:-24px 2px 0 -1px #f0c9cf}
+
+/* wooden crate cards */
+html[data-theme="cottage"] .tr-card{border:6px solid #a8743f;border-radius:10px!important;box-shadow:inset 0 0 0 2px #6a4528,0 0 0 2px #6a4528,0 6px 0 #6a4528,0 10px 12px #00000028}
+html[data-theme="cottage"] .tr-card::before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:4px;
+ background:radial-gradient(circle at 10px 10px,#d9d2c4 0 2.4px,#6a4528 3px 3.6px,transparent 4px),radial-gradient(circle at calc(100% - 10px) 10px,#d9d2c4 0 2.4px,#6a4528 3px 3.6px,transparent 4px),radial-gradient(circle at 10px calc(100% - 10px),#d9d2c4 0 2.4px,#6a4528 3px 3.6px,transparent 4px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#d9d2c4 0 2.4px,#6a4528 3px 3.6px,transparent 4px)}
+
+/* shelf with brackets and grain */
+html[data-theme="cottage"] .tr-cell{padding-bottom:28px}
+html[data-theme="cottage"] .tr-cell::after{content:"";position:absolute;left:-12px;right:-12px;bottom:0;height:24px;z-index:0;border:3px solid #6a4528;border-radius:4px;box-shadow:0 8px 10px #0003;
+ background:radial-gradient(ellipse 9px 4px at 22% 62%,#6a452855 60%,transparent 64%),radial-gradient(ellipse 12px 4px at 71% 48%,#6a452850 60%,transparent 64%),repeating-linear-gradient(90deg,transparent 0 79px,#4a2f1a55 79px 81px),repeating-linear-gradient(180deg,transparent 0 5px,#6a45281c 5px 6px),linear-gradient(#e2b87e 0 6px,#bf8d56 6px 100%)}
+html[data-theme="cottage"] .tr-cell .cv-br{display:block;position:absolute;bottom:-34px;width:34px;height:34px;z-index:0;background:linear-gradient(#b98550,#a8743f);border-left:3px solid #6a4528;clip-path:polygon(0 0,100% 0,0 100%)}
+html[data-theme="cottage"] .tr-cell .cv-br.l{left:6%}
+html[data-theme="cottage"] .tr-cell .cv-br.r{right:6%;transform:scaleX(-1)}
+
+/* shelf objects */
+html[data-theme="cottage"] .tr-cell .cv-pot{display:block;position:absolute;right:-4px;bottom:22px;width:78px;z-index:3;pointer-events:none;filter:drop-shadow(1px 2px 0 #0002)}
+html[data-theme="cottage"] .tr-cell .cv-can{display:block;position:absolute;right:34px;bottom:24px;width:88px;z-index:3;pointer-events:none}
+html[data-theme="cottage"] .tr-cell .cv-trowel{display:block;position:absolute;right:4px;bottom:22px;width:30px;z-index:3;pointer-events:none;transform:rotate(14deg);transform-origin:bottom center}
+
+/* hanging vine + pots */
+html[data-theme="cottage"] .cv-vine{display:block;position:absolute;left:0;top:0;width:100%;height:74px;z-index:1;pointer-events:none}
+html[data-theme="cottage"] .cv-hang{display:block;overflow:visible;position:absolute;top:0;width:78px;z-index:1;pointer-events:none;transform-origin:50% 0;animation:cvsway 5s ease-in-out infinite alternate}
+html[data-theme="cottage"] .cv-hang.a{left:74%}
+html[data-theme="cottage"] .cv-hang.b{left:81%;animation-delay:-2s}
+@keyframes cvsway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){html[data-theme="cottage"] .cv-hang{animation:none}}
+@media (max-width:900px){html[data-theme="cottage"] .cv-hang{display:none}}

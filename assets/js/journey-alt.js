@@ -46,6 +46,21 @@
     () => FLW(corn, [[34, 100, 14], [62, 62, 16], [90, 96, 13], [76, 124, 10]], fine) + corn(48, 132, 8),
     () => FLW(cosmos, [[36, 98, 15], [66, 58, 18], [94, 92, 14]], fine) + cosmos(20, 130, 9),
   ];
+  window.JA_PLANTS = { defs: DEFS, draw: (i) => PLANTS[i % PLANTS.length](), lf, daisy, cosmos, tulip };
+  const cg = document.getElementById("contact");
+  if (cg) {
+    if (!document.getElementById("jpet")) document.body.insertAdjacentHTML("afterbegin", DEFS);
+    const order = [3, 0, 5, 2, 7, 6, 1, 4, 0, 3, 7, 2, 5, 6, 4, 1, 3, 0, 7, 5, 2, 6];
+    const grassBand = () => { let r = 7, o = ""; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647; const C = ["#5d8a40", "#6c9a4a", "#7ea85a", "#8fb868", "#4c7a34"]; for (let x = -10; x < 1450; x += 7 + rnd() * 9) { const h = 16 + rnd() * 34, l = (rnd() - .5) * 26, w = 3 + rnd() * 2.5, c = C[(rnd() * C.length) | 0]; o += `<path d="M${x.toFixed(1)} 60Q${(x + l * .3).toFixed(1)} ${(60 - h * .55).toFixed(1)} ${(x + l).toFixed(1)} ${(60 - h).toFixed(1)}Q${(x + l * .5 + w).toFixed(1)} ${(60 - h * .5).toFixed(1)} ${(x + w).toFixed(1)} 60Z" fill="${c}" stroke="#3f6a2a" stroke-width=".5"/>`; } return `<svg class="cg-grass" viewBox="0 0 1440 60" preserveAspectRatio="none">${o}</svg>`; };
+    const mk = (back) => order.map((k, n) => { const i = back ? order[(n + 5) % order.length] : k; const h = back ? 120 + ((n * 37) % 50) : 170 + ((n * 53) % 90); return `<svg viewBox="0 0 130 175" preserveAspectRatio="xMidYMax meet" style="height:${h}px;margin-left:${back ? -34 : -26}px">${PLANTS[i % PLANTS.length]()}</svg>`; }).join("");
+    cg.insertAdjacentHTML("beforeend", `<div class="cg" aria-hidden="true"><div class="cg-row cg-back">${mk(true)}</div><div class="cg-row cg-front">${mk(false)}</div>${grassBand()}<i class="cg-soil"></i></div>`);
+  }
+  document.querySelectorAll(".ckflower").forEach((el) => {
+    if (!document.getElementById("jpet")) document.body.insertAdjacentHTML("afterbegin", DEFS);
+    el.setAttribute("viewBox", "10 0 110 175");
+    ["stroke", "stroke-width", "stroke-linejoin", "stroke-linecap"].forEach((a) => el.removeAttribute(a));
+    el.innerHTML = PLANTS[+el.dataset.plant || 7]();
+  });
   const plant = (i) => `<svg viewBox="0 0 130 175" preserveAspectRatio="xMidYMax meet" style="height:${222 - i * 8}px">${PLANTS[i % PLANTS.length]()}</svg>`;
   const SOIL = '<svg class="ja-soilsvg" viewBox="0 0 190 44" preserveAspectRatio="none"><defs><linearGradient id="jsl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b5535"/><stop offset=".55" stop-color="#5d3d25"/><stop offset="1" stop-color="#3f2916"/></linearGradient></defs><path d="M4 34Q2 20 22 14Q40 8 62 11Q80 4 100 8Q124 5 146 11Q172 12 184 22Q190 32 180 38Q150 44 95 44Q40 44 12 40Q5 38 4 34Z" fill="url(#jsl)" stroke="#33200f" stroke-width="1.5"/><path d="M20 17Q40 10 62 13Q80 7 100 10Q124 7 146 13Q170 14 180 22" fill="none" stroke="#9a7048" stroke-width="1.6" stroke-linecap="round" opacity=".7"/><g fill="#8a6540" opacity=".9"><ellipse cx="34" cy="22" rx="4" ry="2.4"/><ellipse cx="72" cy="19" rx="3" ry="2"/><ellipse cx="118" cy="20" rx="4.5" ry="2.5"/><ellipse cx="158" cy="24" rx="3.5" ry="2"/><ellipse cx="94" cy="30" rx="3" ry="1.8"/><ellipse cx="50" cy="32" rx="2.6" ry="1.6"/><ellipse cx="140" cy="33" rx="3" ry="1.8"/></g><g fill="#2e1d0e" opacity=".6"><ellipse cx="56" cy="26" rx="3.4" ry="2"/><ellipse cx="104" cy="27" rx="4" ry="2.2"/><ellipse cx="132" cy="28" rx="2.6" ry="1.6"/><ellipse cx="22" cy="30" rx="2.4" ry="1.5"/><ellipse cx="170" cy="30" rx="3" ry="1.7"/></g><g fill="#b8b0a0" stroke="#8a826f" stroke-width=".7"><ellipse cx="28" cy="26" rx="3.6" ry="2.4"/><ellipse cx="150" cy="18" rx="3" ry="2"/><ellipse cx="86" cy="24" rx="2.4" ry="1.6"/></g></svg>';
   const blade = (x, h, l, w, c) => `<path d="M${x} 0Q${x + l * .3} ${-h * .55} ${x + l} ${-h}Q${x + l * .5 + w} ${-h * .5} ${x + w} 0Z" fill="${c}" stroke="#4a6b30" stroke-width=".6"/>`;
