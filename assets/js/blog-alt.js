@@ -22,7 +22,7 @@
   const V = {
     journal(P) {
       const ent = (p, i) => `<a class="bj-e" href="${p.href}"><span class="bj-d">${esc(p.date)}</span><span class="bj-t">${esc(p.title)}</span><span class="bj-fl"><svg viewBox="20 40 90 135">${plant(PL[i % 5])}</svg></span></a>`;
-      return `<div class="bj-book"><div class="bj-pg l"><h4>Notes from the garden</h4>${P.slice(0, 3).map(ent).join("")}</div><div class="bj-pg r">${P.slice(3).map((p, k) => ent(p, k + 3)).join("")}<span class="bj-more">more pages &rarr;</span></div></div>`;
+      return `<div class="bj-book"><div class="bj-pg l"><h4>Notes from my garden</h4>${P.slice(0, 3).map(ent).join("")}</div><div class="bj-pg r">${P.slice(3).map((p, k) => ent(p, k + 3)).join("")}<span class="bj-more">more pages &rarr;</span></div></div>`;
     },
   };
   function set(k) {

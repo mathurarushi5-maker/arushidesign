@@ -78,28 +78,21 @@
     layer.style.display = on ? "block" : "none";
     if (on) {
       if (hasSecs) {
-        buddy.el.style.display = "";
-        const a = anchorFor();
-        const dx = a.x - buddy.x, dy = a.y - buddy.y, dist = Math.hypot(dx, dy);
-        if (dist > 10 || !a.perch) {
-          buddy.perched = false;
-          const sp = Math.min(420, 60 + dist * 2.2);
-          const k = Math.min(1, dt * 3);
-          buddy.vx += (dx / (dist || 1) * sp - buddy.vx) * k;
-          buddy.vy += (dy / (dist || 1) * sp - buddy.vy) * k;
-          buddy.ph += dt;
-          buddy.x += buddy.vx * dt;
-          buddy.y += buddy.vy * dt + Math.sin(buddy.ph * 4) * 14 * dt * 2;
-          if (Math.abs(buddy.vx) > 8) buddy.face += ((buddy.vx > 0 ? 1 : -1) - buddy.face) * Math.min(1, dt * 10);
-          place(buddy, Math.max(-25, Math.min(25, buddy.vy * .06)) * buddy.face);
-          bflap(buddy, -50 + 45 * Math.sin(now * .026));
-        } else {
-          buddy.perched = true;
-          buddy.x += dx * Math.min(1, dt * 6);
-          buddy.y += dy * Math.min(1, dt * 6);
-          buddy.vx = buddy.vy = 0;
-          place(buddy, 0);
-          bflap(buddy, -6 - 24 * Math.pow(Math.max(0, Math.sin(now * .0015)), 3));
+        const h = secs[0].s.querySelector(secs[0].a);
+        const rg = document.createRange();
+        rg.selectNodeContents(h);
+        const r = rg.getClientRects()[0];
+        buddy.el.style.display = r ? "" : "none";
+        if (r) {
+          buddy.x = r.left + r.width * secs[0].f - 29;
+          buddy.y = r.top - 38;
+          buddy.face = 1;
+          const t = (now % 7000) / 1300;
+          const on = t < 1 ? Math.sin(t * Math.PI) : 0;
+          buddy.y += on * Math.sin(now * .006) * 3 - on * 4;
+          buddy.x += on * Math.sin(now * .004) * 4;
+          place(buddy, on * Math.sin(now * .005) * 6);
+          bflap(buddy, -22 + on * 30 * Math.sin(now * .03));
         }
       } else buddy.el.style.display = "none";
 
