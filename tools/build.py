@@ -45,7 +45,8 @@ def head(title, desc, og_image=None):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 {og}
-<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add("embed");try{{var t=localStorage.getItem("theme");if(t&&["midnight","sunset","cottage"].indexOf(t)>-1)document.documentElement.dataset.theme=t}}catch(e){{}}</script>
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add("embed");try{{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=(t==="sunset"||t==="cottage")?t:"cottage"}}catch(e){{document.documentElement.dataset.theme="cottage"}}</script>
+<script src="/assets/js/petals.js?v={ASSET_V}"></script>
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 {FONTS}
 <link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
@@ -62,14 +63,12 @@ def nav(active=""):
   {a('/#work', 'Work', 'work')}
   {a('/#about', 'Journey', 'about')}
   {a('/#life', 'Off the clock', 'life')}
-  {a('/#blog', 'Blog', 'blog')}
+  {a('/#blog', 'Research &amp; writing', 'blog')}
   {a('/#contact', 'Contact', 'contact')}
 </nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
 <div class="themer" data-themer role="group" aria-label="Pick your vibe">
   <span class="themer-label">pick your vibe</span>
-  <button data-set-theme="cream" aria-label="Cream theme" data-name="Cream" style="--a:#fdf1f1;--b:#6b4eff"></button>
-  <button data-set-theme="midnight" aria-label="Midnight theme" data-name="Midnight" style="--a:#14131c;--b:#7c85ff"></button>
   <button data-set-theme="sunset" aria-label="Sunset theme" data-name="Sunset" style="--a:#fff1e6;--b:#e4442b"></button>
   <button data-set-theme="cottage" aria-label="Cottage theme" data-name="Cottage" style="--a:#f6efde;--b:#c0623f"></button>
 </div>"""
@@ -183,14 +182,14 @@ def md_html(src):
 def blog_section():
     allp = load_posts()
     posts = "".join(
-        f'<a class="post reveal" href="/blog/{b["slug"]}/">'
+        f'<a class="post reveal" href="/writing/{b["slug"]}/">'
         f'<h3 title="{e(b["title"])}">{e(short(b["title"]))}</h3><span class="tag">{b["d"].strftime("%b %Y")}</span>'
         f'<svg class="art" viewBox="0 0 120 100" fill="none" stroke="#16150f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{BLOG_ART[i % len(BLOG_ART)]}</svg></a>'
         for i, b in enumerate(allp[:HOME_POSTS])
     )
-    more = '<a class="blog-all" href="/blog/">All posts &rarr;</a>' if len(allp) > HOME_POSTS else ""
+    more = '<a class="blog-all" href="/writing/">All posts &rarr;</a>' if len(allp) > HOME_POSTS else ""
     return f"""<section id="blog" class="section blog">
-    <div class="sec-head reveal"><h2>Blog &amp; <em>writing</em></h2><span class="note n2">on design, fintech &amp; AI</span></div>
+    <div class="sec-head reveal"><h2>Research &amp; <em>writing</em></h2><span class="note n2">on design &amp; AI</span></div>
     <div class="posts">{posts}</div>
     {more}
     <script src="/assets/js/blog-alt.js?v={ASSET_V}" defer></script>
@@ -216,13 +215,13 @@ def blog_shell(title, desc, body, og=None):
 
 def blog_index_page():
     rows = "".join(
-        f'<a class="bl-row" href="/blog/{b["slug"]}/"><span class="bl-date">{b["d"].strftime("%b %Y")}</span>'
+        f'<a class="bl-row" href="/writing/{b["slug"]}/"><span class="bl-date">{b["d"].strftime("%b %Y")}</span>'
         f'<span class="bl-main"><h2>{e(b["title"])}</h2><p>{e(b["summary"])}</p></span><i>&rarr;</i></a>'
         for b in load_posts()
     )
-    body = f"""<header class="bl-head"><a class="back" href="/#blog">← Home</a><h1>Blog &amp; <em>writing</em></h1><p class="lede">On design, fintech &amp; AI.</p></header>
+    body = f"""<header class="bl-head"><a class="back" href="/#blog">← Home</a><h1>Research &amp; <em>writing</em></h1><p class="lede">On design &amp; AI.</p></header>
 <section class="bl-list">{rows}</section>"""
-    return blog_shell("Blog — Arushi", "Writing on design, fintech and AI.", body)
+    return blog_shell("Research & writing — Arushi", "Research and writing on design and AI.", body)
 
 
 def short_txt(t, n=110):
@@ -237,7 +236,7 @@ def blog_post_page(i, b, allp):
     def card(p, label, cls):
         img = p.get("cover") if p.get("cover") and os.path.exists(f"{ROOT}{p['cover']}") else ""
         th = f'<img src="{e(img)}" alt="" loading="lazy">' if img else ""
-        return (f'<div class="bp-col {cls}"><span class="note">{label}</span><a class="bp-card" href="/blog/{p["slug"]}/"><span class="bpc-img">{th}</span>'
+        return (f'<div class="bp-col {cls}"><span class="note">{label}</span><a class="bp-card" href="/writing/{p["slug"]}/"><span class="bpc-img">{th}</span>'
                 f'<span class="bpc-txt"><h3>{e(p["title"])}</h3>'
                 f'<p>{e(short_txt(p["summary"], 80))}</p></span></a></div>')
     prv = allp[i - 1] if i > 0 else None
@@ -246,7 +245,7 @@ def blog_post_page(i, b, allp):
     nx = f'<nav class="bp-nav">{cards}</nav>' if cards else ""
     body = f"""<article class="bp">
   <header class="bp-head">
-    <a class="back" href="/blog/">← All posts</a>
+    <a class="back" href="/writing/">← All posts</a>
     <span class="note n1">{b["d"].strftime("%d %b %Y").lstrip("0")}</span>
     <h1>{e(b["title"])}</h1>
   </header>
@@ -375,24 +374,21 @@ def index():
     <div class="sticker s2" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" width="100" height="100" fill="currentColor"><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(0 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(45 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(90 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(135 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(225 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(270 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="13" fill="#bfeed6"/></svg></div>
     <div class="sticker s3" data-drag><svg class="blob" viewBox="0 0 150 150" aria-hidden="true"><path d="M75.0,3.0 L87.5,20.4 L106.2,10.1 L109.9,31.2 L131.3,30.1 L125.5,50.7 L145.2,59.0 L131.0,75.0 L145.2,91.0 L125.5,99.3 L131.3,119.9 L109.9,118.8 L106.2,139.9 L87.5,129.6 L75.0,147.0 L62.5,129.6 L43.8,139.9 L40.1,118.8 L18.7,119.9 L24.5,99.3 L4.8,91.0 L19.0,75.0 L4.8,59.0 L24.5,50.7 L18.7,30.1 L40.1,31.2 L43.8,10.1 L62.5,20.4Z" fill="#ff8a1f" stroke-linejoin="round"/></svg></div>
     <div class="sticker s4" data-drag aria-hidden="true"><svg viewBox="0 0 90 90" fill="none" stroke="#16150f" stroke-width="5" stroke-linecap="round"><g class="f f1"><circle cx="31" cy="38" r="4" fill="#16150f" stroke="none"/><circle cx="59" cy="38" r="4" fill="#16150f" stroke="none"/><path d="M26 54Q45 74 64 54"/></g><g class="f f2"><path d="M25 40Q31 32 37 40M53 40Q59 32 65 40"/><path d="M26 52Q45 78 64 52Z" fill="#16150f"/></g><g class="f f3"><circle cx="31" cy="38" r="4" fill="#16150f" stroke="none"/><path d="M53 40h12"/><path d="M26 54Q45 70 64 54"/></g><g class="f f4"><circle cx="31" cy="38" r="4" fill="#16150f" stroke="none"/><circle cx="59" cy="38" r="4" fill="#16150f" stroke="none"/><ellipse cx="45" cy="60" rx="7" ry="9" fill="#16150f"/></g></svg></div>
-    <div class="sticker dd dd1" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#3a2418" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M33 62C38 40 48 24 62 12M70 66C68 44 64 28 62 12"/><path d="M62 12C72 8 82 12 88 20C78 24 68 22 62 12Z" fill="#9cc79a"/><circle cx="30" cy="72" r="19" fill="#e0372d"/><circle cx="70" cy="75" r="19" fill="#e0372d"/><path d="M22 66q2-6 8-7M62 69q2-6 8-7" stroke="#fff" stroke-width="3.5"/></svg></div>
-    <div class="sticker dd dd2" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#3a2418" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 58C14 36 34 22 54 24C72 18 90 30 88 46C94 56 84 76 62 78C44 88 14 78 14 58Z" fill="#ffd23f"/><path d="M78 22C86 14 94 18 94 26C88 30 82 28 78 22Z" fill="#9cc79a"/><path d="M30 52C34 44 42 42 48 44M32 64C42 70 56 68 64 60" stroke="#fff" stroke-width="3.5"/></svg><span>8+<br>yrs</span></div>
-    <div class="sticker dd dd3" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#3a2418" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M50 90C28 78 12 52 18 36C26 26 38 32 50 30C62 32 74 26 82 36C88 52 72 78 50 90Z" fill="#ff6b8a"/><path d="M50 30L38 14L50 20L62 12L58 28" fill="#9cc79a"/><g stroke="none" fill="#fff3df"><ellipse cx="36" cy="48" rx="2.6" ry="4"/><ellipse cx="52" cy="46" rx="2.6" ry="4"/><ellipse cx="66" cy="50" rx="2.6" ry="4"/><ellipse cx="44" cy="62" rx="2.6" ry="4"/><ellipse cx="58" cy="64" rx="2.6" ry="4"/><ellipse cx="50" cy="76" rx="2.6" ry="4"/></g></svg></div>
-    <div class="sticker ck ck1" data-drag aria-hidden="true"><svg class="ckflower" data-plant="3" viewBox="0 0 100 100"></svg></div>
-    <div class="sticker ck ck2" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#4a3524" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="mcap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0805a"/><stop offset="1" stop-color="#b0502f"/></linearGradient><linearGradient id="mst" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf3df"/><stop offset="1" stop-color="#e3d3b0"/></linearGradient></defs>
+    <div class="sticker ck ck1" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#7a5a40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 94V56" stroke-width="3.5"/><path d="M50 84c-14-1-21-9-23-17 12 0 21 6 23 17z" fill="#a9bf8c"/><g fill="#f0c9cf"><circle cx="50" cy="24" r="16"/><circle cx="29" cy="38" r="14"/><circle cx="71" cy="38" r="14"/><circle cx="36" cy="58" r="13"/><circle cx="64" cy="58" r="13"/></g><circle cx="50" cy="42" r="10" fill="#f5e2a0"/></svg></div>
+    <div class="sticker ck ck2" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#7a5a40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="mcap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0805a"/><stop offset="1" stop-color="#b0502f"/></linearGradient><linearGradient id="mst" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf3df"/><stop offset="1" stop-color="#e3d3b0"/></linearGradient></defs>
 <path d="M36 94c1-16 3-26 3-36h22c0 10 2 20 3 36z" fill="url(#mst)"/><path d="M39 66q11 6 22 0" stroke-width="2"/>
 <path d="M30 94q-8 0-12-5M70 94q8 0 12-5M44 94q-2-5-7-6" stroke="#4c7a34" stroke-width="3"/>
 <path d="M8 60C8 28 28 10 50 10s42 18 42 50c-14 6-70 6-84 0z" fill="url(#mcap)"/>
 <path d="M14 60q36 8 72 0" stroke-width="2"/><path d="M22 34q6-12 18-16" stroke="#f6c8a8" stroke-width="3" opacity=".8"/>
 <g fill="#fbf3df" stroke-width="2"><circle cx="32" cy="38" r="6.5"/><circle cx="60" cy="28" r="5.5"/><circle cx="76" cy="46" r="4.5"/><circle cx="50" cy="48" r="3.5"/></g></svg></div>
-    <div class="sticker ck ck3" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#4a3524" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="jjam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a8b8"/><stop offset="1" stop-color="#cf6f88"/></linearGradient></defs>
+    <div class="sticker ck ck3" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#7a5a40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="jjam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a8b8"/><stop offset="1" stop-color="#cf6f88"/></linearGradient></defs>
 <path d="M24 34h52c6 6 8 14 8 24v22a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12V58c0-10 2-18 8-24z" fill="#f4ecd8" fill-opacity=".7"/>
 <path d="M20 52h60v28a10 10 0 0 1-10 10H30a10 10 0 0 1-10-10z" fill="url(#jjam)" stroke-width="2.5"/>
 <rect x="25" y="58" width="50" height="24" rx="5" fill="#fbf3df" stroke-width="2.5"/>
 <text x="50" y="75" text-anchor="middle" font-family="Caveat,cursive" font-size="19" font-weight="700" fill="#4a3524" stroke="none" transform="rotate(-3 50 70)">8+ yrs</text><path d="M26 36q-3 8-3 16" stroke="#fff" stroke-width="3" opacity=".8"/>
 <rect x="20" y="20" width="60" height="16" rx="5" fill="#7ea85a"/><path d="M26 27h48" stroke="#fbf3df" stroke-width="2.5"/>
 <path d="M18 30q32 12 64 0" stroke="#c0623f" stroke-width="2.5"/></svg></div>
-    <div class="sticker ck ck5" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#4a3524" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="wcb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe9c8"/><stop offset="1" stop-color="#a9bf8c"/></linearGradient></defs>
+    <div class="sticker ck ck5" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#7a5a40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="wcb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe9c8"/><stop offset="1" stop-color="#a9bf8c"/></linearGradient></defs>
 <path d="M30 38C10 34 8 62 28 70" stroke-width="5"/>
 <path d="M66 60L90 30" stroke-width="8"/><path d="M66 60L90 30" stroke="#cfdcb8" stroke-width="3.5"/>
 <path d="M84 22l14 12-5 6-14-10z" fill="#a9bf8c"/>
@@ -400,7 +396,7 @@ def index():
 <ellipse cx="47" cy="36" rx="21" ry="5" fill="#8fa874"/>
 <path d="M24 54h46M25 72h45" stroke-width="2.5"/><path d="M31 44l2 40" stroke="#fff" stroke-width="3" opacity=".7"/>
 <g fill="#8fb2d6" stroke-width="1.5"><path d="M96 46q-3 5 0 7q3-2 0-7zM88 50q-3 5 0 7q3-2 0-7zM98 58q-3 5 0 7q3-2 0-7z"/></g></svg></div>
-    <div class="sticker ck ck4" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#4a3524" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M50 48C26 8 4 24 12 46C14 56 34 64 50 50z" fill="#d9ccf0"/><path d="M50 52C28 56 20 76 32 84C42 90 50 70 50 52z" fill="#c9b6f0"/>
+    <div class="sticker ck ck4" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#7a5a40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 48C26 8 4 24 12 46C14 56 34 64 50 50z" fill="#d9ccf0"/><path d="M50 52C28 56 20 76 32 84C42 90 50 70 50 52z" fill="#c9b6f0"/>
 <path d="M50 48C74 8 96 24 88 46C86 56 66 64 50 50z" fill="#d9ccf0"/><path d="M50 52C72 56 80 76 68 84C58 90 50 70 50 52z" fill="#c9b6f0"/>
 <g fill="#f4b3a3" stroke-width="2"><circle cx="28" cy="34" r="7"/><circle cx="72" cy="34" r="7"/><circle cx="36" cy="72" r="4"/><circle cx="64" cy="72" r="4"/></g>
 <g fill="#fbf3df" stroke="none"><circle cx="28" cy="34" r="2.5"/><circle cx="72" cy="34" r="2.5"/></g>
@@ -678,6 +674,7 @@ def gallery_page():
 <script src="/assets/js/critters.js?v={ASSET_V}" defer></script>
 <script>window.__ART={gj};</script>
 <script src="/assets/js/easel.js?v={ASSET_V}" defer></script>
+<script src="/assets/js/reading-plants.js?v={ASSET_V}" defer></script>
 <script src="/assets/js/gallery.js?v={ASSET_V}" defer></script>
 </body>
 </html>
@@ -726,7 +723,6 @@ def lab_page(v2=False):
   <h1>My AI Garden</h1>
   <p class="li-sub">A little garden of AI side projects: finished blooms, seedlings still growing and ideas waiting to be planted. Prompts, prototypes and the occasional face-plant.</p>
   <div id="views"></div>
-  <span class="sample">Entries marked “Sample …” are placeholders until I add real experiments.</span>
 </main>
 <div class="pop" id="pop"><div class="pop-s"><button aria-label="Close">×</button><div id="popIn"></div></div></div>
 <footer><span>© 2026 Arushi</span><span><a href="/#life">Back to Off the clock</a></span></footer>
@@ -756,12 +752,12 @@ shutil.rmtree(f"{ROOT}/gallery", ignore_errors=True)
 write(f"{ROOT}/gallery/index.html", gallery_page())
 shutil.rmtree(f"{ROOT}/lab", ignore_errors=True)
 write(f"{ROOT}/lab/index.html", lab_page())
-shutil.rmtree(f"{ROOT}/blog", ignore_errors=True)
+shutil.rmtree(f"{ROOT}/writing", ignore_errors=True)
 shutil.rmtree(f"{ROOT}/post", ignore_errors=True)
 _posts = load_posts()
-write(f"{ROOT}/blog/index.html", blog_index_page())
+write(f"{ROOT}/writing/index.html", blog_index_page())
 for _i, _b in enumerate(_posts):
-    write(f"{ROOT}/blog/{_b['slug']}/index.html", blog_post_page(_i, _b, _posts))
-    write(f"{ROOT}/post/{_b['slug']}/index.html", redirect_page(f"/blog/{_b['slug']}/"))
+    write(f"{ROOT}/writing/{_b['slug']}/index.html", blog_post_page(_i, _b, _posts))
+    write(f"{ROOT}/post/{_b['slug']}/index.html", redirect_page(f"/writing/{_b['slug']}/"))
 write(f"{ROOT}/.nojekyll", "")
 print("built", 3 + len(projects) + len(_posts), "pages")

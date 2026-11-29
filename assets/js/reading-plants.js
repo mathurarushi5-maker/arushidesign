@@ -26,9 +26,31 @@
     () => FLW(cosmos, [[36, 98, 15], [66, 58, 18], [94, 92, 14]], fine) + cosmos(20, 130, 9),
   ];
   window.JA_PLANTS = { defs: DEFS, draw: (i) => PLANTS[i % PLANTS.length](), lf, daisy, cosmos, tulip };
+  document.body.insertAdjacentHTML("afterbegin", DEFS);
+  const stage = document.querySelector(".es-stage");
+  if (stage) {
+    // vine spirals around the right easel leg: front turns sit over the leg, back turns tuck behind it
+    const cx = (y) => 60 - (215 - y) * .042, A = 12.5, P = 40;
+    const half = (k) => {
+      let d = "";
+      for (let i = 0; i <= 12; i++) {
+        const t = k * Math.PI + (i / 12) * Math.PI, y = 214 - t * P / (2 * Math.PI);
+        d += (i ? "L" : "M") + f1(cx(y) + A * Math.sin(t)) + " " + f1(y);
+      }
+      return `<path d="${d}" fill="none" stroke="#3f6b2c" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#6f9f4c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    };
+    let front = "", back = "";
+    for (let k = 0; k < 10; k++) {
+      if (k % 2) { front += half(k); const y = 214 - (k + .5) * P / 2; front += lf(cx(y) + 3, y, -30, 15, 5) + lf(cx(y) - 3, y - 4, 205, 13, 4.5); }
+      else back += half(k);
+    }
+    const fl = (y, side) => stem(cx(y) + side * 8, y, cx(y) + side * 17, y - 4, 2.2) + daisy(cx(y) + side * 19, y - 5, 7);
+    front += fl(160, 1) + fl(112, -1) + fl(66, 1);
+    const mk = (cls, body) => '<svg class="es-vine ' + cls + '" viewBox="0 0 110 220" aria-hidden="true">' + body + "</svg>";
+    stage.insertAdjacentHTML("beforeend", mk("es-vine-b", back) + mk("", front));
+  }
   const cards = document.querySelectorAll(".rl-card");
   if (!cards.length) return;
-  document.body.insertAdjacentHTML("afterbegin", DEFS);
   const pick = [0, 2, 5];
   cards.forEach((c, n) => {
     c.insertAdjacentHTML("beforeend", '<svg class="rl-fl" viewBox="10 0 110 175" aria-hidden="true">' + PLANTS[pick[n % 3]]() + "</svg>");

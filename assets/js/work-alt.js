@@ -29,11 +29,11 @@
         <span class="wz-bt">${esc(a.querySelector("h3").textContent)}</span>
         <span class="wz-bs">${esc(a.querySelector("p").textContent)}</span>
         <ul class="wz-tags">${tags}</ul>
-        <span class="bs-go">${esc(a.querySelector(".more").textContent.replace("→", "").trim())} &rarr;</span></a>`;
+        <span class="bs-go">${esc(a.querySelector(".more").textContent.replace("→", "").trim())} <svg class="bs-ar" viewBox="0 0 16 10" width="16" height="10"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`;
     }
     const pks = tiles.map((p, i) => `<a class="bs-pk" href="${p.href}" style="--c:${PAL[i % 6]};--r:${[-2.5, 2, -1.5, 2.5, -2, 1.5][i % 6]}deg"><i class="bs-peg"></i><span class="bs-flap"></span>
       <span class="bs-win"><svg viewBox="0 20 130 160">${plant(PL[i % 6])}</svg></span>
-      <span class="bs-t">${esc(p.title)}</span><span class="bs-d">${esc(p.kind)}</span><span class="bs-go">view &rarr;</span></a>`);
+      <span class="bs-t">${esc(p.title)}</span><span class="bs-d">${esc(p.kind)}</span><span class="bs-go">view <svg class="bs-ar" viewBox="0 0 16 10" width="16" height="10"><path d="M1 5h13M10 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>`);
     const row = (a) => `<div class="wz-row"><div class="bs-line"></div><div class="wz-grid">${a.join("")}</div></div>`;
     const pk = row(pks.slice(0, 3)) + row(pks.slice(3));
     out.innerHTML = `<div class="wz-in"><div class="wz-l"><div class="bs-line"></div>${big}</div><div class="wz-r">${pk}</div></div>`;

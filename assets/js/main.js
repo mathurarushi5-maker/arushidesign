@@ -28,6 +28,13 @@ document.querySelectorAll("[data-drag]").forEach((el) => {
   el.addEventListener("pointerdown", (ev) => {
     el.setPointerCapture(ev.pointerId);
     el.classList.add("dragging");
+    if (el.classList.contains("sticker") && !el._ghost) {
+      const g = el.cloneNode(true);
+      g.removeAttribute("data-drag"); g.classList.add("sticker-ghost");
+      g.style.translate = `${ox}px ${oy}px`;
+      el.parentNode.insertBefore(g, el); el._ghost = g;
+      el.style.setProperty("--pr", "1");
+    }
     sx = ev.clientX - ox; sy = ev.clientY - oy;
     cancelAnimationFrame(el._raf);
     let vx = 0, vy = 0, lx = ox, ly = oy;
@@ -35,9 +42,12 @@ document.querySelectorAll("[data-drag]").forEach((el) => {
       ox = m.clientX - sx; oy = m.clientY - sy;
       vx = ox - lx; vy = oy - ly; lx = ox; ly = oy;
       el.style.translate = `${ox}px ${oy}px`;
+      el.style.setProperty("--px", Math.max(-28, Math.min(28, vx * 2.2)) + "deg");
+      el.style.setProperty("--py", Math.max(-28, Math.min(28, -vy * 2.2)) + "deg");
     };
     const up = () => {
       el.classList.remove("dragging");
+      el.style.setProperty("--px", "0deg"); el.style.setProperty("--py", "0deg");
       if (el.hasAttribute("data-pop") && Math.abs(vx) + Math.abs(vy) < 3) burst(ev.clientX, ev.clientY);
       if (!reduce) {
         const glide = () => {
@@ -83,7 +93,7 @@ if (lb) {
 // confetti burst
 function burst(x, y) {
   if (reduce) return;
-  const cols = ["#bfeed6", "#6b4eff", "#ffb4a2", "#fdf1f1"];
+  const cols = ["#cfdcb8", "#c0623f", "#f0c9cf", "#f5e2a0"];
   for (let i = 0; i < 24; i++) {
     const c = document.createElement("i");
     c.className = "confetti";
@@ -132,8 +142,8 @@ const themer = document.querySelector("[data-themer]");
 if (themer) {
   const root = document.documentElement;
   const items = [...themer.querySelectorAll("[data-set-theme]")];
-  const apply = (t) => { if (t === "cream") delete root.dataset.theme; else root.dataset.theme = t; };
-  const cur = () => root.dataset.theme || "cream";
+  const apply = (t) => { root.dataset.theme = t; };
+  const cur = () => root.dataset.theme || "cottage";
   let saved = cur();
   const mark = () => items.forEach((i) => i.classList.toggle("on", i.dataset.setTheme === saved));
   items.forEach((i) => {
