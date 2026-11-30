@@ -643,8 +643,41 @@ body.s-dreamy #char .o-pants{stroke:#5B83B5;}
 body.s-dreamy svg#room > g[clip-path]{filter:none;}
 body.s-dreamy svg#room > rect[stroke],body.s-dreamy svg#room > .ov-extra,body.s-dreamy #golden,body.s-dreamy #dreamFx,body.s-dreamy #tint{display:none!important}
 body.s-dreamy .roomwrap::after{display:none;}
+
+/* ---- Cottage room version (toggle) ---- */
+#cotFlowers{display:none}
+html[data-room="cottage"] #cotFlowers{display:block}
+html.inroom[data-room="cottage"] body{background:#f6efde;background-image:linear-gradient(90deg,rgba(240,201,207,.28) 50%,transparent 50%),linear-gradient(rgba(240,201,207,.28) 50%,transparent 50%);background-size:44px 44px;}
+html[data-room="cottage"] .eyebrow{color:#c0623f;font-family:'Caveat',cursive;}
+html[data-room="cottage"] h1{font-family:'Fraunces','Instrument Serif',Georgia,serif;color:#33271c;font-weight:600;}
+html[data-room="cottage"] .lede{font-family:'Fraunces',Georgia,serif;color:#6b5240;font-size:clamp(18px,1.9vw,24px);line-height:1.3;}
+html[data-room="cottage"] .tr-auto,html[data-room="cottage"] .tr-back{background:#fbf3df;color:#33271c;border:2px solid #6a4528;box-shadow:0 4px 0 #a8743f;}
+html[data-room="cottage"] .tr-auto[aria-pressed=true]{background:#c0623f;color:#fbf3df;}
+html[data-room="cottage"] .tr-theme[aria-pressed=true]{background:#cfdcb8;color:#33271c;}
+html[data-room="cottage"] svg#room{border:3px solid #6a4528!important;box-shadow:0 8px 0 #a8743f;}
+html[data-room="cottage"] svg#room{filter:saturate(.72) brightness(.92)!important}
+html[data-room="cottage"] .lt-day,html[data-room="cottage"] .rxWarm,html[data-room="cottage"] #golden{opacity:.25!important}
+/* cottage me: green cardigan, purple trousers, brown hair, glasses */
+.cg{display:none}
+html[data-room="cottage"] .cg{display:inline}
+html[data-room="cottage"] #char .o-top,html[data-room="cottage"] #charFront .o-top{fill:#9fbd7e!important}
+html[data-room="cottage"] #char .o-sleeve,html[data-room="cottage"] #charFront .o-sleeve{stroke:#9fbd7e!important}
+html[data-room="cottage"] #char .o-pants,html[data-room="cottage"] #charFront .o-pants{stroke:#6b5b8a!important}
+html[data-room="cottage"] #char .o-shoe{fill:#fbf6ea!important}
+html[data-room="cottage"] #char .o-sole{stroke:#d9cfb8!important}
+html[data-room="cottage"] #skirtG,html[data-room="cottage"] #beltS,html[data-room="cottage"] #printDay,html[data-room="cottage"] #fPrintDay{display:none!important}
+html[data-room="cottage"] #char [fill="#241812"],html[data-room="cottage"] #charFront [fill="#241812"]{fill:#7a4a2e!important}
+html[data-room="cottage"] #lgMon stop{stop-color:#ffd9a0}
+html[data-room="cottage"] #bPath{fill:#fbf3df;stroke:#6a4528}
+html[data-room="cottage"] #bText{fill:#33271c}
+html[data-room="cottage"] .sign rect{fill:#e6bf86!important;stroke:#6a4528!important}
+html[data-room="cottage"] .sign text{fill:#33271c!important}
+html[data-room="cottage"] .info,html[data-room="cottage"] .info[data-h]{background:#fbf3df!important;border:2px solid #6a4528!important;box-shadow:0 6px 0 #a8743f!important;color:#33271c}
+html[data-room="cottage"] .info h2{color:#c0623f!important;font-family:'Caveat',cursive}
+html[data-room="cottage"] .info p,html[data-room="cottage"] .hint{font-family:'Nunito',Inter,sans-serif;color:#33271c}
+html[data-room="cottage"] .chip,html[data-room="cottage"] .vibe{background:#fbf3df;border-color:#6a4528!important;color:#33271c;box-shadow:0 3px 0 #a8743f!important}
 </style>
-<link rel="stylesheet" href="css/otc-cottage.css?v=10">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Nunito:wght@500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/otc-cottage.css?v=10">
 </head>
 <body>
 
@@ -686,7 +719,7 @@ body.s-dreamy .roomwrap::after{display:none;}
     
   </div>
 
-  <div class="tr-backrow"><div class="tr-actions"><span class="tr-autowrap"><button class="tr-auto" id="auto" type="button" aria-pressed="true" aria-describedby="autoTip">autoplay: on</button><span class="tr-autotip" id="autoTip" role="tooltip">With autoplay on, I wander to the next corner when you’ve been idle for a bit. Anything you click takes over.</span></span><button class="tr-back" id="trBack" type="button">← back to the portfolio</button></div></div>
+  <div class="tr-backrow"><div class="tr-actions"><span class="tr-autowrap"><button class="tr-auto" id="auto" type="button" aria-pressed="true" aria-describedby="autoTip">autoplay: on</button><span class="tr-autotip" id="autoTip" role="tooltip">With autoplay on, I wander to the next corner when you’ve been idle for a bit. Anything you click takes over.</span></span><button class="tr-auto tr-theme" id="roomTheme" type="button" aria-pressed="false" title="Switch the room look">room: night</button><button class="tr-back" id="trBack" type="button">← back to the portfolio</button></div></div>
   <div class="roomwrap" id="wrap">
   <svg id="room" viewBox="0 0 1600 760" role="img" aria-label="A cutaway room with four corners: a reading nook, a poetry desk, a painting easel and an AI tinkering desk. A small character walks between them.">
     <defs>
@@ -1982,7 +2015,7 @@ function setNight(v){
   S.night=v; setOutfit(v?'pj':'day'); if(S.arrivedAt||true){say(v?'pj time.':'back to jeans.',{ttl:1800});} svg.classList.toggle('night',v); page.classList.toggle('night-on',v);
   var vb=$('#vibe');if(vb)vb.setAttribute('aria-pressed',v?'true':'false');
 }
-var vbtn=$('#vibe');if(vbtn)vbtn.addEventListener('click',function(){S.lastInput=performance.now();setNight(!S.night);});
+window.__setNight=setNight;window.__S=S;var vbtn=$('#vibe');if(vbtn)vbtn.addEventListener('click',function(){S.lastInput=performance.now();setNight(!S.night);});
 $('#roomArt').addEventListener('click',function(){});
 // window click: hot rect is above; add small invisible window hit
 (function(){var w=el('rect',{x:552,y:180,width:200,height:250,fill:'transparent',class:'thing','data-tip':'click the window'},svg.querySelector('#hots').parentNode);
@@ -2895,5 +2928,44 @@ if(window.ResizeObserver)new ResizeObserver(post).observe(sec);addEventListener(
 })();
 </script>
 <script src="js/otc-cottage.js?v=8"></script>
+<script>
+(function(){
+  var h=document.documentElement,b=document.getElementById('roomTheme');
+  function set(v,save){
+    if(v==='cottage')h.setAttribute('data-room','cottage');else h.removeAttribute('data-room');
+    b.setAttribute('aria-pressed',v==='cottage'?'true':'false');
+    b.textContent='room: '+(v==='cottage'?'cottage':'night');
+    if(save){try{localStorage.setItem('roomLook',v)}catch(e){}}
+  }
+  var saved='night';try{saved=localStorage.getItem('roomLook')||'night'}catch(e){}
+  set(saved);
+  var rm=document.getElementById('room');
+  function day(){if(h.getAttribute('data-room')==='cottage'&&rm&&rm.classList.contains('night')&&window.__setNight){window.__S.auto=window.__S.auto;window.__setNight(false);}}
+  if(rm)new MutationObserver(day).observe(rm,{attributes:true,attributeFilter:['class']});
+  b.addEventListener('click',function(){setTimeout(day,50);});
+  b.addEventListener('click',function(){set(h.getAttribute('data-room')==='cottage'?'night':'cottage',true);});
+  function flowers(){
+    var J=(parent&&parent.JA_PLANTS)||window.JA_PLANTS;
+    if(!J)return false;
+    var svg=document.getElementById('room');if(!svg||document.getElementById('cotFlowers'))return true;
+    if(!document.getElementById('jpet'))document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute">'+J.defs.replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>');
+    var g='<g id="cotFlowers" pointer-events="none"><rect x="610" y="296" width="150" height="18" rx="4" fill="#a8743f" stroke="#6a4528" stroke-width="3"/>';
+    for(var i=0;i<6;i++){var x=628+i*24,y=290-(i%2)*6;g+='<path d="M'+x+' '+(y+6)+'v8" stroke="#4c7a34" stroke-width="2.5"/>'+(i%3==0?J.daisy(x,y,10):i%3==1?J.cosmos(x,y,10):J.tulip(x,y,.5));}
+    for(var k=0;k<16;k++){var fx=70+k*96+(k%2)*20,fy=738;g+='<path d="M'+fx+' '+fy+'v20" stroke="#4c7a34" stroke-width="2.5"/>'+J.lf(fx,fy+8,k%2?-40:40,14,5)+(k%3==0?J.daisy(fx,fy,11):k%3==1?J.cosmos(fx,fy,11):J.tulip(fx,fy,.55));}
+    svg.insertAdjacentHTML('beforeend',g+'</g>');return true;
+  }
+
+  (function(){
+    var N='http://www.w3.org/2000/svg';function run(){
+    function add(id,html){var t=document.getElementById(id);if(!t||t.querySelector('.cg'))return;var g=document.createElementNS(N,'g');g.setAttribute('class','cg');g.innerHTML=html;t.appendChild(g);}
+    var st='fill="none" stroke="#6a4a7a" stroke-width="2.2"';
+    add('cHead','<circle cx="11" cy="-22" r="7.5" '+st+'/><path d="M3.5 -22L-6 -21" '+st+' stroke-linecap="round"/>');
+    add('fHead','<circle cx="-8.5" cy="-72" r="8.5" '+st+'/><circle cx="8.5" cy="-72" r="8.5" '+st+'/>');
+    }run();setInterval(run,1000);
+  })();
+  var t=0;(function w(){if(!flowers()&&t++<40)setTimeout(w,250);})();
+})();
+</script>
+
 </body>
 </html>
