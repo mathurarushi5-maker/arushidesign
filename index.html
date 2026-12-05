@@ -9,10 +9,10 @@
 <meta property="og:description" content="Product designer who cares about outcomes, not just outputs.">
 <meta property="og:image" content="/assets/img/tactilebrush/01.webp">
 <script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add("embed");try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=(t==="sunset"||t==="cottage")?t:"cottage"}catch(e){document.documentElement.dataset.theme="cottage"}</script>
-<script src="/assets/js/petals.js?v=1796063626"></script>
+<script src="/assets/js/petals.js?v=1796497590"></script>
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Cherry+Bomb+One&family=Fredoka:wght@300..700&family=Shrikhand&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Gochi+Hand&family=Nunito:wght@500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css?v=1796063626">
+<link rel="stylesheet" href="/assets/css/style.css?v=1796497590">
 </head>
 <body>
 <div class="grain"></div>
@@ -26,9 +26,7 @@
 </nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
 <div class="themer" data-themer role="group" aria-label="Pick your vibe">
-  <span class="themer-label">pick your vibe</span>
-  <button data-set-theme="sunset" aria-label="Sunset theme" data-name="Sunset" style="--a:#fff1e6;--b:#e4442b"></button>
-  <button data-set-theme="cottage" aria-label="Cottage theme" data-name="Cottage" style="--a:#f6efde;--b:#c0623f"></button>
+  <button type="button" class="themer-btn" data-toggle-theme aria-label="Toggle garden theme"><span class="themer-label">Enter the garden</span></button>
 </div>
 <main>
   <header class="hero" id="top">
@@ -38,7 +36,7 @@
     <div class="cta"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="#contact">Say hello</a></div>
     <div class="sticker s1" data-drag><svg class="blob" viewBox="0 0 150 150" aria-hidden="true"><path d="M137.0,75.0 A11.0,11.0 0 0 1 132.3,98.7 A11.0,11.0 0 0 1 118.8,118.8 A11.0,11.0 0 0 1 98.7,132.3 A11.0,11.0 0 0 1 75.0,137.0 A11.0,11.0 0 0 1 51.3,132.3 A11.0,11.0 0 0 1 31.2,118.8 A11.0,11.0 0 0 1 17.7,98.7 A11.0,11.0 0 0 1 13.0,75.0 A11.0,11.0 0 0 1 17.7,51.3 A11.0,11.0 0 0 1 31.2,31.2 A11.0,11.0 0 0 1 51.3,17.7 A11.0,11.0 0 0 1 75.0,13.0 A11.0,11.0 0 0 1 98.7,17.7 A11.0,11.0 0 0 1 118.8,31.2 A11.0,11.0 0 0 1 132.3,51.3 A11.0,11.0 0 0 1 137.0,75.0 Z" fill="#ff4f8b"/><circle cx="75" cy="75" r="56" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></svg><span>lead product designer<br>@ Adobe</span></div>
     <div class="sticker s2" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" width="100" height="100" fill="currentColor"><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(0 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(45 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(90 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(135 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(180 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(225 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(270 50 50)"/><ellipse cx="50" cy="24" rx="12" ry="22" transform="rotate(315 50 50)"/><circle cx="50" cy="50" r="13" fill="#bfeed6"/></svg></div>
-    <div class="sticker s3" data-drag><svg class="blob" viewBox="0 0 150 150" aria-hidden="true"><path d="M75.0,3.0 L87.5,20.4 L106.2,10.1 L109.9,31.2 L131.3,30.1 L125.5,50.7 L145.2,59.0 L131.0,75.0 L145.2,91.0 L125.5,99.3 L131.3,119.9 L109.9,118.8 L106.2,139.9 L87.5,129.6 L75.0,147.0 L62.5,129.6 L43.8,139.9 L40.1,118.8 L18.7,119.9 L24.5,99.3 L4.8,91.0 L19.0,75.0 L4.8,59.0 L24.5,50.7 L18.7,30.1 L40.1,31.2 L43.8,10.1 L62.5,20.4Z" fill="#ff8a1f" stroke-linejoin="round"/></svg></div>
+    <div class="sticker s3" data-drag><svg class="blob" viewBox="0 0 150 150" aria-hidden="true"><rect x="12" y="12" width="126" height="126" rx="16" fill="#ff8a1f"/></svg><span>8+ yrs</span></div>
     <div class="sticker s4" data-drag aria-hidden="true"><svg viewBox="0 0 90 90" fill="none" stroke="#16150f" stroke-width="5" stroke-linecap="round"><g class="f f1"><circle cx="31" cy="38" r="4" fill="#16150f" stroke="none"/><circle cx="59" cy="38" r="4" fill="#16150f" stroke="none"/><path d="M26 54Q45 74 64 54"/></g><g class="f f2"><path d="M25 40Q31 32 37 40M53 40Q59 32 65 40"/><path d="M26 52Q45 78 64 52Z" fill="#16150f"/></g><g class="f f3"><circle cx="31" cy="38" r="4" fill="#16150f" stroke="none"/><path d="M53 40h12"/><path d="M26 54Q45 70 64 54"/></g><g class="f f4"><circle cx="31" cy="38" r="4" fill="#16150f" stroke="none"/><circle cx="59" cy="38" r="4" fill="#16150f" stroke="none"/><ellipse cx="45" cy="60" rx="7" ry="9" fill="#16150f"/></g></svg></div>
     <div class="sticker ck ck1" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#7a5a40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M50 94V56" stroke-width="3.5"/><path d="M50 84c-14-1-21-9-23-17 12 0 21 6 23 17z" fill="#a9bf8c"/><g fill="#f0c9cf"><circle cx="50" cy="24" r="16"/><circle cx="29" cy="38" r="14"/><circle cx="71" cy="38" r="14"/><circle cx="36" cy="58" r="13"/><circle cx="64" cy="58" r="13"/></g><circle cx="50" cy="42" r="10" fill="#f5e2a0"/></svg></div>
     <div class="sticker ck ck2" data-drag aria-hidden="true"><svg viewBox="0 0 100 100" fill="none" stroke="#7a5a40" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="mcap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0805a"/><stop offset="1" stop-color="#b0502f"/></linearGradient><linearGradient id="mst" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf3df"/><stop offset="1" stop-color="#e3d3b0"/></linearGradient></defs>
@@ -113,7 +111,7 @@
         <div class="tile-info"><h3>Sticks &amp; Wicks</h3><p>Brand · Packaging</p><i>→</i></div>
       </a><p class="empty" hidden>Coming soon — illustrations &amp; art are on the way.</p></div>
     </div>
-    <script src="/assets/js/work-alt.js?v=1796063626" defer></script>
+    <script src="/assets/js/work-alt.js?v=1796497590" defer></script>
   </section>
 
   <section id="about" class="about">
@@ -188,22 +186,22 @@
         <span class="where">India</span>
       </li>
       </ul></div>
-      <script src="/assets/js/journey-v.js?v=1796063626" defer></script>
-      <script src="/assets/js/journey-alt.js?v=1796063626" defer></script>
+      <script src="/assets/js/journey-v.js?v=1796497590" defer></script>
+      <script src="/assets/js/journey-alt.js?v=1796497590" defer></script>
     </div>
     <div class="sticker a1" data-drag><span>ex-bank<br>teller</span></div>
     <div class="sticker a4" data-drag><span>now:<br>designer</span></div>
   </section>
 
   <section id="life" class="life otc-sec">
-    <iframe class="otc" src="/assets/off-the-clock.html?v=1796063626" title="Beyond the portfolio: off the clock" loading="lazy"></iframe>
+    <iframe class="otc" src="/assets/off-the-clock.html?v=1796497590" title="Beyond the portfolio: off the clock" loading="lazy"></iframe>
   </section>
 
   <section id="blog" class="section blog">
     <div class="sec-head reveal"><h2>Research &amp; <em>writing</em></h2><span class="note n2">on design &amp; AI</span></div>
     <div class="posts"><a class="post reveal" href="/writing/from-research-to-executive-presentation-my-ai-powered-design-workflow/"><h3 title="From Research to Executive Presentation: My AI-Powered Design Workflow">From Research to Executive…</h3><span class="tag">Jun 2026</span><svg class="art" viewBox="0 0 120 100" fill="none" stroke="#16150f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="16" width="84" height="58" rx="8" fill="#fff"/><path d="M26 58l16-16 12 10 20-24" fill="none"/><circle cx="74" cy="28" r="3" fill="#bfeed6"/><path d="M56 74v14M40 90h32"/><path d="M98 10l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#bfeed6"/></svg></a><a class="post reveal" href="/writing/how-generative-ai-changed-my-design-process-without-replacing-design-thinking/"><h3 title="How Generative AI Changed My Design Process (Without Replacing Design Thinking)">How Generative AI Changed…</h3><span class="tag">Jun 2026</span><svg class="art" viewBox="0 0 120 100" fill="none" stroke="#16150f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 78C30 30 70 100 100 36" fill="none"/><circle cx="14" cy="78" r="6" fill="#fff"/><circle cx="100" cy="36" r="6" fill="#bfeed6"/><path d="M14 78L34 46M100 36L84 70" stroke-dasharray="3 6"/><rect x="31" y="42" width="8" height="8" rx="2" fill="#ffb4a2"/><rect x="80" y="66" width="8" height="8" rx="2" fill="#ffb4a2"/><path d="M60 10l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#bfeed6"/></svg></a><a class="post reveal" href="/writing/mobile-first-banking-design-principles-that-convert/"><h3 title="Mobile-First Banking: Design Principles That Convert">Mobile-First Banking: Design…</h3><span class="tag">Nov 2025</span><svg class="art" viewBox="0 0 120 100" fill="none" stroke="#16150f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="34" y="8" width="52" height="86" rx="12" fill="#fff"/><path d="M52 16h16"/><rect x="42" y="34" width="36" height="24" rx="5" fill="#ffb4a2"/><path d="M42 42h36"/><path d="M44 70h32M44 80h20"/><circle cx="94" cy="30" r="12" fill="#bfeed6"/><path d="M94 25v10M90 28h6"/></svg></a><a class="post reveal" href="/writing/in-a-crowded-market-design-becomes-the-differentiator/"><h3 title="In a Crowded Market, Design Becomes the Differentiator">In a Crowded Market,…</h3><span class="tag">Nov 2025</span><svg class="art" viewBox="0 0 120 100" fill="none" stroke="#16150f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M36 36h48l14 18-38 36L22 54z" fill="#bfeed6"/><path d="M22 54h76M46 36l-8 18 22 36 22-36-8-18M50 36l10 18 10-18"/><path d="M100 14l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM14 24l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffb4a2"/></svg></a><a class="post reveal" href="/writing/from-transferwise-to-wise-a-masterclass-in-global-rebranding/"><h3 title="From TransferWise to Wise: A Masterclass in Global Rebranding">From TransferWise to Wise:…</h3><span class="tag">Oct 2025</span><svg class="art" viewBox="0 0 120 100" fill="none" stroke="#16150f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 80C30 80 40 50 62 54" stroke-dasharray="2 7"/><path d="M104 18L18 50l30 10 10 30z" fill="#fff"/><path d="M104 18L48 60l10 30 14-22z" fill="#bfeed6"/><circle cx="14" cy="80" r="5" fill="#ffb4a2"/></svg></a></div>
     <a class="blog-all" href="/writing/">All posts &rarr;</a>
-    <script src="/assets/js/blog-alt.js?v=1796063626" defer></script>
+    <script src="/assets/js/blog-alt.js?v=1796497590" defer></script>
   </section>
 
   <section id="contact" class="contact">
@@ -216,7 +214,7 @@
   </section>
 </main>
 <footer><span>© 2026 Arushi</span><span>Designed &amp; built by hand</span></footer>
-<script src="/assets/js/main.js?v=1796063626" defer></script>
-<script src="/assets/js/critters.js?v=1796063626" defer></script>
+<script src="/assets/js/main.js?v=1796497590" defer></script>
+<script src="/assets/js/critters.js?v=1796497590" defer></script>
 </body>
 </html>

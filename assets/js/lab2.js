@@ -61,7 +61,7 @@ pop.onclick=e=>{if(e.target===pop||e.target.tagName==='BUTTON')pop.classList.rem
 
 const ck=document.querySelector('.cork');
 if(ck)ck.dataset.board='shed';
-const fit=()=>{if(ck)ck.style.zoom=Math.max(.2,ck.parentNode.clientWidth/1100)};fit();addEventListener('resize',fit);
+const fit=()=>{if(ck)ck.style.zoom=Math.max(.2,ck.parentNode.clientWidth/1100)};fit();addEventListener('resize',fit);if(ck&&window.ResizeObserver)new ResizeObserver(fit).observe(ck.parentNode);
 document.querySelectorAll('.sn').forEach(n=>{let x=0,y=0,sx,sy,d=false;n.style.touchAction='none';
  n.addEventListener('pointerdown',e=>{d=true;const z=+ck.style.zoom||1;sx=e.clientX-x*z;sy=e.clientY-y*z;n.setPointerCapture(e.pointerId);n.classList.add('drag')});
  n.addEventListener('pointermove',e=>{if(!d)return;const z=+ck.style.zoom||1;x=(e.clientX-sx)/z;y=(e.clientY-sy)/z;n.style.translate=x+'px '+y+'px'});

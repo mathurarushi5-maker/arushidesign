@@ -2138,3 +2138,12 @@ html[data-theme="cottage"] .back::after,html[data-theme="cottage"] .li-back::aft
 .ja-now{position:absolute;left:calc(50% + 4px);top:118px;z-index:3;padding:3px 9px 4px 14px;background:#fbf3df;border:1.5px solid #6a4528;border-radius:2px 8px 8px 2px;clip-path:none;font:700 11px/1 Caveat,cursive;font-size:15px;color:#c0623f;letter-spacing:.04em;text-transform:uppercase;transform-origin:0 50%;transform:rotate(8deg);box-shadow:1px 2px 2px rgba(60,35,15,.25);pointer-events:none}
 .ja-now i{position:absolute;left:4px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#d6aa72;border:1.2px solid #6a4528}
 .ja-now::before{content:"";position:absolute;right:100%;top:50%;width:9px;height:0;border-top:2px solid #8c5a30;transform:translateY(-1px)}
+.themer button.themer-btn,.themer:not(:hover):not(:focus-within) button.themer-btn{all:unset;cursor:pointer;display:block;padding:0 2px;width:auto;height:auto;opacity:1;pointer-events:auto;transform:none}
+.themer .themer-btn::after{display:none}
+.themer .themer-btn .themer-label{display:block;margin:0;font-size:22px}
+.themer .themer-btn:hover .themer-label{transform:rotate(-3deg)}
+@media (max-width:860px){.themer .themer-btn .themer-label{display:block;font-size:17px}}
+.hero .s3 span{font-family:var(--hand);font-weight:700;text-transform:none;letter-spacing:0;font-size:1.1em;line-height:1;white-space:nowrap;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-4deg)}
+
+/* shed decorations belong to the garden only */
+:root:not([data-theme="cottage"]) .cork>:is(.snl,.tls,.motes,.bsk,.ptl,.lbg,.drg,.brd,.bfly){display:none!important}
