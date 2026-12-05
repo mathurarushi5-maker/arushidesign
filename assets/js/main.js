@@ -141,21 +141,18 @@ chips.forEach((c) => c.addEventListener("click", () => applyFilter(c.dataset.fil
 const themer = document.querySelector("[data-themer]");
 if (themer) {
   const root = document.documentElement;
-  const items = [...themer.querySelectorAll("[data-set-theme]")];
-  const apply = (t) => { root.dataset.theme = t; };
-  const cur = () => root.dataset.theme || "cottage";
-  let saved = cur();
-  const mark = () => items.forEach((i) => i.classList.toggle("on", i.dataset.setTheme === saved));
-  items.forEach((i) => {
-    const t = i.dataset.setTheme;
-    i.addEventListener("mouseenter", () => apply(t));
-    i.addEventListener("mouseleave", () => apply(saved));
-    i.addEventListener("click", () => {
-      saved = t; apply(t); mark();
-      try { localStorage.setItem("theme", t); } catch (e) {}
-    });
+  const btn = themer.querySelector("[data-toggle-theme]");
+  const label = btn.querySelector(".themer-label");
+  let busy = false;
+  const sync = () => { label.textContent = (root.dataset.theme || "cottage") === "cottage" ? "Leave the garden" : "Enter the garden"; };
+  btn.addEventListener("click", () => {
+    const t = (root.dataset.theme || "cottage") === "cottage" ? "sunset" : "cottage";
+    if (busy) return;
+    const swap = () => { root.dataset.theme = t; sync(); try { localStorage.setItem("theme", t); } catch (e) {} };
+    if (window.Petals) { busy = true; Petals.cover(() => { swap(); }, true); setTimeout(() => { busy = false; }, 1800); }
+    else swap();
   });
-  mark();
+  sync();
 }
 
 // off the clock iframe: auto height, fullscreen while inside a room

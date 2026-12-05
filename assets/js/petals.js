@@ -5,7 +5,7 @@
   const reduce = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const COLS = ["#f7d9de", "#f2a7b8", "#f0c9cf", "#f4b3a3", "#fbf3df", "#e8a3b4", "#d9ccf0", "#f5e2a0", "#f8cfc4"];
   const KEY = "petalT0";
-  const V = 2300, BW = 2600, TAIL = 320, CELL = 46, DX = -.8, DY = .6;
+  const V = 2300, BW = 2600, TAIL = 320, CELL = 54, DX = -.8, DY = .6;
   let veil, cv, ctx, raf = 0, W = 0, H = 0, dpr = 1, field = [], t0 = 0, tEnd = 0, tNav = 0, navCb = null;
 
   const rng = (a) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -116,10 +116,10 @@
   };
 
   // starts the sweep; cb runs when the screen is fully covered
-  const cover = (cb) => {
+  const cover = (cb, samePage) => {
     if (reduce) { cb && cb(); return; }
     const now = Date.now();
-    try { sessionStorage.setItem(KEY, String(now)); } catch (e) {}
+    if (!samePage) try { sessionStorage.setItem(KEY, String(now)); } catch (e) {}
     begin(now, cb);
   };
 
