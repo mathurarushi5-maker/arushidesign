@@ -467,7 +467,7 @@ def project_page(i, p):
     nxt = projects[(i + 1) % len(projects)]
     tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
     return head(f"{p['title']} — Arushi", p["summary"], p["cover"]) + f"""
-<body class="case" style="--tint:{p['color']}">
+<body class="case-page" style="--tint:{p['color']}">
 <div class="grain"></div>
 {nav('work')}
 <main>
