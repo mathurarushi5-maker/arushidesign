@@ -447,6 +447,42 @@ def index():
 """
 
 
+def story_html(p, shots):
+    def fig(m, cls="shot"):
+        s = shots[m["n"] - 1]
+        cap = f'<figcaption>{e(m["cap"])}</figcaption>' if m.get("cap") else ""
+        return (f'<figure class="{cls} reveal"><img src="/{s["file"]}" alt="{e(m.get("cap") or p["title"])}" '
+                f'width="{s.get("w", "")}" height="{s.get("h", "")}" loading="lazy">{cap}</figure>')
+    out = ""
+    for k, sec in enumerate(p["story"], 1):
+        body = "".join(f"<p>{e(t)}</p>" for t in sec.get("p", []))
+        if sec.get("compare"):
+            c = sec["compare"]
+            body += ('<div class="st-table reveal"><table><thead><tr>' + "".join(f"<th>{e(h)}</th>" for h in c["head"]) +
+                     "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in r) + "</tr>" for r in c["rows"]) +
+                     "</tbody></table></div>")
+        if sec.get("list"):
+            body += '<dl class="st-list">' + "".join(f'<div class="reveal"><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in sec["list"]) + "</dl>"
+        if sec.get("bullets"):
+            body += '<ul class="st-bullets">' + "".join(f"<li>{e(b)}</li>" for b in sec["bullets"]) + "</ul>"
+        if sec.get("rejected"):
+            body += f'<p class="st-note"><b>Rejected:</b> {e(sec["rejected"])}</p>'
+        if sec.get("note"):
+            body += f'<p class="st-note">{e(sec["note"])}</p>'
+        moments = ""
+        if sec.get("moments"):
+            moments = '<div class="st-moments">' + "".join(
+                f'<div class="st-moment">{fig(m)}<div class="st-ann reveal"><h4>{e(m["t"])}</h4><p>{e(m["d"])}</p></div></div>'
+                for m in sec["moments"]) + "</div>"
+        imgs = ""
+        if sec.get("imgs"):
+            imgs = f'<div class="st-imgs" style="--cols:{sec.get("cols", 1)}">' + "".join(fig(m) for m in sec["imgs"]) + "</div>"
+        out += (f'<section class="st" id="{e(sec["id"])}"><div class="st-head"><span class="st-num">{k:02d}</span>'
+                f'<span class="st-label">{e(sec["label"])}</span></div><div class="st-body"><h2 class="reveal">{e(sec["title"])}</h2>{body}</div>'
+                f'{moments}{imgs}</section>')
+    return f'<div class="story">{out}</div>'
+
+
 def project_page(i, p):
     meta = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in p["meta"].items())
     stats = ""
@@ -480,8 +516,7 @@ def project_page(i, p):
     <dl class="meta">{meta}</dl>
   </header>
   {stats}
-  <section class="blocks">{blocks}</section>
-  <section class="gallery">{gallery}</section>
+  {story_html(p, shots) if p.get("story") else f'<section class="blocks">{blocks}</section><section class="gallery">{gallery}</section>'}
   <a class="next" href="/{nxt['slug']}/" style="--tint:{nxt['color']}">
     <span class="note">up next</span>
     <h2>{e(nxt['title'])} <i>→</i></h2>

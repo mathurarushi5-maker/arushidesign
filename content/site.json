@@ -275,13 +275,274 @@
       "color": "#D9E4B5",
       "cover": "catalyst-bank/01.webp",
       "summary": "A brand identity and landing page for a UK business bank that acts as a growth partner.",
-      "intro": "Catalyst Bank helps entrepreneurs and small business owners. The goal was a clean, elegant identity and landing page that speaks to people looking to elevate their business.",
+      "intro": "A two-week solo concept: I designed the brand and landing page for Catalyst, a UK business bank built to feel like a growth partner, not a vault. The result is a complete identity system and a responsive landing page.",
       "meta": {
+        "Role": "Solo designer: brand and web",
+        "Timeline": "2 weeks",
+        "Type": "Concept project",
         "Tools": "Figma, Adobe Illustrator, ChatGPT, Canva"
       },
       "vision": "To make banking easier for small businesses by being their growth partner, their catalyst to success.",
       "mission": "To become a leader in business banking for entrepreneurs by delivering reliable financial support and connectivity to technology.",
-      "cat": "brand product"
+      "cat": "brand product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "A bank named after the thing that speeds up a reaction.",
+          "p": [
+            "Catalyst is a hypothetical UK bank for entrepreneurs and small business owners. In chemistry, a catalyst speeds up a reaction without being used up, which is exactly the role a good business bank should play.",
+            "I worked alone across strategy, naming, visual identity and the landing page, over two weeks."
+          ],
+          "imgs": [
+            {
+              "n": 1,
+              "cap": "The Catalyst landing page, designed for the moment a founder is comparing banks."
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Business banking talks to institutions, not to the people running them.",
+          "p": [
+            "Small business owners (bakers, farmers, first-time founders) open a business account at a stressful moment. They need to feel that the bank understands their ambitions, not just their balance."
+          ],
+          "list": [
+            [
+              "What was broken",
+              "Traditional bank sites lead with products, rates and legal copy. Challenger banks feel friendly but often read as consumer apps, which makes it hard to trust them with a whole business."
+            ],
+            [
+              "Why it mattered",
+              "For the business, a bank is a long relationship that starts with a first impression. If the landing page doesn't build trust and ambition within seconds, the founder moves on to the next tab."
+            ]
+          ]
+        },
+        {
+          "id": "goals",
+          "label": "Goals and success metrics",
+          "title": "Feel established enough to trust, and fresh enough to grow with.",
+          "list": [
+            [
+              "Goal 1: Trust",
+              "Signal stability and credibility on a par with the high-street banks."
+            ],
+            [
+              "Goal 2: Growth",
+              "Make the brand feel like a partner in the customer's success, not a gatekeeper."
+            ],
+            [
+              "Goal 3: Clarity",
+              "Help a founder understand the offer and take the next step within one scroll."
+            ]
+          ],
+          "note": "Because this was a concept, nothing went live. If it launched, I'd track: the click-through rate on “Open an account”, the scroll depth to the pricing and support section, and a 5-second test asking people to describe the brand in three words, with “trustworthy” and “modern” as the target answers."
+        },
+        {
+          "id": "research",
+          "label": "Research and insights",
+          "title": "I audited how UK banks look, speak and sell.",
+          "p": [
+            "I studied the design language of traditional high-street banks (Lloyds, Halifax, Santander, Tesco Bank) and newer banks (Metro Bank, Monzo). I compared logos, colour, typography, photography, tone of voice and landing-page structure."
+          ],
+          "compare": {
+            "head": [
+              "",
+              "Traditional banks",
+              "Newer banks"
+            ],
+            "rows": [
+              [
+                "Colour",
+                "Deep, corporate primaries (green, blue, red)",
+                "Bright, playful accent colours"
+              ],
+              [
+                "Tone",
+                "Formal, product-led, cautious",
+                "Casual, human, app-first"
+              ],
+              [
+                "Imagery",
+                "Stock lifestyle photos",
+                "Product UI and illustration"
+              ],
+              [
+                "Feels",
+                "Safe, but distant",
+                "Friendly, but consumer-grade"
+              ]
+            ]
+          },
+          "list": [
+            [
+              "Insight 1",
+              "Trust comes from restraint. Calm layouts, generous space and a confident mark matter more than bright colour."
+            ],
+            [
+              "Insight 2",
+              "No bank owned “growth” visually. Most brands showed money or security, not progress."
+            ],
+            [
+              "Insight 3",
+              "Real customer faces and stories made newer banks feel accountable. Business owners want to see people like themselves."
+            ]
+          ]
+        },
+        {
+          "id": "exploration",
+          "label": "Exploration",
+          "title": "From a connection diagram to a hexagon.",
+          "p": [
+            "I started from the idea of a catalyst: a central node that connects and accelerates. Early marks were open line-and-node forms. On their own they felt technical and fragile, closer to a tech start-up than a bank.",
+            "Enclosing the node in a hexagon (the shape of a molecule, a honeycomb and a strong structure) gave it the weight a bank needs. The hexagon then extended into a honeycomb pattern for cards, posters and backgrounds."
+          ],
+          "rejected": "I rejected a navy-and-gold direction because it blended into the traditional banks, and a neon palette because it read as a consumer app.",
+          "imgs": [
+            {
+              "n": 8,
+              "cap": "Horizontal lockup on its construction grid."
+            },
+            {
+              "n": 9,
+              "cap": "Stacked lockup for square formats."
+            },
+            {
+              "n": 14,
+              "cap": "The mark: a catalyst node held in a hexagon."
+            },
+            {
+              "n": 15,
+              "cap": "The hexagon, extended into a honeycomb pattern."
+            }
+          ],
+          "cols": 4
+        },
+        {
+          "id": "decisions",
+          "label": "Design decisions",
+          "title": "Every choice had to earn trust or signal growth.",
+          "list": [
+            [
+              "Olive and lime, not navy",
+              "Greens say growth and money without copying Lloyds. The olive-to-yellow range keeps the brand warm and optimistic, and stands apart from both camps."
+            ],
+            [
+              "Cream instead of white",
+              "A warm #FEF9E0 base feels softer and more premium than clinical white, and makes the yellows glow."
+            ],
+            [
+              "Honeycomb as a system",
+              "One shape works as the logo, a card texture and a layout motif, so the brand looks consistent even with very little copy."
+            ],
+            [
+              "Real people up front",
+              "Testimonials from real business types (a farmer, a baker) answer “is this bank for someone like me?” before the founder has to ask."
+            ]
+          ],
+          "imgs": [
+            {
+              "n": 3,
+              "cap": "The palette: olive #5F6C37, lime #C2BC4A, forest #2B2E16, sun #FFD43A, cream #FEF9E0."
+            },
+            {
+              "n": 7,
+              "cap": "Cards pair a bold front with an at-a-glance account summary."
+            }
+          ],
+          "cols": 2
+        },
+        {
+          "id": "solution",
+          "label": "Solution",
+          "title": "A landing page and a brand that work everywhere.",
+          "moments": [
+            {
+              "n": 22,
+              "t": "1. One scroll, one story",
+              "d": "The page runs from the hero, to why Catalyst, to cards, to support for every business type, to client stories. Each section answers the next question a founder would ask."
+            },
+            {
+              "n": 6,
+              "t": "2. Cards that sell the relationship",
+              "d": "Instead of a list of features, the cards section shows savings and current accounts together, so the product feels like a dashboard for growth."
+            },
+            {
+              "n": 12,
+              "t": "3. Proof from people like you",
+              "d": "A testimonial carousel with faces, star ratings and real business types closes the page on trust, right before the footer."
+            }
+          ],
+          "imgs": [
+            {
+              "n": 17
+            },
+            {
+              "n": 16
+            },
+            {
+              "n": 18
+            },
+            {
+              "n": 2
+            },
+            {
+              "n": 23
+            },
+            {
+              "n": 4
+            }
+          ],
+          "cols": 3
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "A complete, ready-to-build brand in two weeks.",
+          "p": [
+            "As a concept project, success meant a coherent system rather than live metrics. I delivered:"
+          ],
+          "bullets": [
+            "A name, positioning, vision and mission",
+            "A logo, palette, honeycomb pattern and type system",
+            "A full responsive landing page in Figma",
+            "Debit card designs in three colourways",
+            "Business cards, subway posters and a campaign line (#YourSuccessElement)"
+          ],
+          "imgs": [
+            {
+              "n": 19
+            },
+            {
+              "n": 20
+            },
+            {
+              "n": 21
+            }
+          ],
+          "cols": 3
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I learned, and what I'd do next.",
+          "list": [
+            [
+              "What I learned",
+              "A strong brand idea makes many decisions for you. Once “catalyst” meant both a molecule and a hexagon, colour, pattern and layout all fell into place."
+            ],
+            [
+              "What I'd do differently",
+              "Test with real small business owners earlier. I relied on a design-language audit; a few interviews would have sharpened the copy and the order of the sections."
+            ],
+            [
+              "What's next",
+              "Design the account-opening flow and a mobile app home screen, then run a 5-second test and a first-click test on the landing page."
+            ]
+          ]
+        }
+      ]
     },
     {
       "slug": "mau-jewels",
