@@ -110,7 +110,12 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 0.98; let
 .stage .screen { border: 1.1cqw solid #16150f; border-radius: 2.2cqw 2.2cqw 0 0; overflow: hidden; aspect-ratio: 16 / 10; background: #fff; }
 .stage .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .stage .base { height: 1.8cqw; width: 108%; margin: 0 -4%; background: #2a2a28; border-radius: 0 0 2.4cqw 2.4cqw; }
-.stage .photo { left: 12%; top: 13%; width: 76%; transform: none; }
+.stage .photo { left: 6%; top: 9%; width: 88%; aspect-ratio: 16 / 11; transform: none; border-radius: 1cqw; }
+.stage .photo img { height: 100%; object-fit: cover; object-position: top center; }
+.s-mau-jewels .photo { background: #763564; }
+.s-sticks-and-wicks .photo { background: #f7cb8a; }
+.s-mau-jewels .photo img, .s-sticks-and-wicks .photo img { object-fit: contain; object-position: center; }
+.s-catalyst-bank .photo img { object-position: center 45%; }
 .stage.cut .f1, .stage.cut .f2 { background: none; box-shadow: none; overflow: visible; border-radius: 0; }
 .stage.cut .f1 img, .stage.cut .f2 img { filter: drop-shadow(0 1.6cqw 2cqw rgba(0,0,0,.3)); }
 .stage.device .f1 { right: 3%; bottom: 7%; width: 34%; z-index: 3; }
@@ -399,7 +404,7 @@ body, .tile, .about, .chip, .btn { transition: background-color .4s, color .4s; 
 @media (prefers-reduced-motion: reduce) { .exp[data-v="path"] li:nth-child(1) .pin::after { animation: none; } }
 
 /* off the clock: embedded interactive section */
-.life.otc-sec { padding: 0; background: #fdf1f1; }
+.life.otc-sec { padding: 0; background: transparent; }
 .otc { display: block; width: 100%; height: 900px; border: 0; background: transparent; }
 .otc.full { position: fixed; inset: 0; width: 100vw !important; height: 100vh !important; z-index: 40; background: #fdf1f1; margin: 0; }
 
@@ -2179,6 +2184,7 @@ html[data-theme="cottage"] .back::after,html[data-theme="cottage"] .li-back::aft
 .st .shot figcaption { padding: 10px 4px 0; font-size: 14px; color: var(--muted); cursor: auto; }
 .st-moments { display: grid; gap: 6vh; margin-top: 4vh; }
 .st-moment { display: grid; grid-template-columns: 3fr 2fr; gap: 40px; align-items: center; }
+.st-moment:nth-child(even) { grid-template-columns: 2fr 3fr; }
 .st-moment:nth-child(even) .shot { order: 2; }
 .st-moment:first-child .shot { max-height: 80vh; overflow-y: auto; }
 .st-ann h4 { font-family: var(--hand); font-size: 30px; color: var(--blue); font-weight: 700; margin-bottom: 10px; }
@@ -2187,7 +2193,7 @@ html[data-theme="cottage"] .back::after,html[data-theme="cottage"] .li-back::aft
   .st { grid-template-columns: 1fr; padding: 6vh 0; }
   .st-head { position: static; flex-direction: row; align-items: baseline; gap: 12px; }
   .st-imgs { grid-template-columns: repeat(min(var(--cols, 1), 2), 1fr); }
-  .st-moment { grid-template-columns: 1fr; gap: 16px; }
+  .st-moment, .st-moment:nth-child(even) { grid-template-columns: 1fr; gap: 16px; }
   .st-moment:nth-child(even) .shot { order: 0; }
 }
 
@@ -2207,6 +2213,13 @@ html[data-theme="cottage"] .back::after,html[data-theme="cottage"] .li-back::aft
 .st-ann h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.08; margin-bottom: 28px; }
 .st-moments:has(.st-ann h2) { margin-top: 0; }
 .st .shot video { display: block; width: 100%; height: auto; border-radius: 24px; }
+/* laptop frame for walkthrough videos */
+.st .shot.laptop { width: min(100%, 980px); margin: 0 auto; border-radius: 0; overflow: visible; background: none; box-shadow: none; }
+.st .shot.laptop .lt-screen { position: relative; width: 86%; margin: 0 auto; padding: 2.4% 2.4% 3%; background: #1b1715; border-radius: 18px 18px 6px 6px; box-shadow: inset 0 0 0 1.5px #3a3330, 0 30px 60px -30px rgba(43,20,9,.45); }
+.st .shot.laptop .lt-screen::before { content: ""; position: absolute; top: 1%; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #3d3633; }
+.st .shot.laptop video { border-radius: 3px; background: #000; }
+.st .shot.laptop .lt-base { position: relative; height: 18px; margin-top: -1px; background: linear-gradient(#d9d4d0, #a8a29e 70%, #8c8682); border-radius: 2px 2px 14px 14px / 2px 2px 100% 100%; box-shadow: 0 18px 30px -14px rgba(43,20,9,.45); }
+.st .shot.laptop .lt-base::before { content: ""; position: absolute; top: 0; left: 50%; width: 14%; height: 7px; transform: translateX(-50%); background: #a29b97; border-radius: 0 0 10px 10px; }
 /* bento: tiles span --c columns / --r rows; multi-row tiles crop to fill */
 .st-imgs.grid { grid-auto-flow: dense; }
 .st-imgs.grid .shot { grid-column: span var(--c, 1); grid-row: span var(--r, 1); aspect-ratio: auto !important; }
@@ -2261,3 +2274,14 @@ html[data-theme="cottage"] .back::after,html[data-theme="cottage"] .li-back::aft
   mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent),linear-gradient(to bottom,transparent,#000 64px,#000 calc(100% - 64px),transparent);
   mask-composite:intersect}
 @media (max-width:760px){.story::before{inset:0 4px}}
+
+/* journey deck: match the Work cards (soft pastels, no heavy outlines) */
+:root:not([data-theme="cottage"]) .jd-t{border:1px solid color-mix(in srgb,var(--ink) 10%,transparent);box-shadow:0 18px 40px -22px rgba(43,20,9,.45);background:#DCD6FF;color:var(--ink)}
+:root:not([data-theme="cottage"]) .jd-t:nth-child(3n+2){background:#FFC9C9}
+:root:not([data-theme="cottage"]) .jd-t:nth-child(3n){background:#D9E4B5}
+:root:not([data-theme="cottage"]) .jd-t .jp-stub{background:rgba(255,255,255,.4);border-left:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+:root:not([data-theme="cottage"]) .jp-stamp{border-color:var(--blue);outline-color:var(--blue);color:var(--blue)}
+:root:not([data-theme="cottage"]) .jd-t .jp-ic{background:var(--bg);border:0;box-shadow:0 4px 12px -4px rgba(43,20,9,.3)}
+:root:not([data-theme="cottage"]) .jd-t .jp-bar{opacity:.55}
+:root:not([data-theme="cottage"]) .jd-n{background:var(--ink);color:var(--bg);border:0}
+@media(max-width:700px){:root:not([data-theme="cottage"]) .jd-t .jp-stub{border-left:0;border-top:2px dashed color-mix(in srgb,var(--ink) 30%,transparent)}}

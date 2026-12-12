@@ -300,7 +300,7 @@ def thumb(p):
             '<div class="base"></div></div>')
         inner = (
             main
-            + img(fl[0], "f1", 5) + img(fl[1], "f2", -5)
+            + (img(fl[0], "f1", 5) + img(fl[1], "f2", -5) if fl else "")
         )
     elif t["type"] == "stat":
         fl = t["floats"]
@@ -456,8 +456,8 @@ def story_html(p, shots):
         s = shots[m["n"] - 1]
         cap = f'<figcaption>{e(m["cap"])}</figcaption>' if m.get("cap") else ""
         if s["file"].endswith(".mp4"):
-            return (f'<figure class="{cls} reveal"><video src="/{s["file"]}" width="{s.get("w", "")}" height="{s.get("h", "")}" '
-                    f'autoplay muted loop playsinline preload="metadata"></video>{cap}</figure>')
+            return (f'<figure class="{cls} laptop reveal"><div class="lt-screen"><video src="/{s["file"]}" width="{s.get("w", "")}" height="{s.get("h", "")}" '
+                    f'autoplay muted loop playsinline preload="metadata"></video></div><div class="lt-base"></div>{cap}</figure>')
         if m.get("c") or m.get("r"):
             cls += " fill" if m.get("r", 1) > 1 else ""
             sp = f' style="--c:{m.get("c", 1)};--r:{m.get("r", 1)};aspect-ratio:{s.get("w")}/{s.get("h")}"'

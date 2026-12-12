@@ -2,89 +2,137 @@
  "tactilebrush": [
   {
    "file": "assets/img/tactilebrush/01.webp",
-   "alt": "haptic exp preview.png",
-   "w": 1600,
-   "h": 1591
+   "alt": "Plate 00: glass doesn't push back",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/02.webp",
-   "alt": "Leap-Motion-200000PCS-in-Stock-Game-Cont",
-   "w": 549,
-   "h": 366
+   "alt": "Plate 01: calibrate your pressure range",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/03.webp",
-   "alt": "",
-   "w": 938,
-   "h": 469
+   "alt": "Plate 02: brush and surface specimens",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/04.webp",
-   "alt": "",
-   "w": 760,
-   "h": 405
+   "alt": "Plate 03: painting with the skill-transfer guide",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/05.webp",
-   "alt": "Stylus connection setup 1.png",
-   "w": 1600,
-   "h": 1280
+   "alt": "Plate 04: pressure curve, dials and gestures",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/06.webp",
-   "alt": "Grip detection and haptic sync.png",
-   "w": 1600,
-   "h": 1280
+   "alt": "Plate 05: study findings",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/07.webp",
-   "alt": "Sensitivity calliberation.png",
-   "w": 1600,
-   "h": 1328
+   "alt": "Brush ledger and guide score",
+   "w": 2000,
+   "h": 863
   },
   {
    "file": "assets/img/tactilebrush/08.webp",
-   "alt": "haptic experience preview 2.png",
+   "alt": "Ruler navigation and ramp-up meter",
+   "w": 2000,
+   "h": 246
+  },
+  {
+   "file": "assets/img/tactilebrush/09.webp",
+   "alt": "Direction not taken, step 1: Calibrate",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/tactilebrush/10.mp4",
+   "alt": "Tactile Brush walkthrough",
    "w": 1600,
-   "h": 1280
+   "h": 1000
+  },
+  {
+   "file": "assets/img/tactilebrush/11.webp",
+   "alt": "Direction not taken, step 2: Feel",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/tactilebrush/12.webp",
+   "alt": "Direction not taken, step 3: Paint",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/tactilebrush/13.webp",
+   "alt": "Direction not taken, step 4: Tune",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/tactilebrush/14.webp",
+   "alt": "Direction not taken, step 5: Proof",
+   "w": 2000,
+   "h": 1250
   }
  ],
  "creative-flow-ai": [
   {
    "file": "assets/img/creative-flow-ai/01.webp",
-   "alt": "Gradient Background",
-   "w": 1800,
-   "h": 1200
+   "alt": "CreativeFlow dashboard",
+   "w": 2000,
+   "h": 1389
   },
   {
    "file": "assets/img/creative-flow-ai/02.webp",
-   "alt": "Abstract Infinity Loop",
-   "w": 1225,
-   "h": 803
+   "alt": "Script editor with AI margin notes",
+   "w": 2000,
+   "h": 1671
   },
   {
    "file": "assets/img/creative-flow-ai/03.webp",
-   "alt": "Dashboard.png",
-   "w": 1600,
-   "h": 1540
+   "alt": "B-roll matched to each scene",
+   "w": 2000,
+   "h": 1671
   },
   {
    "file": "assets/img/creative-flow-ai/04.webp",
-   "alt": "Music Matcher.png",
-   "w": 1600,
-   "h": 1280
+   "alt": "Mood map for music",
+   "w": 2000,
+   "h": 1671
   },
   {
    "file": "assets/img/creative-flow-ai/05.webp",
-   "alt": "B-roll Finder.png",
-   "w": 1600,
-   "h": 1280
+   "alt": "Final cut timeline and player",
+   "w": 2000,
+   "h": 1671
   },
   {
    "file": "assets/img/creative-flow-ai/06.webp",
-   "alt": "Script Output.png",
+   "alt": "AI notes as tracked changes",
+   "w": 1180,
+   "h": 870
+  },
+  {
+   "file": "assets/img/creative-flow-ai/07.webp",
+   "alt": "Assembled timeline: video, script, music",
+   "w": 2000,
+   "h": 500
+  },
+  {
+   "file": "assets/img/creative-flow-ai/08.mp4",
+   "alt": "CreativeFlow walkthrough",
    "w": 1600,
-   "h": 1280
+   "h": 1000
   }
  ],
  "netflix-game-discovery": [
@@ -556,7 +604,7 @@
   },
   {
    "file": "assets/img/mau-jewels/25.webp",
-   "alt": "Circle pavé bracelet",
+   "alt": "Circle pav\u00e9 bracelet",
    "w": 735,
    "h": 1105
   },

@@ -13,61 +13,47 @@
     "creative-flow-ai": {
       "type": "device",
       "stage": "#C9C1FF",
-      "main": "creative-flow-ai/06.webp",
-      "floats": [
-        "creative-flow-ai/03.webp",
-        "creative-flow-ai/04.webp"
-      ]
+      "main": "creative-flow-ai/01.webp",
+      "floats": [],
+      "plain": true
     },
     "tactilebrush": {
       "type": "device",
-      "stage": "#FFBE9F",
-      "main": "tactilebrush/01.webp",
-      "floats": [
-        "tactilebrush/05.webp",
-        "tactilebrush/07.webp"
-      ]
+      "stage": "#B9C6F2",
+      "main": "tactilebrush/thumb.webp",
+      "floats": [],
+      "plain": true
     },
     "netflix-game-discovery": {
       "type": "device",
       "stage": "#E6CFC9",
-      "main": "netflix-game-discovery/01.webp",
-      "floats": [
-        "netflix-game-discovery/06.webp",
-        "netflix-game-discovery/17.webp"
-      ],
-      "sbg": "#ffffff"
+      "main": "netflix-game-discovery/thumb.webp",
+      "floats": [],
+      "plain": true
     },
     "catalyst-bank": {
       "type": "device",
       "plain": true,
       "stage": "#C5D68F",
-      "main": "catalyst-bank/01.webp",
-      "floats": [
-        "catalyst-bank/12.webp",
-        "catalyst-bank/07.webp"
-      ],
+      "main": "catalyst-bank/02.webp",
+      "floats": [],
       "cut": true
     },
     "mau-jewels": {
       "type": "device",
       "stage": "#D9A7E0",
       "main": "mau-jewels/01.webp",
-      "floats": [
-        "mau-jewels/12.webp",
-        "mau-jewels/06.webp"
-      ],
-      "sbg": "#74335f"
+      "floats": [],
+      "sbg": "#74335f",
+      "plain": true
     },
     "sticks-and-wicks": {
       "type": "device",
-      "stage": "#B9A5E3",
-      "main": "sticks-and-wicks/04.webp",
-      "floats": [
-        "sticks-and-wicks/07.webp",
-        "sticks-and-wicks/10.webp"
-      ],
-      "sbg": "#fffbd6"
+      "stage": "#E8A35E",
+      "main": "sticks-and-wicks/14.webp",
+      "floats": [],
+      "sbg": "#fffbd6",
+      "plain": true
     }
   },
   "private": {
@@ -171,20 +157,21 @@
     {
       "slug": "tactilebrush",
       "title": "Tactile Brush",
-      "kind": "Case study",
+      "kind": "Workshop project",
       "tags": [
         "Human-Computer Interaction",
         "User Research"
       ],
-      "color": "#FFD9C7",
+      "color": "#EEEAF7",
       "cover": "tactilebrush/01.webp",
       "summary": "A haptic feedback system that bridges the tactile gap between digital and traditional painting.",
-      "intro": "Can gesture-based and haptic interactions make digital creation more intuitive, expressive and physically sustainable? Tactile Brush explores a multisensory interface for realistic digital painting.",
+      "intro": "Can haptic feedback make digital painting feel like painting again? Tactile Brush is an interface that gives a screen the push-back of bristle on canvas. I designed it solo during a five-week workshop and tested it with about 20 artists.",
       "meta": {
-        "Role": "HCI Researcher & Interaction Designer",
-        "Duration": "5 weeks",
-        "Tools": "Figma, Adobe Fresco, Sensel Morph / Apple Pencil",
-        "Type": "Multisensory interaction research"
+        "Role": "HCI Researcher & Interaction Designer (solo)",
+        "Timeline": "June 2026 · 5 weeks",
+        "Context": "Workshop project",
+        "Study": "~20 artists, online and in person",
+        "Tools": "Figma, Adobe Fresco, Sensel Morph / Apple Pencil"
       },
       "stats": [
         [
@@ -204,44 +191,384 @@
           "of artists prefer haptics"
         ]
       ],
-      "cat": "research product"
+      "cat": "research product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Teaching a screen to push back.",
+          "p": [
+            "Painters think with their hands. Bristle drag, canvas weave and wet paint all tell them how a stroke is going. A screen answers every stroke the same way, so artists moving from traditional to digital lose that feedback first.",
+            "Tactile Brush is a haptic interface that brings it back: different resistance and texture for every brush and surface, pressure and gesture controls tuned to your hand, and a guide that helps traditional skills carry over."
+          ],
+          "note": "Interactive prototype. Device linking and haptic output are simulated, and a mouse stands in for pressure and tilt. Live prototype: link coming soon."
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Glass doesn't push back.",
+          "p": [
+            "Every brush feels the same on glass, and every surface feels like nothing. Without that feedback, strokes are harder to control, painting is more tiring, and skills built over years with real brushes transfer slowly."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Three rules the design had to keep.",
+          "list": [
+            [
+              "Make feel visible",
+              "Every haptic value, from resistance to grain to vibration, has a readout, so you can see what your hand is meant to feel."
+            ],
+            [
+              "Tune to the hand",
+              "Calibration, the pressure curve and the dials adapt the brush to the artist, not the other way round."
+            ],
+            [
+              "Guide, don't correct",
+              "The skill-transfer guide scores a stroke and offers one fix. The artist decides whether to take it."
+            ]
+          ]
+        },
+        {
+          "id": "flow",
+          "label": "The flow",
+          "title": "Four plates from first touch to first stroke.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "1. Calibrate: set your range",
+              "d": "Every hand presses differently. Press and hold the plate, and your lightest and firmest touch are mapped onto the brush, so firm means the same thing for everyone."
+            },
+            {
+              "n": 3,
+              "t": "2. Specimens: feel before you paint",
+              "d": "Pick a brush and a surface, then rub the plate. Resistance, vibration and grain update live, and a waveform shows the haptic output your hand would feel."
+            },
+            {
+              "n": 4,
+              "t": "3. Paint: a guide that scores the line",
+              "d": "Trace the long curve in one pass and get an accuracy score. If the line wobbles, the guide suggests one fix, like more stabiliser, which you can accept or dismiss."
+            },
+            {
+              "n": 5,
+              "t": "4. Tune: shape the response",
+              "d": "Drag the pressure curve and watch your live pressure plotted on it. Dials set tilt response, stabiliser and haptic strength, and switches turn on gestures like palm rejection and tilt to shade."
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "label": "Details",
+          "title": "Small things that make feel readable.",
+          "p": [
+            "The brush ledger lists every brush with a sample trace and a drag value, so you can compare how they feel before choosing one. And the ruler at the bottom is both the navigation and a progress meter: as each step is done, an illustrative ramp-up to proficiency counts down from ten weeks."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 7
+                }
+              ]
+            },
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direction",
+          "label": "Another direction",
+          "title": "The direction I didn't take.",
+          "p": [
+            "I explored two directions for the same product. The first, a dark night studio with a sidebar of steps, was moody and atmospheric, but it looked like any creative app and hid the very thing Tactile Brush is about.",
+            "So I went with a material test report. Feel is something you can't see, and the language of a lab report, with specimens, figures and readouts, makes it measurable. It keeps the paint the most expressive thing on screen, and moving across the plates feels like turning the pages of a report rather than clicking through a wizard."
+          ],
+          "carousel": [
+            {
+              "n": 9
+            },
+            {
+              "n": 11
+            },
+            {
+              "n": 12
+            },
+            {
+              "n": 13
+            },
+            {
+              "n": 14
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "label": "Findings",
+          "title": "Half the time to feel at home.",
+          "p": [
+            "I tested Tactile Brush with about 20 artists, online and in person, comparing painting with haptic feedback against painting on plain glass. Skills transferred 50% faster, strokes were 34% more accurate, satisfaction was 31% higher, and 91% of artists preferred painting with haptics."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "Taking it off the screen.",
+          "bullets": [
+            "Test on an iPad with Apple Pencil, using real pressure and tilt",
+            "Integrate the Sensel Morph SDK for real haptic output",
+            "Run a longer study to see whether the faster skill transfer holds over weeks",
+            "Bring the specimen library to more brushes and surfaces"
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I took away.",
+          "p": [
+            "Designing for touch meant designing for something the screen can't show. The breakthrough was making feel visible: once resistance and grain had a number and a waveform, artists could talk about them, and I could design around them.",
+            "Exploring two directions also showed me that visual language is a design decision, not decoration. The test report made the idea clearer than any single feature did."
+          ]
+        },
+        {
+          "id": "walkthrough",
+          "label": "Walkthrough",
+          "title": "See it in motion.",
+          "p": [
+            "From glass to canvas in under a minute: setting a pressure range, rubbing a specimen, tracing the guide and tuning the curve."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "creative-flow-ai",
       "title": "CreativeFlow AI",
-      "kind": "UX case study · GenAI",
+      "kind": "Hackathon winner",
       "tags": [
         "AI",
         "Product design",
-        "Design system"
+        "Prototyping"
       ],
       "color": "#DCD6FF",
-      "cover": "creative-flow-ai/03.webp",
-      "summary": "An AI-powered assistant that takes creators from script to final cut.",
-      "intro": "A concept platform helping creators, marketers and businesses produce video faster, with intelligent writing assistance, automated B-roll suggestions and mood-based music matching.",
+      "cover": "creative-flow-ai/01.webp",
+      "summary": "A two-day solo hackathon concept: an AI assistant that takes creators from script to final cut.",
+      "intro": "A concept prototype for creators, marketers and small businesses. You write the script; AI finds the footage, suggests the music and assembles the cut. I built it solo in two days for Adobe's Design with AI recruitment hackathon, and it won.",
       "meta": {
-        "Role": "UX / Product Designer",
-        "Duration": "4 weeks",
-        "Tools": "Claude Code, Claude Design",
-        "Type": "Concept project"
+        "Role": "Product Designer (solo)",
+        "Timeline": "Feb 2026 · 2 days",
+        "Context": "Adobe recruitment hackathon: Design with AI",
+        "Outcome": "Winner",
+        "Tools": "Claude Code, Claude Design"
       },
-      "stats": [
-        [
-          "6",
-          "core screens"
-        ],
-        [
-          "45+",
-          "components"
-        ],
-        [
-          "60%",
-          "time saved"
-        ]
-      ],
-      "challenge": "Creators spend around 60% of their time on non-creative tasks like finding stock footage and music. How might AI reduce friction in the creative workflow?",
-      "insight": "Users don't want AI to replace their creativity. They want it to handle the tedious parts so they can focus on telling their story.",
-      "cat": "ai product"
+      "cat": "ai product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Two days, one brief, one job offer.",
+          "p": [
+            "Adobe ran a recruitment drive as a hackathon, with one theme: Design with AI. I worked solo and had two days to go from a problem to something people could click through.",
+            "CreativeFlow is the result: a concept prototype of a hypothetical product that takes a creator from a written script to a finished video. It won the hackathon, and the win led to my role as a Product Designer at Adobe."
+          ],
+          "note": "Concept prototype. Footage matching, co-writer replies and music are simulated. Live prototype: link coming soon."
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Creators spend more time searching than creating.",
+          "p": [
+            "Small businesses, marketers and creators all need short videos. Writing the story is the part they enjoy. The hours go everywhere else: hunting stock footage, auditioning music, lining clips up on a timeline."
+          ],
+          "figs": [
+            [
+              "60%",
+              "of a typical edit spent searching for footage and music"
+            ],
+            [
+              "15%",
+              "projected with CreativeFlow"
+            ],
+            [
+              "~42 min",
+              "projected saving on a three-scene video"
+            ]
+          ],
+          "note": "All figures are projected assumptions for the concept, not measured data."
+        },
+        {
+          "id": "insight",
+          "label": "Insight",
+          "title": "Take the tedious parts, not the creative ones.",
+          "pull": "People don't want AI to replace their creativity. They want it to take the tedious parts so they can focus on the story.",
+          "p": [
+            "That became the rule for every screen: AI does the searching and the assembling, and the person makes every creative call."
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Three rules the design had to keep.",
+          "list": [
+            [
+              "AI suggests, you decide",
+              "Every suggestion can be accepted, dismissed or swapped. Nothing changes without the creator saying yes."
+            ],
+            [
+              "Show the time it gives back",
+              "A counter in the sidebar adds up the minutes of searching saved as each step is done."
+            ],
+            [
+              "One flow, script to cut",
+              "Four steps in order. The script drives the footage, the subtitles and the timeline, so nothing is entered twice."
+            ]
+          ]
+        },
+        {
+          "id": "flow",
+          "label": "The flow",
+          "title": "Four steps from script to final cut.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "1. Script: notes in the margin, not a rewrite",
+              "d": "Suggestions appear like tracked changes: the original struck through, a rewrite and a one-line reason. Accept or dismiss each one. A co-writer chat handles bigger asks, like a stronger hook or a call to action."
+            },
+            {
+              "n": 3,
+              "t": "2. B-roll: footage, found",
+              "d": "Each scene is read and matched to a clip, with a match score. Three alternatives sit beside it, so changing your mind is one click instead of a new search."
+            },
+            {
+              "n": 4,
+              "t": "3. Music: pick a feeling, not a genre",
+              "d": "Drag a point across a map from calm to driving and cool to warm, and the tracks re-rank by how close they are. Mood chips give a starting point, and every track can be previewed."
+            },
+            {
+              "n": 5,
+              "t": "4. Final cut: already on the timeline",
+              "d": "Scenes, footage, subtitles from the script and the soundtrack arrive assembled. Press play, check it, export."
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "label": "Details",
+          "title": "Small things that build trust.",
+          "p": [
+            "Two details carry most of the trust. AI notes borrow the tracked-changes pattern people already know from documents, so it's always clear what the AI wrote and what you wrote. And the timeline shows the script under the footage, so you can see exactly which line every clip is serving."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "building",
+          "label": "Building it",
+          "title": "Designed and built with AI in two days.",
+          "p": [
+            "Static screens wouldn't show the idea, because the value is in how the steps connect. So I used Claude Code and Claude Design to build a working prototype: a single HTML file with no build step.",
+            "Where a real product would need models and libraries, the prototype simulates them: footage matching, the co-writer's replies, and music previews synthesised in the browser. That was enough for the judges to click through the whole story themselves."
+          ]
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "It won, and it got me the job.",
+          "p": [
+            "CreativeFlow won the hackathon, and the win led to my offer as a Product Designer at Adobe."
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "If it became a real product.",
+          "bullets": [
+            "Test with real creators to check the 60% assumption and measure the time actually saved",
+            "Connect real stock footage and music libraries",
+            "Brand kits, so fonts, colours and logos apply automatically",
+            "Export in different sizes for reels, stories and ads"
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I took away.",
+          "p": [
+            "Two days forces a decision about what matters. I cut everything that wasn't on the path from script to cut, and spent the time on the moments where AI hands control back to the person.",
+            "Building the prototype with AI changed what was possible in that time. I could test the flow as a working thing, not a set of mockups, and fix what felt wrong before anyone else saw it."
+          ]
+        },
+        {
+          "id": "walkthrough",
+          "label": "Walkthrough",
+          "title": "See it in motion.",
+          "p": [
+            "From script to final cut in under a minute: accepting an AI note, swapping a clip, choosing a mood and playing the assembled film."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 8
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "netflix-game-discovery",
@@ -1166,7 +1493,7 @@
         "Brand strategy",
         "Packaging"
       ],
-      "color": "#C9E5B0",
+      "color": "#FBE6CC",
       "cover": "sticks-and-wicks/01.webp",
       "summary": "A quirky, minimal brand for homegrown soy candles inspired by seasonal fruit.",
       "intro": "A self-initiated brand and packaging concept for a homegrown soy-candle maker. In one week I built a quirky, premium identity around a hand-drawn ampersand and three seasonal fruit scents.",

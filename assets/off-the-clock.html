@@ -2967,5 +2967,27 @@ if(window.ResizeObserver)new ResizeObserver(post).observe(sec);addEventListener(
 })();
 </script>
 
+<style>
+/* match the main site palette (sunset only; cottage keeps its own rules) */
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec{--acc:#c0341d}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec :is(.tr-eyebrow,.tr-card h3,.otc-open){color:var(--acc)}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .tr-card{box-shadow:0 14px 34px -18px rgba(43,20,9,.35)}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .tr-lime{background:#D9E4B5}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .tr-salmon{background:#FFC9C9}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .tr-white{background:#FBE6CC}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .tr-blue{background:#2b1409;color:#fff1e6}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .tr-blue :is(h3,.otc-open){color:#ffd23f}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .tr-blue p{color:#fff1e6}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .ic-o :is([fill="#c8f560"],[fill="#D2F26F"]){fill:#ffd23f}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .ic-o [fill="#2233FF"]{fill:#c0341d}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .ic-o,html:not([data-theme="cottage"]):not(.inroom) .tr-sec .ic-o *{stroke-width:1.8px}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .ic-o [stroke-width="6"]{stroke-width:3.5px}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .ic-o{stroke:#2b1409}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .tr-blue .ic-o{stroke:#2b1409}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec .tr-head h2 em{color:#c0341d}
+html:not([data-theme="cottage"]):not(.inroom) .tr-sec :is(.tr-head h2,.tr-lede){color:#2b1409}
+html:not([data-theme="cottage"]):not(.inroom) .tr-bb button{background:var(--acc)}
+html:not([data-theme="cottage"]):not(.inroom) :is(.tr-char,.tr-bb button):focus-visible{outline-color:#c0341d}
+</style>
 </body>
 </html>
