@@ -246,7 +246,7 @@
     {
       "slug": "netflix-game-discovery",
       "title": "Netflix Games Discovery",
-      "kind": "Product strategy",
+      "kind": "Case study",
       "tags": [
         "Product strategy",
         "Data-driven design"
@@ -254,14 +254,373 @@
       "color": "#FFC9C9",
       "cover": "netflix-game-discovery/01.webp",
       "summary": "How might we lift game discovery and first-time player conversion by 15% in six months?",
-      "intro": "A product strategy case study on creating a seamless bridge between Netflix's content and its gaming experience.",
+      "intro": "A product strategy case study on turning Netflix's 260 million viewers into players, by putting games where people already watch.",
       "meta": {
-        "Role": "Product Manager (portfolio project)",
-        "Timeline": "January 2026",
-        "Focus": "Product strategy, engagement, cross-platform",
+        "Role": "Product Manager (concept project)",
+        "Timeline": "Nov 2025 – Jan 2026 · 2 months",
+        "Focus": "Product strategy, discovery, engagement",
         "Tools": "Figma, Google Analytics (conceptual), A/B testing"
       },
-      "cat": "research product"
+      "cat": "research product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Netflix has games. Almost nobody knows.",
+          "p": [
+            "Netflix launched games in 2021 at no extra cost to subscribers. Despite more than 260 million members worldwide, only about 1% actively play, which is a big missed opportunity for the platform.",
+            "As a self-initiated, two-month project, I took the product manager's seat. I interviewed 15 subscribers, benchmarked competitors, and defined a strategy, three features, a phased rollout and the metrics to judge it."
+          ],
+          "note": "North-star metric, the Play-to-Watch ratio: the share of monthly active users who play at least one game session for every 10 hours of video they watch. My goal is to move it from an industry estimate of ~1% to 5%."
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Games are a destination nobody visits.",
+          "p": [
+            "Today games live in their own tab and row, cut off from the shows people actually come for. The journey leaks at every step."
+          ],
+          "figs": [
+            [
+              "80%",
+              "never discover the games section"
+            ],
+            [
+              "88%",
+              "of those who do, don't install a game"
+            ],
+            [
+              "65%",
+              "of installers don't return after Day 1"
+            ]
+          ],
+          "note": "Baseline figures are projected estimates, not Netflix data."
+        },
+        {
+          "id": "hypothesis",
+          "label": "Hypothesis",
+          "title": "Meet viewers where they already are.",
+          "pull": "If we create personalised game recommendations based on viewing behaviour and reduce friction in the discovery journey, we will increase first-time game installs by 15% and improve D7 retention by 7 percentage points within six months.",
+          "p": [
+            "Assumptions to validate:"
+          ],
+          "bullets": [
+            "Users who watch specific content are interested in related games",
+            "In-app game previews reduce install hesitation",
+            "Post-content CTAs capture high-intent moments",
+            "Personalisation increases perceived relevance"
+          ]
+        },
+        {
+          "id": "research",
+          "label": "Research",
+          "title": "15 conversations, five barriers.",
+          "p": [
+            "I interviewed 15 Netflix subscribers across the UK, aged 26 to 56: seven non-gamers, five casual gamers and three content bingers. Their answers grouped into five barriers."
+          ],
+          "insights": [
+            {
+              "t": "The invisible product",
+              "d": "People don't know Netflix has games, or assume they cost extra.",
+              "q": "Wait, Netflix has games? I've been a subscriber for 5 years and had no idea. Where are they even located in the app?",
+              "who": "Emma, 34 · Content binger"
+            },
+            {
+              "t": "The content affinity gap",
+              "d": "Love for a show never turns into play, because the game isn't offered when that love peaks.",
+              "q": "By the time I randomly discover there's a Squid Game game three months after I watched the show, I've moved on. Catch me when I'm still emotionally invested.",
+              "who": "Aisha, 29 · Casual gamer"
+            },
+            {
+              "t": "Commitment anxiety",
+              "d": "Downloading an unknown game feels like a gamble with time and storage.",
+              "q": "My phone storage is always full. I'm not installing a 500MB game unless I'm absolutely sure I'll play it. A demo would help me decide.",
+              "who": "Zara, 27 · Non-gamer"
+            },
+            {
+              "t": "The wrong platform",
+              "d": "Netflix is watched on the TV, but its games live on the phone.",
+              "q": "I'm sitting on my couch watching Netflix on my PS5, and you're telling me I have to pull out my phone to play games? The controller is literally in my hand.",
+              "who": "Ryan, 29 · Casual gamer"
+            },
+            {
+              "t": "Gamer identity",
+              "d": "'Gaming' sounds hardcore. Casual players don't see themselves in it.",
+              "q": "I loved playing 'A Little to the Left', but I wouldn't call myself a gamer. If Netflix called it 'cosy puzzles' or something, I'd definitely try it.",
+              "who": "Hannah, 31 · Non-gamer"
+            }
+          ]
+        },
+        {
+          "id": "landscape",
+          "label": "Landscape",
+          "title": "The others make games visible.",
+          "p": [
+            "I looked at how other subscription gaming platforms handle discovery and engagement, and what Netflix could borrow."
+          ],
+          "compare": {
+            "head": [
+              "",
+              "Apple Arcade",
+              "Xbox Game Pass",
+              "PlayStation Plus"
+            ],
+            "rows": [
+              [
+                "Discovery",
+                "Dedicated tab, editorial curation",
+                "Personalised homepage, \"Play with friends\"",
+                "Genre filtering, demos"
+              ],
+              [
+                "Key strength",
+                "Strong visual presentation",
+                "Social features, cloud gaming",
+                "Try before you download"
+              ],
+              [
+                "Opportunity for Netflix",
+                "Use content IP for recommendations",
+                "Integrate with viewing history",
+                "In-app game previews"
+              ]
+            ]
+          },
+          "note": "Key insight: successful platforms make games visible, personal and frictionless. Netflix has one advantage none of them have: it knows exactly what you've just watched."
+        },
+        {
+          "id": "solution",
+          "label": "Solution",
+          "title": "Three features, one idea: games are content.",
+          "p": [
+            "Each feature targets one stage of the journey and the barriers behind it. A fourth piece, instant 'Try Now' demos streamed from the cloud, answers commitment anxiety and arrives in phase 3."
+          ],
+          "moments": [
+            {
+              "n": 27,
+              "panel": true,
+              "t": "1 · Sign-up: say 'games' on day one",
+              "d": "The sign-up hero now reads \"Unlimited movies, TV shows, games, and more.\" New members learn from the first screen that games are part of what they pay for, which raises perceived value and reaches people who'd otherwise pay for Apple Arcade. Tackles the invisible product. Projected: +15% trial conversion."
+            },
+            {
+              "n": 28,
+              "panel": true,
+              "t": "2 · Home: games you'll love, under Continue Watching",
+              "d": "A \"Games You'll Love\" row uses viewing history to recommend games from the same IP or genre, in the busiest spot in the app. A \"Cosy Games\" filter speaks to people who'd never call themselves gamers, and game tiles share the shape and N badge of shows, so they read as just more content. Projected: 3× game discovery, +20% cross-engagement."
+            },
+            {
+              "n": 29,
+              "panel": true,
+              "t": "3 · Post-episode: play while it still matters",
+              "d": "As the credits roll, an overlay offers the Virgin River interactive story with a one-tap Play Now, catching viewers at peak emotional investment. An Explore Game tab sits beside Episodes and Collection, so a show's games become part of its world. Projected: −10% post-series churn, +25% D7 retention."
+            }
+          ]
+        },
+        {
+          "id": "rollout",
+          "label": "Rollout",
+          "title": "Ship in three phases, learn before scaling.",
+          "compare": {
+            "head": [
+              "",
+              "Phase 1 · Foundation",
+              "Phase 2 · Engagement",
+              "Phase 3 · Retention"
+            ],
+            "rows": [
+              [
+                "When",
+                "Months 1–2",
+                "Months 3–4",
+                "Months 5–6"
+              ],
+              [
+                "Objective",
+                "Validate the personalisation hypothesis and set baselines",
+                "Capture high-intent moments and drive installs",
+                "Reduce install friction and improve game–player fit"
+              ],
+              [
+                "Tactics",
+                "Personalised game row on the home screen; A/B test its placement (after Continue Watching vs after Trending Now); genre-to-game mapping",
+                "Post-content game CTAs after binge-worthy series (Stranger Things, Squid Game, Wednesday); 15-second gameplay previews",
+                "In-app previews; 'Try Now' instant demos for 20 casual games; opt-in 'Games for You' notifications"
+              ],
+              [
+                "Success",
+                "+15% game section visits; +10% game detail views; significant within 2 weeks",
+                "20% CTA click-through; 12% install conversion from CTAs; 25% D7 retention",
+                "40% less install drop-off; 30% of preview viewers try 'Try Now'; D7 retention 18% → 28%"
+              ],
+              [
+                "Rollout",
+                "10% of UK users → 50% → full UK, begin US testing",
+                "3 IP-based games → 10 → full catalogue",
+                "Beta with 5 games → 20 with cloud gaming → full rollout"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "experiments",
+          "label": "Experiments",
+          "title": "Three tests, one metric each.",
+          "compare": {
+            "head": [
+              "",
+              "Test 1",
+              "Test 2",
+              "Test 3"
+            ],
+            "rows": [
+              [
+                "Hypothesis",
+                "A personalised carousel increases discovery",
+                "Post-content CTAs drive installs",
+                "Game previews reduce drop-off"
+              ],
+              [
+                "Variants",
+                "Control vs personalised row",
+                "No CTA vs static CTA vs video CTA",
+                "No preview vs 30s preview vs instant demo"
+              ],
+              [
+                "Sample",
+                "200K users",
+                "150K users",
+                "100K users"
+              ],
+              [
+                "Duration",
+                "2 weeks",
+                "2 weeks",
+                "3 weeks"
+              ],
+              [
+                "Primary metric",
+                "Game section visit rate",
+                "Install conversion rate",
+                "Install completion rate"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "risks",
+          "label": "Risks",
+          "title": "What could go wrong, and how I'd guard against it.",
+          "list": [
+            [
+              "Cannibalising watch time",
+              "Games on the home and post-episode screens could pull people away from shows. A guardrail metric tracks viewing hours, games are framed as 'between episodes' entertainment, and rollout pauses if viewing drops more than 2%."
+            ],
+            [
+              "Storage friction",
+              "Being sent to an app store to download a large game is where around 70% drop off. Short term: download in the background while the next show plays. Long term: Instant Play via cloud streaming."
+            ],
+            [
+              "Brand dilution",
+              "Bad recommendations erode trust. A human curation layer checks the algorithm, a 'Not interested' button trains it, and labels explain every pick ('Because you watched…')."
+            ],
+            [
+              "A thin catalogue",
+              "Only promote games rated 4+ stars, show real reviews on detail pages, and invest in high-quality games built on Netflix IP."
+            ]
+          ]
+        },
+        {
+          "id": "impact",
+          "label": "Impact",
+          "title": "Projected impact.",
+          "p": [
+            "If all three phases land, these are the shifts I'd expect within six months."
+          ],
+          "bars": [
+            {
+              "t": "Game discovery rate",
+              "base": 5,
+              "target": 20,
+              "max": 20,
+              "bl": "5%",
+              "tl": "20%"
+            },
+            {
+              "t": "Install conversion",
+              "base": 12,
+              "target": 18,
+              "max": 20,
+              "bl": "12%",
+              "tl": "18%"
+            },
+            {
+              "t": "First-time installs / month",
+              "base": 520,
+              "target": 600,
+              "max": 600,
+              "bl": "520K",
+              "tl": "600K"
+            },
+            {
+              "t": "D7 retention",
+              "base": 18,
+              "target": 25,
+              "max": 25,
+              "bl": "18%",
+              "tl": "25%"
+            }
+          ],
+          "figs": [
+            [
+              "3.9M",
+              "additional game players in 6 months (1.5% of subscribers)"
+            ],
+            [
+              "£52M",
+              "perceived subscription value a year (£1/month per engaged gamer)"
+            ]
+          ],
+          "note": "All figures are projections from my own estimates, not Netflix data.",
+          "imgs": [
+            {
+              "n": 30
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "Where it could go after launch.",
+          "list": [
+            [
+              "Interactive hybrids",
+              "Bandersnatch-style stories blended with gameplay: 'choose your adventure' episodes that unlock game levels."
+            ],
+            [
+              "Gamified viewing",
+              "Achievements for watching a series ('Binge Master') that unlock exclusive game content."
+            ],
+            [
+              "Creator economy",
+              "User-generated mods for Netflix IP, community challenges and leaderboards."
+            ],
+            [
+              "Premium gaming tier",
+              "A £5/month add-on for AAA games and early access, with cloud gaming for console-quality play on any screen."
+            ]
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "Starting from the metric, not the screen.",
+          "p": [
+            "This was my first project led from the product side rather than the design side. Instead of starting with screens, I started with a metric and worked backwards: which barrier, which moment, which feature, and how we'd know it worked.",
+            "The interviews changed the brief. I expected a visibility problem and found five, and two of them, timing and identity, were about framing rather than features. A 'Cosy Games' label costs almost nothing to build, but it speaks directly to people who'd never call themselves gamers.",
+            "With real data, the first thing I'd validate is the baseline funnel. Every target downstream depends on it."
+          ]
+        }
+      ]
     },
     {
       "slug": "catalyst-bank",
@@ -296,8 +655,7 @@
           ],
           "imgs": [
             {
-              "n": 1,
-              "cap": "The Catalyst landing page, designed for the moment a founder is comparing banks."
+              "n": 1
             }
           ]
         },
@@ -401,23 +759,20 @@
           "rejected": "I rejected a navy-and-gold direction because it blended into the traditional banks, and a neon palette because it read as a consumer app.",
           "imgs": [
             {
-              "n": 8,
-              "cap": "Horizontal lockup on its construction grid."
+              "n": 8
             },
             {
-              "n": 9,
-              "cap": "Stacked lockup for square formats."
+              "n": 9
             },
             {
-              "n": 14,
-              "cap": "The mark: a catalyst node held in a hexagon."
+              "n": 14
             },
             {
-              "n": 15,
-              "cap": "The hexagon, extended into a honeycomb pattern."
+              "n": 15
             }
           ],
-          "cols": 4
+          "cols": 4,
+          "paper": true
         },
         {
           "id": "decisions",
@@ -443,12 +798,10 @@
           ],
           "imgs": [
             {
-              "n": 3,
-              "cap": "The palette: olive #5F6C37, lime #C2BC4A, forest #2B2E16, sun #FFD43A, cream #FEF9E0."
+              "n": 3
             },
             {
-              "n": 7,
-              "cap": "Cards pair a bold front with an at-a-glance account summary."
+              "n": 7
             }
           ],
           "cols": 2
@@ -474,27 +827,41 @@
               "d": "A testimonial carousel with faces, star ratings and real business types closes the page on trust, right before the footer."
             }
           ],
-          "imgs": [
+          "img_rows": [
             {
-              "n": 17
+              "cols": 3,
+              "imgs": [
+                {
+                  "n": 17
+                },
+                {
+                  "n": 16
+                },
+                {
+                  "n": 18
+                }
+              ]
             },
             {
-              "n": 16
+              "cols": 2,
+              "imgs": [
+                {
+                  "n": 2
+                },
+                {
+                  "n": 23
+                }
+              ]
             },
             {
-              "n": 18
-            },
-            {
-              "n": 2
-            },
-            {
-              "n": 23
-            },
-            {
-              "n": 4
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 4
+                }
+              ]
             }
-          ],
-          "cols": 3
+          ]
         },
         {
           "id": "outcome",
@@ -555,11 +922,241 @@
       "color": "#E7C6EB",
       "cover": "mau-jewels/01.webp",
       "summary": "A lotus-inspired identity for dainty, artisanal jewellery.",
-      "intro": "A brand identity for customers who love expressing themselves through jewellery, inspiring confidence and celebrating womanhood from product to visual identity.",
+      "intro": "A lotus-inspired brand identity for a small UK jewellery business. I designed it end to end, from mood board to packaging, and the client loved the result.",
       "meta": {
+        "Role": "Brand designer (solo)",
+        "Client": "Small jewellery business, UK",
+        "Type": "Client project",
         "Tools": "Adobe Illustrator, ChatGPT, Canva"
       },
-      "cat": "brand"
+      "cat": "brand",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "A lotus for a jewellery brand that celebrates women.",
+          "p": [
+            "Mau Jewels is a small UK business making dainty, artisanal jewellery. The founder wanted a brand that felt as delicate as the pieces themselves and celebrated the women who wear them.",
+            "I was the sole designer, working directly with the founder, from mood boards and strategy to the logo, illustration system, stationery and packaging."
+          ],
+          "imgs": [
+            {
+              "n": 1
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Beautiful pieces, no brand to carry them.",
+          "p": [
+            "The jewellery was selling through word of mouth and social media, but nothing tied it together. There was no logo, no colours and no consistent look across posts, cards and packaging.",
+            "Her customers are women in their twenties to forties, buying for themselves or as a gift. Next to high-street names, a maker without an identity looks like a hobby, and a gift buyer needs to trust the brand before they trust the piece."
+          ]
+        },
+        {
+          "id": "goals",
+          "label": "Goals",
+          "title": "Delicate, confident and unmistakably hers.",
+          "list": [
+            [
+              "Feel delicate, not fragile",
+              "Match the dainty pieces, but feel confident next to bigger names and hold up at tiny sizes on tags, cards and an Instagram avatar."
+            ],
+            [
+              "Celebrate womanhood",
+              "The wearer, not just the product, should be at the centre of the brand."
+            ],
+            [
+              "Stand apart from the high street",
+              "Own a look that isn't borrowed from the big luxury houses or the fast-fashion chains."
+            ]
+          ],
+          "note": "Success meant the founder could run the brand herself across social, packaging and print, and felt it truly represented her business."
+        },
+        {
+          "id": "research",
+          "label": "Research",
+          "title": "Looking at small brands, not big ones.",
+          "p": [
+            "I built mood boards around texture, femininity and craft, and looked at how jewellery brands present themselves in the UK.",
+            "Most small independent jewellers had little or no branding, and I deliberately stayed away from the big luxury houses because their language would feel out of reach for an artisan brand. Lovisa was the most useful reference: approachable, feminine and consistent from store to packaging to social."
+          ],
+          "list": [
+            [
+              "The gap is the opportunity",
+              "Local competitors barely had brands, so even a simple, consistent identity would stand out."
+            ],
+            [
+              "Jewellery lives on the body",
+              "The most memorable imagery showed pieces on a neck, ear or collarbone, not on a plain background. That led to the line-art women."
+            ],
+            [
+              "Delicacy sells",
+              "Thin lines, soft colour and plenty of space suited the dainty pieces far better than bold, heavy marks."
+            ]
+          ]
+        },
+        {
+          "id": "exploration",
+          "label": "Exploration",
+          "title": "The lotus was fixed. Everything around it wasn't.",
+          "p": [
+            "The founder wanted a lotus from the start, so exploration focused on which lotus, and on the colour and type around it.",
+            "I tried a closed bud, an open lotus on water and a solid silhouette before arriving at the final open, line-drawn form."
+          ],
+          "rejected": "The bud read as a leaf, the lotus on water felt like a spa or yoga studio, and the solid silhouette was too heavy for dainty pieces. Gilded luxury (black, gold, Didot) borrowed the language of the big houses, and sweet pastel with a script face felt too young and was hard to read on small tags.",
+          "img_rows": [
+            {
+              "cols": 1,
+              "paper": true,
+              "imgs": [
+                {
+                  "n": 15
+                }
+              ]
+            },
+            {
+              "cols": 2,
+              "paper": true,
+              "imgs": [
+                {
+                  "n": 16
+                },
+                {
+                  "n": 17
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decisions",
+          "label": "Design decisions",
+          "title": "Delicate lines, warm colour, real women.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "The lotus is a neckline",
+              "d": "The upper curve of the lotus traces the line of a woman's neck, right where a necklace sits. It's subtle and delicate, which is exactly how the brand wants to be seen in the market."
+            },
+            {
+              "n": 5,
+              "paper": true,
+              "t": "Plum and blush",
+              "d": "Plum #763563 feels rich and grown-up without the coldness of black and gold. Blush #FDE9DD softens it and brings warmth to packaging and backgrounds."
+            },
+            {
+              "n": 4,
+              "paper": true,
+              "t": "Pierson for type",
+              "d": "A high-contrast face with fine hairlines that echo the thin lines of the jewellery. Regular for everyday use, Bold for headlines."
+            },
+            {
+              "n": 9,
+              "paper": "plum",
+              "t": "Line-art women",
+              "d": "A set of hand-drawn, continuous-line portraits shows the jewellery on the body and celebrates the wearer, not just the piece. The same drawings repeat into a brand pattern."
+            }
+          ]
+        },
+        {
+          "id": "solution",
+          "label": "Solution",
+          "title": "A small toolkit the founder can run herself.",
+          "p": [
+            "The final identity is a lotus mark and wordmark, a two-colour palette, one typeface and an illustration set that doubles as a pattern. Together they cover everything a small jewellery business needs, from a business card to a gift box."
+          ]
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "Delivered, and loved by the client.",
+          "p": [
+            "The client loved the final identity. I'm not sure whether it went on to launch, so I can't share sales or engagement numbers."
+          ],
+          "bullets": [
+            "Logo suite: primary lockup, wordmark and standalone lotus",
+            "Colour and type guidelines",
+            "Four line-art illustrations and a repeat pattern",
+            "Business card and packaging artwork"
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I learned, and what I'd do next.",
+          "list": [
+            [
+              "What I learned",
+              "A fixed brief isn't a limit on creativity. Having to use a lotus pushed me to find meaning inside the shape, and the neckline idea came from that."
+            ],
+            [
+              "What I'd do differently",
+              "Agree how we'd measure success before handover, and plan a follow-up after launch so I could see how the brand performs."
+            ],
+            [
+              "What's next",
+              "Product photography guidelines and Instagram templates, so the jewellery is shown as consistently as the brand."
+            ]
+          ]
+        },
+        {
+          "id": "in-the-world",
+          "label": "In the world",
+          "title": "The brand, out in the world",
+          "p": [
+            "Concept mockups of the identity across packaging, cards and social, alongside the kind of dainty pieces Mau sells."
+          ],
+          "carousel": [
+            {
+              "n": 23
+            },
+            {
+              "n": 3,
+              "paper": true
+            },
+            {
+              "n": 18
+            },
+            {
+              "n": 7,
+              "paper": "plum"
+            },
+            {
+              "n": 26
+            },
+            {
+              "n": 12,
+              "paper": true
+            },
+            {
+              "n": 8,
+              "paper": "plum"
+            },
+            {
+              "n": 25
+            },
+            {
+              "n": 13
+            },
+            {
+              "n": 10,
+              "paper": "plum"
+            },
+            {
+              "n": 24
+            },
+            {
+              "n": 9,
+              "paper": "plum"
+            },
+            {
+              "n": 22
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "sticks-and-wicks",
@@ -572,11 +1169,236 @@
       "color": "#C9E5B0",
       "cover": "sticks-and-wicks/01.webp",
       "summary": "A quirky, minimal brand for homegrown soy candles inspired by seasonal fruit.",
-      "intro": "A fun but premium identity for environmentally conscious, aesthetic customers. The hand-drawn '&' joins the S and W and echoes the fumes of a candle wick.",
+      "intro": "A self-initiated brand and packaging concept for a homegrown soy-candle maker. In one week I built a quirky, premium identity around a hand-drawn ampersand and three seasonal fruit scents.",
       "meta": {
+        "Role": "Brand and packaging designer (solo)",
+        "Timeline": "1 week",
+        "Type": "Concept project",
         "Tools": "Adobe Illustrator, Nano Banana Pro, Claude Sonnet 4.5, Canva"
       },
-      "cat": "brand"
+      "cat": "brand",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Candles that taste like summer.",
+          "p": [
+            "Sticks & Wicks makes 100% soy wax candles, handmade by its founder, with scents and designs inspired by seasonal fruit. Its pieces are popular with younger buyers for their quirky, playful craft.",
+            "As a one-week self-initiated project, I was the sole designer: I set the strategy and created the logo suite, pattern, packaging dielines and product mockups for three launch scents."
+          ],
+          "imgs": [
+            {
+              "n": 1
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Fun products, homemade-looking brand.",
+          "p": [
+            "Candle shelves tend to split two ways. Premium brands go beige, serif and serious, while fun, colourful candles often look cheap or homemade.",
+            "Sticks & Wicks' buyers are young, environmentally conscious and care about how things look on a shelf or on Instagram. They want something playful that still feels worth paying a little more for, and a handmade product without a strong brand struggles to justify that price."
+          ]
+        },
+        {
+          "id": "goals",
+          "label": "Goals",
+          "title": "Quirky enough to smile at, premium enough to gift.",
+          "list": [
+            [
+              "Playful, not childish",
+              "Bright and full of character, but with restraint so it still reads as a considered, premium product."
+            ],
+            [
+              "A system, not just a logo",
+              "One structure that new seasonal scents can slot into, each with its own colour and fruit without redesigning anything."
+            ],
+            [
+              "Honest about being eco",
+              "Show the soy wax and handmade craft clearly, without falling back on the usual kraft-paper and leaf clichés."
+            ]
+          ],
+          "note": "Success meant a shopper could recognise a Sticks & Wicks box from across a market stall, and tell the scents apart at a glance."
+        },
+        {
+          "id": "research",
+          "label": "Research",
+          "title": "Reading the candle shelf.",
+          "p": [
+            "I looked at indie candle makers on Instagram and Etsy alongside the bigger lifestyle brands, and built mood boards around fruit, summer picnics and sunlit colour.",
+            "I mapped my process before starting so the week stayed focused: brief, research, sketching, revisions, mockups and delivery."
+          ],
+          "list": [
+            [
+              "The shelf is beige",
+              "Most premium candles share the same muted palette and serif type, so colour itself becomes a way to stand out."
+            ],
+            [
+              "Scent is hard to sell online",
+              "Buyers can't smell a candle on a screen, so the packaging has to describe the scent visually through fruit, colour and mood."
+            ],
+            [
+              "Gen-Z buys the unboxing",
+              "The box is part of the gift and the post. It needs to look good in a hand and in a photo, not just on a shelf."
+            ]
+          ]
+        },
+        {
+          "id": "exploration",
+          "label": "Exploration",
+          "title": "Finding the right ampersand.",
+          "p": [
+            "The name has a built-in hero: the \"&\" that joins Sticks and Wicks. I explored classic serif, geometric and script ampersands before drawing my own by hand.",
+            "In parallel I tested two colour and type directions at opposite ends of the shelf."
+          ],
+          "rejected": "The serif ampersand felt too formal, the geometric one too heavy, and the script too wedding-like. Apothecary calm (oat, sage, Baskerville) blended straight back into the beige shelf, and Neon pop (hot pink, acid green, Arial Black) was fun but read as cheap and loud, not premium.",
+          "img_rows": [
+            {
+              "cols": 1,
+              "paper": true,
+              "imgs": [
+                {
+                  "n": 15
+                }
+              ]
+            },
+            {
+              "cols": 2,
+              "paper": true,
+              "imgs": [
+                {
+                  "n": 16
+                },
+                {
+                  "n": 17
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decisions",
+          "label": "Design decisions",
+          "title": "One ampersand, many fruits.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "An ampersand that smokes",
+              "d": "The hand-drawn \"&\" joins the S and W, and its loose upper curl mimics the wisp of smoke from a freshly blown-out wick. The primary logo, submark and secondary lockup all share it."
+            },
+            {
+              "n": 12,
+              "t": "The ampersand becomes a pattern",
+              "d": "Repeated across lilac paper, the mark turns into wrapping, tissue and backgrounds, so the brand is recognisable even without the name."
+            },
+            {
+              "n": 4,
+              "t": "One colour per fruit",
+              "d": "Each scent owns a colour pulled straight from its fruit: green for kiwi, orange for mango, pink for raspberry. Shared stripes and a fixed layout keep the family together, while colour does the work of telling scents apart."
+            },
+            {
+              "n": 7,
+              "t": "Let the candle be quiet",
+              "d": "The jar keeps just a small wordmark, so the coloured wax and the fruit-themed box do the talking. It looks good on a shelf long after the box is gone."
+            }
+          ]
+        },
+        {
+          "id": "solution",
+          "label": "Solution",
+          "title": "A summer range, ready for the stall.",
+          "p": [
+            "The final identity is a hand-drawn ampersand logo suite, a lilac pattern and a modular striped box system with three launch scents: Kiwi Delight, Equatorial Mango and Twilight Raspberry. Each box has its own dieline with ingredients, care instructions and a scent description."
+          ],
+          "img_rows": [
+            {
+              "cols": 4,
+              "grid": true,
+              "imgs": [
+                {
+                  "n": 5,
+                  "c": 2,
+                  "r": 2
+                },
+                {
+                  "n": 10,
+                  "c": 2
+                },
+                {
+                  "n": 3,
+                  "c": 2
+                },
+                {
+                  "n": 9,
+                  "c": 2
+                },
+                {
+                  "n": 8,
+                  "c": 2,
+                  "r": 2
+                },
+                {
+                  "n": 6,
+                  "c": 2
+                }
+              ]
+            },
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "A complete brand in a week.",
+          "p": [
+            "As a concept project there are no sales figures, but the week produced a full, production-ready brand system that a small maker could take straight to print."
+          ],
+          "bullets": [
+            "Logo suite: primary logo, submark and secondary lockup",
+            "Ampersand pattern for wrapping and backgrounds",
+            "Three print-ready box dielines, one per scent",
+            "Scent seals and labels for jars",
+            "Product and lifestyle mockups for social and a shop page"
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I'd take further.",
+          "list": [
+            [
+              "AI as a mockup studio",
+              "Generating picnic and lifestyle scenes with Nano Banana Pro let me show the brand in context in hours, not days. The craft still had to come from the logo and dielines."
+            ],
+            [
+              "Test with real buyers",
+              "Next time I'd put the boxes in front of a few young candle buyers to check whether the colours alone really communicate each scent."
+            ],
+            [
+              "Plan for winter",
+              "The system is built for summer fruit. I'd like to test it with an autumn or winter range, such as spiced apple or fig, to prove it scales."
+            ]
+          ]
+        }
+      ]
     }
   ],
   "blog": [

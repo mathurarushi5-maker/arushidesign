@@ -243,6 +243,30 @@
    "alt": "26.png",
    "w": 1800,
    "h": 1013
+  },
+  {
+   "file": "assets/img/netflix-game-discovery/27.webp",
+   "alt": "Sign-up screen wireframe and hi-fi: \"Unlimited movies, TV shows, games, and more.\"",
+   "w": 847,
+   "h": 831
+  },
+  {
+   "file": "assets/img/netflix-game-discovery/28.webp",
+   "alt": "Homepage wireframe and hi-fi with a \"Games You'll Love\" row and Cosy Games filter",
+   "w": 479,
+   "h": 831
+  },
+  {
+   "file": "assets/img/netflix-game-discovery/29.webp",
+   "alt": "Episode screen wireframe and hi-fi with the Virgin River interactive story overlay and Explore Game tab",
+   "w": 675,
+   "h": 835
+  },
+  {
+   "file": "assets/img/netflix-game-discovery/30.svg",
+   "alt": "Projected Play-to-Watch ratio rising from 1% to 5% over six months",
+   "w": 1200,
+   "h": 640
   }
  ],
  "catalyst-bank": [
@@ -375,8 +399,8 @@
   {
    "file": "assets/img/catalyst-bank/22.webp",
    "alt": "Landing Page.png",
-   "w": 582,
-   "h": 1800
+   "w": 1440,
+   "h": 4457
   },
   {
    "file": "assets/img/catalyst-bank/23.webp",
@@ -469,14 +493,86 @@
    "alt": "Mau Jewels Mood Board (3)_edited.jpg",
    "w": 1800,
    "h": 1800
+  },
+  {
+   "file": "assets/img/mau-jewels/15.webp",
+   "alt": "Lotus variations",
+   "w": 1800,
+   "h": 720
+  },
+  {
+   "file": "assets/img/mau-jewels/16.webp",
+   "alt": "Rejected direction: gilded luxury",
+   "w": 1200,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/17.webp",
+   "alt": "Rejected direction: sweet pastel",
+   "w": 1200,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/18.webp",
+   "alt": "Concept mockup: earring display cards",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/19.webp",
+   "alt": "Concept mockup: gift box with pattern tissue",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/20.webp",
+   "alt": "Concept mockup: Instagram profile",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/21.webp",
+   "alt": "Concept mockup: website homepage",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/22.webp",
+   "alt": "Concept mockup: thank-you card and sticker",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/23.webp",
+   "alt": "Heart charm bracelet",
+   "w": 1200,
+   "h": 1801
+  },
+  {
+   "file": "assets/img/mau-jewels/24.webp",
+   "alt": "Ball-chain necklace",
+   "w": 736,
+   "h": 1104
+  },
+  {
+   "file": "assets/img/mau-jewels/25.webp",
+   "alt": "Circle pavé bracelet",
+   "w": 735,
+   "h": 1105
+  },
+  {
+   "file": "assets/img/mau-jewels/26.webp",
+   "alt": "Pearl bow bracelet",
+   "w": 735,
+   "h": 1105
   }
  ],
  "sticks-and-wicks": [
   {
    "file": "assets/img/sticks-and-wicks/01.webp",
    "alt": "Gemini_Generated_Image_4ookb64ookb64ook.png",
-   "w": 1800,
-   "h": 1208
+   "w": 2528,
+   "h": 1696
   },
   {
    "file": "assets/img/sticks-and-wicks/02.webp",
@@ -487,8 +583,8 @@
   {
    "file": "assets/img/sticks-and-wicks/03.webp",
    "alt": "download (31)_edited.jpg",
-   "w": 1800,
-   "h": 900
+   "w": 2400,
+   "h": 1200
   },
   {
    "file": "assets/img/sticks-and-wicks/04.webp",
@@ -511,8 +607,8 @@
   {
    "file": "assets/img/sticks-and-wicks/07.webp",
    "alt": "Hqc88IAXRZM (2)_edited.png",
-   "w": 1800,
-   "h": 1012
+   "w": 2600,
+   "h": 1462
   },
   {
    "file": "assets/img/sticks-and-wicks/08.webp",
@@ -554,7 +650,31 @@
    "file": "assets/img/sticks-and-wicks/14.webp",
    "alt": "",
    "w": 1800,
-   "h": 1013
+   "h": 429
+  },
+  {
+   "file": "assets/img/sticks-and-wicks/15.webp",
+   "alt": "Ampersand variations",
+   "w": 1800,
+   "h": 720
+  },
+  {
+   "file": "assets/img/sticks-and-wicks/16.webp",
+   "alt": "Rejected direction: apothecary calm",
+   "w": 1200,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/sticks-and-wicks/17.webp",
+   "alt": "Rejected direction: neon pop",
+   "w": 1200,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/sticks-and-wicks/18.mp4",
+   "alt": "",
+   "w": 1920,
+   "h": 1080
   }
  ],
  "profile": [

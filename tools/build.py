@@ -447,20 +447,41 @@ def index():
 """
 
 
+def pcls(v):
+    return "" if not v else (" paper" + (f" paper-{v}" if isinstance(v, str) else ""))
+
+
 def story_html(p, shots):
     def fig(m, cls="shot"):
         s = shots[m["n"] - 1]
         cap = f'<figcaption>{e(m["cap"])}</figcaption>' if m.get("cap") else ""
-        return (f'<figure class="{cls} reveal"><img src="/{s["file"]}" alt="{e(m.get("cap") or p["title"])}" '
+        if s["file"].endswith(".mp4"):
+            return (f'<figure class="{cls} reveal"><video src="/{s["file"]}" width="{s.get("w", "")}" height="{s.get("h", "")}" '
+                    f'autoplay muted loop playsinline preload="metadata"></video>{cap}</figure>')
+        if m.get("c") or m.get("r"):
+            cls += " fill" if m.get("r", 1) > 1 else ""
+            sp = f' style="--c:{m.get("c", 1)};--r:{m.get("r", 1)};aspect-ratio:{s.get("w")}/{s.get("h")}"'
+        else:
+            sp = ""
+        return (f'<figure class="{cls} reveal"{sp}><img src="/{s["file"]}" alt="{e(m.get("cap") or p["title"])}" '
                 f'width="{s.get("w", "")}" height="{s.get("h", "")}" loading="lazy">{cap}</figure>')
     out = ""
     for k, sec in enumerate(p["story"], 1):
-        body = "".join(f"<p>{e(t)}</p>" for t in sec.get("p", []))
+        body = f'<blockquote class="st-pull reveal">{e(sec["pull"])}</blockquote>' if sec.get("pull") else ""
+        body += "".join(f"<p>{e(t)}</p>" for t in sec.get("p", []))
         if sec.get("compare"):
             c = sec["compare"]
             body += ('<div class="st-table reveal"><table><thead><tr>' + "".join(f"<th>{e(h)}</th>" for h in c["head"]) +
                      "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in r) + "</tr>" for r in c["rows"]) +
                      "</tbody></table></div>")
+        if sec.get("figs"):
+            body += '<div class="st-figs">' + "".join(f'<div class="reveal"><b>{e(n)}</b><span>{e(l)}</span></div>' for n, l in sec["figs"]) + "</div>"
+        if sec.get("bars"):
+            body += '<div class="st-bars">' + "".join(
+                f'<div class="reveal"><h5>{e(b["t"])}</h5><div class="st-bar-cols">'
+                f'<i style="--h:{b["base"] / b["max"] * 100:.1f}%"><em>{e(b.get("bl", str(b["base"])))}</em></i>'
+                f'<i class="t" style="--h:{b["target"] / b["max"] * 100:.1f}%"><em>{e(b.get("tl", str(b["target"])))}</em></i></div>'
+                f'<div class="st-bar-lab"><span>Baseline</span><span>Projected</span></div></div>' for b in sec["bars"]) + "</div>"
         if sec.get("list"):
             body += '<dl class="st-list">' + "".join(f'<div class="reveal"><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in sec["list"]) + "</dl>"
         if sec.get("bullets"):
@@ -469,17 +490,33 @@ def story_html(p, shots):
             body += f'<p class="st-note"><b>Rejected:</b> {e(sec["rejected"])}</p>'
         if sec.get("note"):
             body += f'<p class="st-note">{e(sec["note"])}</p>'
+        insights = ""
+        if sec.get("insights"):
+            insights = '<div class="st-insights">' + "".join(
+                f'<article class="reveal"><span class="st-num">{j:02d}</span><h4>{e(c["t"])}</h4><p>{e(c["d"])}</p>'
+                f'<blockquote>“{e(c["q"])}”</blockquote><cite>{e(c["who"])}</cite></article>'
+                for j, c in enumerate(sec["insights"], 1)) + "</div>"
         moments = ""
+        h2 = f'<h2 class="reveal">{e(sec["title"])}</h2>'
+        # a moments section with no intro text carries its heading into the first annotation
+        lift = bool(sec.get("moments")) and not body
         if sec.get("moments"):
             moments = '<div class="st-moments">' + "".join(
-                f'<div class="st-moment">{fig(m)}<div class="st-ann reveal"><h4>{e(m["t"])}</h4><p>{e(m["d"])}</p></div></div>'
-                for m in sec["moments"]) + "</div>"
-        imgs = ""
-        if sec.get("imgs"):
-            imgs = f'<div class="st-imgs" style="--cols:{sec.get("cols", 1)}">' + "".join(fig(m) for m in sec["imgs"]) + "</div>"
+                f'<div class="st-moment{pcls(m.get("paper"))}{" panel" if m.get("panel") else ""}">{fig(m)}<div class="st-ann reveal">{h2 if lift and j == 0 else ""}<h4>{e(m["t"])}</h4><p>{e(m["d"])}</p></div></div>'
+                for j, m in enumerate(sec["moments"])) + "</div>"
+        rows = sec.get("img_rows") or ([{"cols": sec.get("cols", 1), "imgs": sec["imgs"]}] if sec.get("imgs") else [])
+        def row_html(r):
+            grid = " grid" if r.get("grid") else ""
+            return (f'<div class="st-imgs{grid}{pcls(r.get("paper", sec.get("paper")))}" style="--cols:{r["cols"]}">'
+                    + "".join(fig(m) for m in r["imgs"]) + "</div>")
+        imgs = "".join(row_html(r) for r in rows)
+        if sec.get("carousel"):
+            imgs += ('<div class="st-car reveal"><div class="st-track">' + "".join(fig(m, "slide" + pcls(m.get("paper"))) for m in sec["carousel"]) +
+                     '</div><div class="st-car-nav"><button class="st-prev" aria-label="Previous">&larr;</button>'
+                     '<button class="st-next" aria-label="Next">&rarr;</button></div></div>')
         out += (f'<section class="st" id="{e(sec["id"])}"><div class="st-head"><span class="st-num">{k:02d}</span>'
-                f'<span class="st-label">{e(sec["label"])}</span></div><div class="st-body"><h2 class="reveal">{e(sec["title"])}</h2>{body}</div>'
-                f'{moments}{imgs}</section>')
+                f'<span class="st-label">{e(sec["label"])}</span></div><div class="st-body">{"" if lift else h2}{body}</div>'
+                f'{insights}{moments}{imgs}</section>')
     return f'<div class="story">{out}</div>'
 
 
@@ -509,8 +546,7 @@ def project_page(i, p):
 <main>
   <header class="case-hero">
     <a class="back" href="/#work">← All work</a>
-    <span class="note n1">{e(p['kind'])}</span>
-    <h1>{e(p['title'])}</h1>
+    <div class="case-title"><h1>{e(p['title'])}</h1><span class="note n1">{e(p['kind'])}</span></div>
     <p class="lede">{e(p['intro'])}</p>
     <ul class="tags">{tags}</ul>
     <dl class="meta">{meta}</dl>

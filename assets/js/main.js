@@ -235,3 +235,10 @@ addEventListener("pointerdown", (e) => {
     setTimeout(() => p.remove(), 850);
   }
 });
+
+document.querySelectorAll(".st-car").forEach(c => {
+  const t = c.querySelector(".st-track");
+  const go = d => t.scrollBy({ left: d * t.clientWidth * .8, behavior: "smooth" });
+  c.querySelector(".st-prev").onclick = () => go(-1);
+  c.querySelector(".st-next").onclick = () => go(1);
+});
