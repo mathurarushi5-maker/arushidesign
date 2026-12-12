@@ -50,6 +50,7 @@ def head(title, desc, og_image=None):
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 {FONTS}
 <link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
+<link rel="stylesheet" href="/assets/css/sunset.css?v={ASSET_V}">
 </head>"""
 
 
@@ -319,7 +320,7 @@ def index():
     more = [by_slug[s] for s in data["more"]]
     priv = data["private"]
     cards = [f"""
-    <a class="work reveal private" href="mailto:{e(site['email'])}?subject=Adobe%20case%20study%20request" style="--tint:#bfeed6">
+    <a class="work reveal private" href="mailto:{e(site['email'])}?subject=Adobe%20case%20study%20request" data-p="adobe" style="--tint:#bfeed6">
       <div class="work-text">
         <h3>{e(priv['title'])}</h3>
         <p>{e(priv['summary'])}</p>
@@ -333,7 +334,7 @@ def index():
       </div>
     </a>"""]
     grid = "".join(f"""
-      <a class="tile reveal" data-cat="{p['cat']}" href="/{p['slug']}/" style="--tint:{p['color']}">
+      <a class="tile reveal" data-cat="{p['cat']}" href="/{p['slug']}/" data-p="{p['slug']}" style="--tint:{p['color']}">
         {thumb(p)}
         <div class="tile-info"><h3>{e(p['title'])}</h3><p>{e(p['kind'])}</p><i>→</i></div>
       </a>""" for p in featured + more)
@@ -510,6 +511,17 @@ def story_html(p, shots):
             return (f'<div class="st-imgs{grid}{pcls(r.get("paper", sec.get("paper")))}" style="--cols:{r["cols"]}">'
                     + "".join(fig(m) for m in r["imgs"]) + "</div>")
         imgs = "".join(row_html(r) for r in rows)
+        if sec.get("ld"):
+            lt, dk = (shots[n - 1] for n in sec["ld"])
+            moon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+            sun = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4'
+                   'M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+            imgs += (f'<div class="ld-wrap reveal"><figure class="ld" style="--x:50%;aspect-ratio:{lt["w"]}/{lt["h"]}">'
+                     f'<img src="/{lt["file"]}" alt="{e(lt["alt"])}" width="{lt["w"]}" height="{lt["h"]}" loading="lazy" draggable="false">'
+                     f'<img class="ld-dark" src="/{dk["file"]}" alt="{e(dk["alt"])}" width="{dk["w"]}" height="{dk["h"]}" loading="lazy" draggable="false">'
+                     '<div class="ld-line"><button class="ld-knob" role="slider" aria-label="Drag to compare dark and light mode" '
+                     f'aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% dark">{moon}{sun}</button></div>'
+                     '</figure><p class="ld-cap"><span>&larr; Dark</span><span>Drag the handle to switch themes</span><span>Light &rarr;</span></p></div>')
         if sec.get("carousel"):
             imgs += ('<div class="st-car reveal"><div class="st-track">' + "".join(fig(m, "slide" + pcls(m.get("paper"))) for m in sec["carousel"]) +
                      '</div><div class="st-car-nav"><button class="st-prev" aria-label="Previous">&larr;</button>'
@@ -540,7 +552,7 @@ def project_page(i, p):
     nxt = projects[(i + 1) % len(projects)]
     tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
     return head(f"{p['title']} — Arushi", p["summary"], p["cover"]) + f"""
-<body class="case-page" style="--tint:{p['color']}">
+<body class="case-page" data-p="{p['slug']}" style="--tint:{p['color']}">
 <div class="grain"></div>
 {nav('work')}
 <main>
@@ -553,7 +565,7 @@ def project_page(i, p):
   </header>
   {stats}
   {story_html(p, shots) if p.get("story") else f'<section class="blocks">{blocks}</section><section class="gallery">{gallery}</section>'}
-  <a class="next" href="/{nxt['slug']}/" style="--tint:{nxt['color']}">
+  <a class="next" href="/{nxt['slug']}/" data-p="{nxt['slug']}" style="--tint:{nxt['color']}">
     <span class="note">up next</span>
     <h2>{e(nxt['title'])} <i>→</i></h2>
   </a>

@@ -80,6 +80,30 @@ if (!reduce) {
 }
 
 // lightbox for case study images
+// light/dark comparison: drag right for more dark, left for more light
+document.querySelectorAll(".ld").forEach((f) => {
+  const knob = f.querySelector(".ld-knob");
+  const set = (v) => {
+    v = Math.max(0, Math.min(100, v));
+    f.style.setProperty("--x", v + "%");
+    knob.setAttribute("aria-valuenow", Math.round(v));
+    knob.setAttribute("aria-valuetext", `${Math.round(v)}% dark`);
+  };
+  const at = (e) => { const r = f.getBoundingClientRect(); set(((e.clientX - r.left) / r.width) * 100); };
+  f.addEventListener("pointerdown", (e) => {
+    f.setPointerCapture(e.pointerId); f.classList.add("drag"); at(e);
+  });
+  f.addEventListener("pointermove", (e) => { if (f.classList.contains("drag")) at(e); });
+  ["pointerup", "pointercancel"].forEach((t) => f.addEventListener(t, () => f.classList.remove("drag")));
+  knob.addEventListener("keydown", (e) => {
+    const v = parseFloat(knob.getAttribute("aria-valuenow"));
+    const step = e.shiftKey ? 10 : 2;
+    const next = { ArrowRight: v + step, ArrowUp: v + step, ArrowLeft: v - step, ArrowDown: v - step, Home: 0, End: 100 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault(); set(next);
+  });
+});
+
 const lb = document.querySelector(".lightbox");
 if (lb) {
   const big = lb.querySelector("img");

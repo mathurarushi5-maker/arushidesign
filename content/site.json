@@ -54,6 +54,27 @@
       "floats": [],
       "sbg": "#fffbd6",
       "plain": true
+    },
+    "giftlet": {
+      "type": "device",
+      "stage": "#F2C2D6",
+      "main": "giftlet/thumb.webp",
+      "floats": [],
+      "plain": true
+    },
+    "scope-shield": {
+      "type": "device",
+      "stage": "#B8E3C0",
+      "main": "scope-shield/thumb.webp",
+      "floats": [],
+      "plain": true
+    },
+    "smart-vault": {
+      "type": "device",
+      "stage": "#B9CDF0",
+      "main": "smart-vault/thumb.webp",
+      "floats": [],
+      "plain": true
     }
   },
   "private": {
@@ -71,7 +92,10 @@
     "creative-flow-ai",
     "netflix-game-discovery",
     "tactilebrush",
-    "catalyst-bank"
+    "catalyst-bank",
+    "giftlet",
+    "scope-shield",
+    "smart-vault"
   ],
   "more": [
     "mau-jewels",
@@ -1723,6 +1747,474 @@
               "Plan for winter",
               "The system is built for summer fruit. I'd like to test it with an autumn or winter range, such as spiced apple or fig, to prove it scales."
             ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "giftlet",
+      "title": "Giftlet",
+      "kind": "Personal project",
+      "tags": [
+        "AI",
+        "Product design",
+        "Prototyping"
+      ],
+      "color": "#F9D9E7",
+      "cover": "giftlet/01.webp",
+      "summary": "Handmade gifts, made virtual: e-gifts that feel crafted, with AI that drafts and you finish.",
+      "intro": "A clickable prototype for e-gifts that feel made, not bought. Seventeen kinds, from bouquets and letters with wax seals to mixtapes and jars of notes. Make one from scratch, or describe the person and let AI draft it. Then send a link that opens with a little reveal.",
+      "meta": {
+        "Role": "Product Designer (solo)",
+        "Timeline": "Dec 2026",
+        "Context": "Personal project",
+        "Type": "Clickable prototype",
+        "Tools": "GitHub Copilot, Next.js, Framer Motion"
+      },
+      "cat": "ai product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Gifts you make, not buy.",
+          "p": [
+            "I wanted sending something online to feel like giving a handmade gift: the paper, the handwriting, the way it's wrapped and the moment it's opened.",
+            "Giftlet is a clickable prototype of that idea. I designed it end to end and built it with AI, so every gift can be made, sent and opened for real."
+          ],
+          "note": "Clickable prototype. The AI drafting is simulated, and gifts live in the link and on your device. There are no accounts and no backend.",
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "E-gifts feel like receipts.",
+          "p": [
+            "Digital cards are quick, but most of them feel the same: a template, a name, a send button. The things that make a physical gift personal get lost on a screen.",
+            "Making something by hand online is also slow. A blank canvas asks for a lot of decisions before you've written a word."
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Four rules for every gift.",
+          "list": [
+            [
+              "Feel made, not generated",
+              "Paper textures, handwriting fonts, wax seals, ribbons and stickers. Every gift has a material, so it reads as something someone made."
+            ],
+            [
+              "AI drafts, you finish",
+              "Describe the person and the occasion, and AI drafts the whole gift. Every word, colour and sticker stays editable."
+            ],
+            [
+              "The opening is part of the gift",
+              "Every gift arrives wrapped. Each type opens its own way: stems bloom, a seal breaks, reels spin."
+            ],
+            [
+              "One link, any screen",
+              "No account and nothing to install. The gift is packed into the link, and it scales so it looks the same on a phone or a laptop."
+            ]
+          ]
+        },
+        {
+          "id": "flow",
+          "label": "The flow",
+          "title": "From an idea to an opened gift.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "1. Start: from scratch or with AI",
+              "d": "Every gift offers two doors. Make it by hand, or pick an occasion and a vibe, add a line about the person, and let AI make it."
+            },
+            {
+              "n": 3,
+              "t": "2. AI drafts it",
+              "d": "While it works, the steps show what it's doing: reading your idea, picking a palette and paper, writing the message, arranging stickers. Waiting feels like watching someone make it."
+            },
+            {
+              "n": 4,
+              "t": "3. Make it yours",
+              "d": "The draft lands in the editor with a banner that says AI drafted it and everything is editable. Swap stems, change the wrap, rewrite the note, or ask for another draft."
+            },
+            {
+              "n": 5,
+              "t": "4. Wrapped and sent",
+              "d": "The link opens on a wrapped box with who it's for and who it's from. Nothing is shown until they choose to open it."
+            },
+            {
+              "n": 6,
+              "t": "5. The reveal",
+              "d": "Tap to open, and the gift plays its moment. For a bouquet, the stems bloom in one by one."
+            }
+          ]
+        },
+        {
+          "id": "range",
+          "label": "Gift types",
+          "title": "Seventeen gifts, one system.",
+          "p": [
+            "Cards, letters, bouquets, jars of notes, mixtapes, puzzles, time capsules and group memory walls all share one editor. Seven handwriting fonts, six papers and seven palettes work across every type, so learning one gift teaches you all of them."
+          ],
+          "carousel": [
+            {
+              "n": 7
+            },
+            {
+              "n": 8
+            },
+            {
+              "n": 9
+            },
+            {
+              "n": 10
+            }
+          ]
+        },
+        {
+          "id": "reveals",
+          "label": "Reveals",
+          "title": "Every gift opens differently.",
+          "p": [
+            "The reveal is designed per gift. A letter waits in a sealed envelope, a jar is shaken to pull one note at a time, a mixtape spins through its tracklist and a card folds open."
+          ],
+          "carousel": [
+            {
+              "n": 11
+            },
+            {
+              "n": 12
+            },
+            {
+              "n": 13
+            },
+            {
+              "n": 14
+            }
+          ]
+        },
+        {
+          "id": "building",
+          "label": "Building it",
+          "title": "Designed and built with AI.",
+          "p": [
+            "I built Giftlet with GitHub Copilot as a working prototype rather than a set of screens, because the feeling lives in the motion and the opening.",
+            "Building it for real changed the design. Packing the whole gift into the link meant there was no server to lose it, and sizing every gift to its container meant the sender and the recipient see exactly the same thing."
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "If it became a real product.",
+          "bullets": [
+            "Connect a real model for drafting and test whether people keep or rewrite its words",
+            "Test the reveal with recipients: does opening it feel like a gift?",
+            "Let friends add to a memory wall from their own phones",
+            "Reminders for birthdays and time capsules that unlock"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "scope-shield",
+      "title": "Scope Shield",
+      "kind": "Personal project",
+      "tags": [
+        "Product design",
+        "Prototyping",
+        "Freelance tools"
+      ],
+      "color": "#D5EFD9",
+      "cover": "scope-shield/01.webp",
+      "summary": "Turns a client's “little extra” into an approved change, before the work starts.",
+      "intro": "A prototype for freelancers and small studios. When a client asks for something extra, Scope Shield turns it into a clear change request with a fee and new dates, and the client approves it in one tap. Only an approved change updates the agreement.",
+      "meta": {
+        "Role": "Product Designer (solo)",
+        "Timeline": "Dec 2026",
+        "Context": "Personal project",
+        "Type": "Interactive prototype",
+        "Tools": "GitHub Copilot, Vite, Playwright"
+      },
+      "cat": "product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "That little extra? Make it official.",
+          "p": [
+            "“Could you also make a few social templates?” Most scope creep starts as a friendly message. Saying yes feels easy, and saying “that costs extra” feels awkward.",
+            "Scope Shield is a showcase homepage and an interactive prototype that makes the second answer as easy as the first."
+          ],
+          "note": "Prototype with fictional sample data. No login, payments or legal contracts.",
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Extras get agreed in chat and forgotten in the invoice.",
+          "p": [
+            "Freelancers agree changes in messages, then try to recover the cost at the end. By then nobody remembers what was agreed, and asking for more money feels like a fight."
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Three rules the design had to keep.",
+          "list": [
+            [
+              "Make the ask feel normal",
+              "A change request is a calm document, not a confrontation: what's added, what it costs, how many days it adds and why."
+            ],
+            [
+              "Nothing changes until they say yes",
+              "Only approval updates the deliverables, fee and deadline. A question sends it back for a revision, not a reset."
+            ],
+            [
+              "Keep the record",
+              "Every proposal, question and approval is kept in a history both sides can see."
+            ]
+          ]
+        },
+        {
+          "id": "flow",
+          "label": "The flow",
+          "title": "From a client's ask to an agreed change.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "1. Start from the agreement",
+              "d": "The sample project is a branding agreement for Meadow & Form, with its deliverables, fee and deadline."
+            },
+            {
+              "n": 3,
+              "t": "2. Write the change",
+              "d": "Add the extra, set the fee and the extra days, and explain it in a line. Six social templates become +$450 and +4 days."
+            },
+            {
+              "n": 4,
+              "t": "3. The client's view",
+              "d": "Switch to the client's preview to see exactly what they get: the change, its cost and two clear buttons."
+            },
+            {
+              "n": 5,
+              "t": "4. Approve or ask",
+              "d": "Approval lands with an ink stamp and a rolling fee counter: “You're both on the same page.” A question goes back to the designer to revise and resend."
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "label": "Asking instead",
+          "title": "A question isn't a no.",
+          "p": [
+            "If something is unclear, the client asks instead of approving. The question goes back to the designer, who adds a friendly explanation and sends an updated request. Nothing in the agreement changes until it's approved."
+          ],
+          "img_rows": [
+            {
+              "cols": 2,
+              "imgs": [
+                {
+                  "n": 6
+                },
+                {
+                  "n": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "record",
+          "label": "After yes",
+          "title": "The agreement updates itself.",
+          "p": [
+            "Once approved, the new deliverable, fee and deadline are part of the project, and every proposal, question and approval stays in the history."
+          ],
+          "img_rows": [
+            {
+              "cols": 2,
+              "imgs": [
+                {
+                  "n": 8
+                },
+                {
+                  "n": 9
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "label": "Design",
+          "title": "Calm workspace, playful moments.",
+          "p": [
+            "The workspace is quiet and document-like, so the agreement reads like something you can trust. The personality sits on the homepage and in the approval moment: a draggable pinboard, a ticker of classic client asks, a mascot that cheers, and an ink stamp when a change is approved.",
+            "Teal and spring green, flat two-tone illustrations with no gradients, and every animation respects reduced motion."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "building",
+          "label": "Building it",
+          "title": "Designed and built with AI.",
+          "p": [
+            "I built the homepage and the full approval flow with GitHub Copilot, with browser tests covering approval, clarification and reset on desktop and mobile."
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "If it became a real product.",
+          "bullets": [
+            "Send the change as a real link the client can open",
+            "Test the wording with freelancers and their clients",
+            "Connect invoicing so approved extras land on the bill"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "smart-vault",
+      "title": "Smart Vault",
+      "kind": "GenAI Hackathon · 3rd prize",
+      "tags": [
+        "AI",
+        "Product design",
+        "Desktop app"
+      ],
+      "color": "#D6E2F7",
+      "cover": "smart-vault/01.webp",
+      "summary": "An always-on-top workspace for PMs: snippets, a daily signal digest and meetings in one place.",
+      "intro": "Our brief was to build something PMs could use every day. Smart Vault is a floating workspace that keeps the links and replies you retype one click away, brings a short AI digest of the signals you follow, and gives every meeting a prep sheet and a searchable record. It won 3rd prize.",
+      "meta": {
+        "Role": "Product Designer (team of two)",
+        "Timeline": "May 2026",
+        "Context": "GenAI Hackathon 2026",
+        "Outcome": "3rd prize",
+        "Tools": "Claude Code, Claude API, Electron, GitHub Copilot"
+      },
+      "cat": "ai product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "A PM's day, one click away.",
+          "p": [
+            "The GenAI Hackathon 2026 brief was simple: build something PMs can use in their day-to-day life. We were a team of two, and I was the product designer.",
+            "Smart Vault is a desktop app that floats on top of everything else. It ships under the name Signal Vault, and it won 3rd prize."
+          ],
+          "note": "Everything is stored on the device. There are no accounts and no backend."
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "PMs retype the same things all day.",
+          "p": [
+            "The same ticket links, stakeholder replies and status updates, many times a day. Market news is scattered across tabs, and meeting notes end up in a different place every time."
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Three rules for an always-on tool.",
+          "list": [
+            [
+              "One click, or it won't get used",
+              "Copy any snippet in a click, or press ⌘K and type. Placeholders ask for the name or date first."
+            ],
+            [
+              "Signal, not noise",
+              "The digest is short. AI summarises each story and labels it high, medium or low signal."
+            ],
+            [
+              "Stay out of the way",
+              "It floats beside your work, it's quiet by default, and nothing leaves your device."
+            ]
+          ]
+        },
+        {
+          "id": "modules",
+          "label": "The product",
+          "title": "Three tools in one window.",
+          "moments": [
+            {
+              "n": 1,
+              "t": "Snippets: the things you retype",
+              "d": "Snippets by category with pins and search. Small charts above the list show what you copy, how often over two weeks, and at what time of day."
+            },
+            {
+              "n": 3,
+              "t": "Meetings: the week, the room",
+              "d": "Connect a calendar to see the week and today's timeline. Each meeting has a prep panel with attendees, the agenda, carried-over actions and snippets that may help."
+            },
+            {
+              "n": 4,
+              "t": "The record",
+              "d": "Turn on recording for a meeting, then mark decisions, actions and questions as you go. Each meeting keeps a summary, transcript and notes, and search covers all of them."
+            }
+          ]
+        },
+        {
+          "id": "feed",
+          "label": "Feed",
+          "title": "A daily digest of the signals you follow.",
+          "p": [
+            "The Feed pulls from the RSS sources a PM follows and uses Claude to summarise each story in a line, with a signal level. Save it for later, add a note, or send it to Slack. Competitor stock prices sit alongside."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "label": "Design",
+          "title": "Quiet enough to leave open all day.",
+          "p": [
+            "An editorial layout on a porcelain base, with ink and cobalt and six soft hues that tell categories apart. A full dark theme for long days."
+          ],
+          "ld": [1, 2]
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "3rd prize, and real users.",
+          "p": [
+            "Smart Vault won 3rd prize at the GenAI Hackathon 2026. It runs as a macOS app, with a web version for snippets and meetings.",
+            "It didn't stay a hackathon project. More than 25 PMs across Adobe's B2B enterprise team now use it in their day-to-day work, and engineers, designers and people from other teams have picked it up too."
           ]
         }
       ]

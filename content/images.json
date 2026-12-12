@@ -604,7 +604,7 @@
   },
   {
    "file": "assets/img/mau-jewels/25.webp",
-   "alt": "Circle pav\u00e9 bracelet",
+   "alt": "Circle pavé bracelet",
    "w": 735,
    "h": 1105
   },
@@ -823,6 +823,186 @@
    "alt": "",
    "w": 1800,
    "h": 1179
+  }
+ ],
+ "giftlet": [
+  {
+   "file": "assets/img/giftlet/01.webp",
+   "alt": "Giftlet home: handmade gifts, made virtual",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/02.webp",
+   "alt": "Choose: make it from scratch or let AI make it",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/03.webp",
+   "alt": "AI crafting a bouquet draft",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/giftlet/04.webp",
+   "alt": "Bouquet editor with the AI draft",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/05.webp",
+   "alt": "The wrapped gift a recipient opens",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/06.webp",
+   "alt": "Bouquet revealed",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/07.webp",
+   "alt": "Letter editor",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/08.webp",
+   "alt": "Jar of notes editor",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/09.webp",
+   "alt": "Mixtape editor",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/10.webp",
+   "alt": "Card editor",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/11.webp",
+   "alt": "Sealed letter, tap to open",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/12.webp",
+   "alt": "Jar of notes, shake to pull one",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/13.webp",
+   "alt": "Mixtape with tracklist",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/14.webp",
+   "alt": "Card, tap to open",
+   "w": 2000,
+   "h": 1250
+  }
+ ],
+ "smart-vault": [
+  {
+   "file": "assets/img/smart-vault/01.webp",
+   "alt": "Snippet library with insights",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/02.webp",
+   "alt": "Snippet library in dark mode",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/03.webp",
+   "alt": "Meetings: calendar and prep panel",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/04.webp",
+   "alt": "Meeting record: summary, decisions, actions",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/05.webp",
+   "alt": "Feed: daily signal digest with competitor stocks",
+   "w": 2000,
+   "h": 1250
+  }
+ ],
+ "scope-shield": [
+  {
+   "file": "assets/img/scope-shield/01.webp",
+   "alt": "Scope Shield home",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/02.webp",
+   "alt": "The sample agreement: deliverables, fee and deadline",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/03.webp",
+   "alt": "Writing the change request",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/04.webp",
+   "alt": "The client preview with approve and ask buttons",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/05.webp",
+   "alt": "Approved: the ink stamp and a happy shield",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/06.webp",
+   "alt": "The client asks a question",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/07.webp",
+   "alt": "The designer revises and resends",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/08.webp",
+   "alt": "The agreement after approval",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/09.webp",
+   "alt": "Approval history",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/10.webp",
+   "alt": "Homepage playground: a friendly, fair proposal",
+   "w": 2000,
+   "h": 840
   }
  ]
 }
