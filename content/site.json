@@ -1884,7 +1884,7 @@
           "label": "Reveals",
           "title": "Every gift opens differently.",
           "p": [
-            "The reveal is designed per gift. A letter waits in a sealed envelope, a jar is shaken to pull one note at a time, a mixtape spins through its tracklist and a card folds open."
+            "The reveal is designed per gift. A letter waits in a sealed envelope, a jar is shaken to pull one note at a time, a mixtape spins through its tracklist and a card folds open. A time capsule stays locked until its date, and a puzzle has to be solved before the message reads."
           ],
           "carousel": [
             {
@@ -1898,6 +1898,27 @@
             },
             {
               "n": 14
+            },
+            {
+              "n": 15
+            },
+            {
+              "n": 16
+            },
+            {
+              "n": 17
+            },
+            {
+              "n": 18
+            },
+            {
+              "n": 19
+            },
+            {
+              "n": 20
+            },
+            {
+              "n": 21
             }
           ]
         },
@@ -1938,10 +1959,10 @@
       "intro": "A prototype for freelancers and small studios. When a client asks for something extra, Scope Shield turns it into a clear change request with a fee and new dates, and the client approves it in one tap. Only an approved change updates the agreement.",
       "meta": {
         "Role": "Product Designer (solo)",
-        "Timeline": "Dec 2026",
+        "Timeline": "Oct 2026",
         "Context": "Personal project",
         "Type": "Interactive prototype",
-        "Tools": "GitHub Copilot, Vite, Playwright"
+        "Tools": "GitHub Copilot, Claude, Vite, Playwright"
       },
       "cat": "product",
       "story": [

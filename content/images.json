@@ -909,6 +909,48 @@
    "alt": "Card, tap to open",
    "w": 2000,
    "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/15.webp",
+   "alt": "Time capsule, locked until its date",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/16.webp",
+   "alt": "Puzzle, swap pieces to finish the message",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/17.webp",
+   "alt": "Memory wall of notes from friends",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/18.webp",
+   "alt": "Postcard, tap to flip it over",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/19.webp",
+   "alt": "Coupon book, redeem one at a time",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/20.webp",
+   "alt": "Paper crane, tap to unfold it",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/21.webp",
+   "alt": "Photo collage on a grid",
+   "w": 2000,
+   "h": 1250
   }
  ],
  "smart-vault": [
