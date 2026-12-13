@@ -4,6 +4,7 @@
   "items": [
     {
       "t": "Calm Rooms",
+      "slot": 10,
       "y": 2026,
       "k": "Prototype",
       "tools": [
@@ -22,6 +23,7 @@
     },
     {
       "t": "Excuse Generator",
+      "slot": 2,
       "y": 2026,
       "k": "Prototype",
       "tools": [
@@ -48,6 +50,7 @@
       ],
       "c": "c2",
       "s": "wip",
+      "slot": 4,
       "img": "/assets/img/lab/shaktipeeth.webp",
       "url": "https://mathurarushi5-maker.github.io/shaktipeeth/",
       "repo": "https://github.com/mathurarushi5-maker/shaktipeeth",
@@ -66,6 +69,7 @@
       ],
       "c": "c1",
       "s": "wip",
+      "slot": 5,
       "d": "A cosy decorating game. Pin stickers, magnets and charms to a fridge, a journal and a desk, with no timers.",
       "img": "/assets/img/lab/unwind.webp",
       "url": "https://mathurarushi5-maker.github.io/unwind/",
@@ -116,8 +120,27 @@
         "GitHub Copilot"
       ],
       "c": "c3",
+      "s": "done",
+      "slot": 8,
+      "d": "A dark, playful, mystical site for Scorpios, with tarot, an oracle, games and small rituals in one gold-on-plum world.",
+      "img": "/assets/img/lab/scorpio.webp",
+      "url": "https://mathurarushi5-maker.github.io/scorpio/",
+      "repo": "https://github.com/mathurarushi5-maker/scorpio",
+      "w": "Not tried yet",
+      "b": "Not tried yet",
+      "l": "Not tried yet"
+    },
+    {
+      "t": "Migraine Tracker",
+      "y": 2026,
+      "k": "Prototype",
+      "tools": [
+        "Claude Code",
+        "GitHub Copilot"
+      ],
+      "c": "c2",
       "s": "idea",
-      "d": "An idea I am still shaping.",
+      "d": "A migraine tracker app. An idea I am still shaping.",
       "w": "Not tried yet",
       "b": "Not tried yet",
       "l": "Not tried yet"

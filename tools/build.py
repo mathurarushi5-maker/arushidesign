@@ -811,7 +811,7 @@ def lab_page(v2=False):
 {nav('life')}
 <main class="li">
   <div class="li-top"><a class="li-back" href="/#life">← Beyond the portfolio</a></div>
-  <h1>My AI Garden</h1>
+  <h1><span class="h-sun">My AI Lab</span><span class="h-cot">My AI Garden</span></h1>
   <p class="li-sub">A little garden of AI side projects: finished blooms, seedlings still growing and ideas waiting to be planted. Prompts, prototypes and the occasional face-plant.</p>
   <div id="views"></div>
 </main>

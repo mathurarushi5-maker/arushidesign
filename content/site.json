@@ -2140,6 +2140,7 @@
     {
       "slug": "smart-vault",
       "title": "Smart Vault",
+      "live": "https://mathurarushi5-maker.github.io/snippet-vault/",
       "kind": "GenAI Hackathon · 3rd prize",
       "tags": [
         "AI",
