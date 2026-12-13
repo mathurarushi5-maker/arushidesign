@@ -169,9 +169,9 @@ if (themer) {
   const btn = themer.querySelector("[data-toggle-theme]");
   const label = btn.querySelector(".themer-label");
   let busy = false;
-  const sync = () => { label.textContent = (root.dataset.theme || "cottage") === "cottage" ? "Leave the garden" : "Enter the garden"; };
+  const sync = () => { label.textContent = (root.dataset.theme || "sunset") === "cottage" ? "Leave the garden" : "Enter the garden"; };
   btn.addEventListener("click", () => {
-    const t = (root.dataset.theme || "cottage") === "cottage" ? "sunset" : "cottage";
+    const t = (root.dataset.theme || "sunset") === "cottage" ? "sunset" : "cottage";
     if (busy) return;
     const swap = () => { root.dataset.theme = t; sync(); try { localStorage.setItem("theme", t); } catch (e) {} };
     if (window.Petals) { busy = true; Petals.cover(() => { swap(); }, true); setTimeout(() => { busy = false; }, 1800); }

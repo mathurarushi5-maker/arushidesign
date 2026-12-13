@@ -6,7 +6,7 @@
     try { if (parent !== window) return parent.document.documentElement.dataset.theme || ""; } catch (e) {}
     try { return localStorage.getItem("theme") || ""; } catch (e) { return ""; }
   }
-  function sync() { var t = theme(); root.dataset.theme = t === "sunset" ? "sunset" : "cottage"; }
+  function sync() { var t = theme(); root.dataset.theme = t === "cottage" ? "cottage" : "sunset"; }
   sync();
   try { new MutationObserver(sync).observe(parent.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {}
   addEventListener("storage", sync);

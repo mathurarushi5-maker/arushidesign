@@ -45,7 +45,7 @@ def head(title, desc, og_image=None):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 {og}
-<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add("embed");try{{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=(t==="sunset"||t==="cottage")?t:"cottage"}}catch(e){{document.documentElement.dataset.theme="cottage"}}</script>
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add("embed");try{{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=(t==="sunset"||t==="cottage")?t:"sunset"}}catch(e){{document.documentElement.dataset.theme="sunset"}}</script>
 <script src="/assets/js/petals.js?v={ASSET_V}"></script>
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 {FONTS}
