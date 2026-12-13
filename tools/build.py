@@ -549,7 +549,11 @@ def project_page(i, p):
         f'width="{s.get("w", "")}" height="{s.get("h", "")}" loading="lazy"></figure>'
         for n, s in enumerate(shots, 1)
     )
-    nxt = projects[(i + 1) % len(projects)]
+    order = [x for x in data.get("featured", []) + data.get("more", [])]
+    order += [x["slug"] for x in projects if x["slug"] not in order]
+    by = {x["slug"]: x for x in projects}
+    k = order.index(p["slug"])
+    prv, nxt = by[order[k - 1]], by[order[(k + 1) % len(order)]]
     tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
     return head(f"{p['title']} — Arushi", p["summary"], p["cover"]) + f"""
 <body class="case-page" data-p="{p['slug']}" style="--tint:{p['color']}">
@@ -560,15 +564,21 @@ def project_page(i, p):
     <a class="back" href="/#work">← All work</a>
     <div class="case-title"><h1>{e(p['title'])}</h1><span class="note n1">{e(p['kind'])}</span></div>
     <p class="lede">{e(p['intro'])}</p>
-    <ul class="tags">{tags}</ul>
+    <div class="tags-row"><ul class="tags">{tags}</ul>{f'<a class="btn case-live" href="{e(p["live"])}" target="_blank" rel="noopener">Try the live prototype ↗</a>' if p.get("live") else ""}</div>
     <dl class="meta">{meta}</dl>
   </header>
   {stats}
   {story_html(p, shots) if p.get("story") else f'<section class="blocks">{blocks}</section><section class="gallery">{gallery}</section>'}
-  <a class="next" href="/{nxt['slug']}/" data-p="{nxt['slug']}" style="--tint:{nxt['color']}">
-    <span class="note">up next</span>
-    <h2>{e(nxt['title'])} <i>→</i></h2>
-  </a>
+  <nav class="pn" aria-label="More projects">
+    <a class="next prev" href="/{prv['slug']}/" data-p="{prv['slug']}" style="--tint:{prv['color']}">
+      <span class="note">previous</span>
+      <h2><i>←</i> {e(prv['title'])}</h2>
+    </a>
+    <a class="next" href="/{nxt['slug']}/" data-p="{nxt['slug']}" style="--tint:{nxt['color']}">
+      <span class="note">up next</span>
+      <h2>{e(nxt['title'])} <i>→</i></h2>
+    </a>
+  </nav>
 </main>
 <footer><span>© 2026 Arushi</span><span><a href="/#contact">Let's talk</a></span></footer>
 <div class="lightbox" hidden><img alt=""></div>

@@ -2,9 +2,10 @@
 if (document.getElementById("jv")) {
   history.scrollRestoration = "manual";
   const nav = performance.getEntriesByType("navigation")[0];
-  if (location.hash === "#life" && nav && nav.type !== "reload") {
-    const go = () => document.getElementById("life").scrollIntoView({ block: "start" });
-    go(); addEventListener("load", go);
+  const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (target && nav && nav.type !== "reload") {
+    const go = () => target.scrollIntoView({ block: "start" });
+    go(); addEventListener("load", () => { go(); setTimeout(go, 400); });
   } else {
     if (location.hash) history.replaceState(null, "", location.pathname + location.search);
     window.scrollTo(0, 0);

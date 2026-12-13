@@ -613,6 +613,42 @@
    "alt": "Pearl bow bracelet",
    "w": 735,
    "h": 1105
+  },
+  {
+   "file": "assets/img/mau-jewels/27.webp",
+   "alt": "Plum satin, for texture and colour",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/28.webp",
+   "alt": "Dainty gold heart bracelet on the wrist",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/29.webp",
+   "alt": "Flower necklace on the collarbone",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/30.webp",
+   "alt": "Amethyst ring on the hand",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/31.webp",
+   "alt": "Line-drawn lotus on plum and sand coasters",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/32.webp",
+   "alt": "Lilac packaging with a line-art woman",
+   "w": 800,
+   "h": 1000
   }
  ],
  "sticks-and-wicks": [
@@ -983,6 +1019,12 @@
    "alt": "Feed: daily signal digest with competitor stocks",
    "w": 2000,
    "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/06.webp",
+   "w": 1740,
+   "h": 436,
+   "alt": "Smart Vault usage strip: totals, the shelf, fourteen days and hour of day"
   }
  ],
  "scope-shield": [

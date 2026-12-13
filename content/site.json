@@ -92,10 +92,10 @@
     "creative-flow-ai",
     "netflix-game-discovery",
     "tactilebrush",
-    "catalyst-bank",
+    "smart-vault",
     "giftlet",
     "scope-shield",
-    "smart-vault"
+    "catalyst-bank"
   ],
   "more": [
     "mau-jewels",
@@ -189,14 +189,15 @@
       "color": "#EEEAF7",
       "cover": "tactilebrush/01.webp",
       "summary": "A haptic feedback system that bridges the tactile gap between digital and traditional painting.",
-      "intro": "Can haptic feedback make digital painting feel like painting again? Tactile Brush is an interface that gives a screen the push-back of bristle on canvas. I designed it solo during a five-week workshop and tested it with about 20 artists.",
+      "intro": "Can haptic feedback make digital painting feel like painting again? Tactile Brush is an interface that gives a screen the push-back of bristle on canvas. I designed it solo during a five-week workshop and tested it with 22 artists.",
       "meta": {
         "Role": "HCI Researcher & Interaction Designer (solo)",
         "Timeline": "June 2026 · 5 weeks",
         "Context": "Workshop project",
-        "Study": "~20 artists, online and in person",
+        "Study": "22 artists: 20 offline, 2 online",
         "Tools": "Figma, Adobe Fresco, Sensel Morph / Apple Pencil"
       },
+      "live": "https://tactile-brush.vercel.app/v2/#0",
       "stats": [
         [
           "50%",
@@ -348,7 +349,7 @@
           "label": "Findings",
           "title": "Half the time to feel at home.",
           "p": [
-            "I tested Tactile Brush with about 20 artists, online and in person, comparing painting with haptic feedback against painting on plain glass. Skills transferred 50% faster, strokes were 34% more accurate, satisfaction was 31% higher, and 91% of artists preferred painting with haptics."
+            "I tested Tactile Brush with 22 artists, 20 offline and 2 online, comparing painting with haptic feedback against painting on plain glass. Skills transferred 50% faster, strokes were 34% more accurate, satisfaction was 31% higher, and 91% of artists (20 of 22) preferred painting with haptics."
           ],
           "img_rows": [
             {
@@ -413,11 +414,11 @@
       "color": "#DCD6FF",
       "cover": "creative-flow-ai/01.webp",
       "summary": "A two-day solo hackathon concept: an AI assistant that takes creators from script to final cut.",
-      "intro": "A concept prototype for creators, marketers and small businesses. You write the script; AI finds the footage, suggests the music and assembles the cut. I built it solo in two days for Adobe's Design with AI recruitment hackathon, and it won.",
+      "intro": "A concept prototype for creators, marketers and small businesses. You write the script; AI finds the footage, suggests the music and assembles the cut. I built it solo in two days for a Design with AI recruitment hackathon, and it won.",
       "meta": {
         "Role": "Product Designer (solo)",
         "Timeline": "Feb 2026 · 2 days",
-        "Context": "Adobe recruitment hackathon: Design with AI",
+        "Context": "Recruitment hackathon: Design with AI",
         "Outcome": "Winner",
         "Tools": "Claude Code, Claude Design"
       },
@@ -426,12 +427,12 @@
         {
           "id": "overview",
           "label": "Overview",
-          "title": "Two days, one brief, one job offer.",
+          "title": "Two days, one brief, one win.",
           "p": [
-            "Adobe ran a recruitment drive as a hackathon, with one theme: Design with AI. I worked solo and had two days to go from a problem to something people could click through.",
-            "CreativeFlow is the result: a concept prototype of a hypothetical product that takes a creator from a written script to a finished video. It won the hackathon, and the win led to my role as a Product Designer at Adobe."
+            "The brief came from a recruitment hackathon with one theme: Design with AI. I worked solo and had two days to go from a problem to something people could click through.",
+            "CreativeFlow is the result: a concept prototype of a hypothetical product that takes a creator from a written script to a finished video. It won the hackathon."
           ],
-          "note": "Concept prototype. Footage matching, co-writer replies and music are simulated. Live prototype: link coming soon."
+          "note": "Concept prototype. Footage matching, co-writer replies and music are simulated."
         },
         {
           "id": "problem",
@@ -544,14 +545,6 @@
           "p": [
             "Static screens wouldn't show the idea, because the value is in how the steps connect. So I used Claude Code and Claude Design to build a working prototype: a single HTML file with no build step.",
             "Where a real product would need models and libraries, the prototype simulates them: footage matching, the co-writer's replies, and music previews synthesised in the browser. That was enough for the judges to click through the whole story themselves."
-          ]
-        },
-        {
-          "id": "outcome",
-          "label": "Outcome",
-          "title": "It won, and it got me the job.",
-          "p": [
-            "CreativeFlow won the hackathon, and the win led to my offer as a Product Designer at Adobe."
           ]
         },
         {
@@ -801,7 +794,7 @@
                 "Success",
                 "+15% game section visits; +10% game detail views; significant within 2 weeks",
                 "20% CTA click-through; 12% install conversion from CTAs; 25% D7 retention",
-                "40% less install drop-off; 30% of preview viewers try 'Try Now'; D7 retention 18% → 28%"
+                "40% less install drop-off; 30% of preview viewers try 'Try Now'; D7 retention 18% → 25%"
               ],
               [
                 "Rollout",
@@ -890,11 +883,11 @@
           "bars": [
             {
               "t": "Game discovery rate",
-              "base": 5,
-              "target": 20,
-              "max": 20,
-              "bl": "5%",
-              "tl": "20%"
+              "base": 20,
+              "target": 35,
+              "max": 35,
+              "bl": "20%",
+              "tl": "35%"
             },
             {
               "t": "Install conversion",
@@ -905,7 +898,7 @@
               "tl": "18%"
             },
             {
-              "t": "First-time installs / month",
+              "t": "Monthly installs",
               "base": 520,
               "target": 600,
               "max": 600,
@@ -966,7 +959,7 @@
           "label": "Reflection",
           "title": "Starting from the metric, not the screen.",
           "p": [
-            "This was my first project led from the product side rather than the design side. Instead of starting with screens, I started with a metric and worked backwards: which barrier, which moment, which feature, and how we'd know it worked.",
+            "This was a project led from the product side rather than the design side. Instead of starting with screens, I started with a metric and worked backwards: which barrier, which moment, which feature, and how we'd know it worked.",
             "The interviews changed the brief. I expected a visibility problem and found five, and two of them, timing and identity, were about framing rather than features. A 'Cosy Games' label costs almost nothing to build, but it speaks directly to people who'd never call themselves gamers.",
             "With real data, the first thing I'd validate is the baseline funnel. Every target downstream depends on it."
           ]
@@ -988,7 +981,7 @@
       "intro": "A two-week solo concept: I designed the brand and landing page for Catalyst, a UK business bank built to feel like a growth partner, not a vault. The result is a complete identity system and a responsive landing page.",
       "meta": {
         "Role": "Solo designer: brand and web",
-        "Timeline": "2 weeks",
+        "Timeline": "July 2024 · 2 weeks",
         "Type": "Concept project",
         "Tools": "Figma, Adobe Illustrator, ChatGPT, Canva"
       },
@@ -1273,12 +1266,13 @@
       "color": "#E7C6EB",
       "cover": "mau-jewels/01.webp",
       "summary": "A lotus-inspired identity for dainty, artisanal jewellery.",
-      "intro": "A lotus-inspired brand identity for a small UK jewellery business. I designed it end to end, from mood board to packaging, and the client loved the result.",
+      "intro": "A lotus-inspired brand identity for a small UK jewellery business. I designed it end to end, from mood board to packaging.",
       "meta": {
         "Role": "Brand designer (solo)",
+        "Timeline": "July 2024 · 1 week",
         "Client": "Small jewellery business, UK",
         "Type": "Client project",
-        "Tools": "Adobe Illustrator, ChatGPT, Canva"
+        "Tools": "Adobe Illustrator"
       },
       "cat": "brand",
       "story": [
@@ -1330,7 +1324,7 @@
           "label": "Research",
           "title": "Looking at small brands, not big ones.",
           "p": [
-            "I built mood boards around texture, femininity and craft, and looked at how jewellery brands present themselves in the UK.",
+            "I looked at how jewellery brands present themselves in the UK, and built a mood board around texture, femininity and craft.",
             "Most small independent jewellers had little or no branding, and I deliberately stayed away from the big luxury houses because their language would feel out of reach for an artisan brand. Lovisa was the most useful reference: approachable, feminine and consistent from store to packaging to social."
           ],
           "list": [
@@ -1346,6 +1340,27 @@
               "Delicacy sells",
               "Thin lines, soft colour and plenty of space suited the dainty pieces far better than bold, heavy marks."
             ]
+          ]
+        },
+        {
+          "id": "moodboard",
+          "label": "Mood board",
+          "title": "Soft texture, real skin, one colour story.",
+          "p": [
+            "Before drawing anything, I gathered references for how the brand should feel. Three threads ran through them: the sheen and colour of plum satin, dainty pieces shown on the body rather than on a plain background, and small brands that use a single line drawing across their packaging."
+          ],
+          "img_rows": [
+            {
+              "cols": 3,
+              "imgs": [
+                {"n": 27, "cap": "Colour and texture: plum satin set the palette"},
+                {"n": 28, "cap": "On the body: a dainty piece on the wrist"},
+                {"n": 29, "cap": "On the body: a necklace at the collarbone"},
+                {"n": 30, "cap": "Colour in the piece: soft amethyst tones"},
+                {"n": 31, "cap": "Line work: a single-line lotus as a mark"},
+                {"n": 32, "cap": "Packaging: line-art women across a lilac system"}
+              ]
+            }
           ]
         },
         {
@@ -1520,10 +1535,10 @@
       "color": "#FBE6CC",
       "cover": "sticks-and-wicks/01.webp",
       "summary": "A quirky, minimal brand for homegrown soy candles inspired by seasonal fruit.",
-      "intro": "A self-initiated brand and packaging concept for a homegrown soy-candle maker. In one week I built a quirky, premium identity around a hand-drawn ampersand and three seasonal fruit scents.",
+      "intro": "A self-initiated brand and packaging concept for a hypothetical homegrown soy-candle maker. In one week I built a quirky, premium identity around a hand-drawn ampersand and three seasonal fruit scents.",
       "meta": {
         "Role": "Brand and packaging designer (solo)",
-        "Timeline": "1 week",
+        "Timeline": "April 2025 · 1 week",
         "Type": "Concept project",
         "Tools": "Adobe Illustrator, Nano Banana Pro, Claude Sonnet 4.5, Canva"
       },
@@ -1534,7 +1549,7 @@
           "label": "Overview",
           "title": "Candles that taste like summer.",
           "p": [
-            "Sticks & Wicks makes 100% soy wax candles, handmade by its founder, with scents and designs inspired by seasonal fruit. Its pieces are popular with younger buyers for their quirky, playful craft.",
+            "Sticks & Wicks is a hypothetical maker of handmade, 100% soy wax candles, with scents and designs inspired by seasonal fruit. It is aimed at younger buyers who love quirky, playful craft.",
             "As a one-week self-initiated project, I was the sole designer: I set the strategy and created the logo suite, pattern, packaging dielines and product mockups for three launch scents."
           ],
           "imgs": [
@@ -1771,6 +1786,7 @@
         "Type": "Clickable prototype",
         "Tools": "GitHub Copilot, Next.js, Framer Motion"
       },
+      "live": "https://mathurarushi5-maker.github.io/giftlet/",
       "cat": "ai product",
       "story": [
         {
@@ -2188,7 +2204,7 @@
             {
               "n": 1,
               "t": "Snippets: the things you retype",
-              "d": "Snippets by category with pins and search. Small charts above the list show what you copy, how often over two weeks, and at what time of day."
+              "d": "Snippets by category with pins and search. Copy any snippet in one click, or press ⌘K and type."
             },
             {
               "n": 3,
@@ -2201,6 +2217,20 @@
               "d": "Turn on recording for a meeting, then mark decisions, actions and questions as you go. Each meeting keeps a summary, transcript and notes, and search covers all of them."
             }
           ]
+        },
+        {
+          "id": "habits",
+          "label": "Insights",
+          "title": "Your habits, drawn as objects.",
+          "p": [
+            "Above the snippet list sits a small strip that shows how you work. We drew each chart as an object rather than a dashboard, so it reads at a glance and stays calm enough to leave open all day."
+          ],
+          "list": [
+            ["The shelf", "Each category is a row of book spines. The taller the spine, the more often you copy that snippet, and the most-used one gets a bookmark."],
+            ["Fourteen days", "Two weeks of copies as bars in the category palette, with today picked out in coral."],
+            ["Hour of day", "A 24-hour clock where each ray is an hour, so you can see when in the day you reach for snippets."]
+          ],
+          "img_rows": [{ "cols": 1, "imgs": [{ "n": 6 }] }]
         },
         {
           "id": "feed",
