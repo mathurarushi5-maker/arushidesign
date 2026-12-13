@@ -164,6 +164,8 @@ def md_html(src):
         lines = blk.splitlines()
         if blk.startswith("!["):
             out.append(f'<figure>{md_inline(blk)}</figure>')
+        elif blk.startswith("<"):
+            out.append(blk)
         elif re.match(r"#{1,6} ", blk):
             lvl = min(len(blk.split()[0]) + 1, 4)
             out.append(f"<h{lvl}>{md_inline(blk.lstrip('# ').strip())}</h{lvl}>")
@@ -195,11 +197,11 @@ def blog_section():
   </section>"""
 
 
-def blog_shell(title, desc, body, og=None):
+def blog_shell(title, desc, body, og=None, active='blog'):
     return head(title, desc, None) + f"""
 <body class="blogpage">
 <div class="grain"></div>
-{nav('blog')}
+{nav(active)}
 <main>
 {body}
 </main>
@@ -255,6 +257,108 @@ def blog_post_page(i, b, allp):
 </article>
 {nx}"""
     return blog_shell(f"{b['title']} — Arushi", b["summary"], body)
+
+
+PRIV = f"{ROOT}/private/adobe"
+SEALED = f"{ROOT}/content/adobe.sealed.json"
+
+
+def adobe_story(cs):
+    """Renders private/adobe/case-study.json with the same classes the other project pages use."""
+    def media(m, show=True):
+        cap = f'<figcaption>{e(m["cap"])}</figcaption>' if show and m.get("cap") else ""
+        if m["file"].endswith(".mp4"):
+            return (f'<figure class="shot"><video src="{m["file"]}" poster="{m["poster"]}" controls muted playsinline loop '
+                    f'preload="metadata" aria-label="{e(m["cap"])}"></video>{cap}</figure>')
+        return f'<figure class="shot"><img src="{m["file"]}" alt="{e(m["cap"])}">{cap}</figure>'
+    stats = '<div class="stats">' + "".join(f"<div><b>{e(n)}</b><span>{e(l)}</span></div>" for n, l in cs["stats"]) + "</div>"
+    out = ""
+    for k, sec in enumerate(cs["sections"], 1):
+        body = "".join(f"<p>{e(t)}</p>" for t in sec.get("p", []))
+        if sec.get("figs"):
+            body += '<div class="st-figs">' + "".join(f"<div><b>{e(n)}</b><span>{e(l)}</span></div>" for n, l in sec["figs"]) + "</div>"
+        if sec.get("list"):
+            body += '<dl class="st-list">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in sec["list"]) + "</dl>"
+        if sec.get("bullets"):
+            body += '<ul class="st-bullets">' + "".join(f"<li>{e(b)}</li>" for b in sec["bullets"]) + "</ul>"
+        if sec.get("links"):
+            body += '<p class="st-links">' + "".join(
+                f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in sec["links"]) + "</p>"
+        if sec.get("note"):
+            body += f'<p class="st-note">{e(sec["note"])}</p>'
+        imgs = "".join(
+            f'<div class="st-imgs" style="--cols:{r.get("cols", 1)}">' + "".join(media(m) for m in r["items"]) + "</div>"
+            for r in sec.get("media", []))
+        if sec.get("moments"):
+            imgs += '<div class="st-moments">' + "".join(
+                f'<div class="st-moment{" flip" if m.get("flip") else ""}">{media(m, False)}<div class="st-ann"><h4>{e(m["t"])}</h4><p>{e(m["d"])}</p></div></div>'
+                for m in sec["moments"]) + "</div>"
+        out += (f'<section class="st" id="{e(sec["id"])}"><div class="st-head"><span class="st-num">{k:02d}</span>'
+                f'<span class="st-label">{e(sec["label"])}</span></div><div class="st-body"><h2>{e(sec["title"])}</h2>{body}</div>{imgs}</section>')
+    return stats + f'<div class="story">{out}</div>'
+
+
+def seal_adobe():
+    """Encrypts private/adobe/case-study.md and its images with ADOBE_PASSWORD into content/adobe.sealed.json.
+    Runs only when both exist, so the plain case study never enters the public repo."""
+    src, pw = f"{PRIV}/case-study.json", os.environ.get("ADOBE_PASSWORD")
+    if not (os.path.exists(src) and pw):
+        return
+    import base64, mimetypes
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+
+    def inline(m):
+        p = os.path.join(PRIV, m.group(2))
+        if not os.path.exists(p):
+            sys.exit(f"private/adobe: file not found: {m.group(2)}")
+        mt = mimetypes.guess_type(p)[0] or "image/png"
+        return f'{m.group(1)}="data:{mt};base64,{base64.b64encode(open(p, "rb").read()).decode()}"'
+
+    body = re.sub(r'\b(src|poster)="(?!https?:|data:|/)([^"]+)"', inline, adobe_story(json.load(open(src, encoding="utf-8"))))
+    salt, iv, it = os.urandom(16), os.urandom(12), 600000
+    key = PBKDF2HMAC(hashes.SHA256(), 32, salt, it).derive(pw.encode())
+    b64 = lambda b: base64.b64encode(b).decode()
+    ct = AESGCM(key).encrypt(iv, body.encode(), None)
+    json.dump({"salt": b64(salt), "iv": b64(iv), "iter": it, "ct": b64(ct)}, open(SEALED, "w"))
+    print("sealed Adobe case study")
+
+
+def adobe_page():
+    priv = data["private"]
+    sealed = open(SEALED, encoding="utf-8").read().strip().replace("</", "<\\/")
+    meta = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in priv["meta"].items())
+    tags = "".join(f"<li>{e(t)}</li>" for t in priv["tags"])
+    page = head("Adobe — Arushi", priv["summary"], None) + f"""
+<body class="case-page adobe-pg" data-p="adobe" style="--tint:#f6c9c4">
+<div class="grain"></div>
+{nav('work')}
+<main>
+  <header class="case-hero">
+    <a class="back" href="/#work">← All work</a>
+    <div class="case-title"><h1>{e(priv['title'])}</h1><span class="note n1">confidential · password protected</span></div>
+    <p class="lede">{e(priv['intro'])}</p>
+    <div class="tags-row"><ul class="tags">{tags}</ul></div>
+    <dl class="meta">{meta}</dl>
+  </header>
+  <form class="gate" id="gate">
+    <label for="pw">Enter the password I shared with you</label>
+    <div class="gate-row"><input id="pw" type="password" autocomplete="current-password" required><button class="btn" type="submit">Unlock</button></div>
+    <p class="gate-err" role="alert" hidden>That password didn't work. Try again, or <a href="mailto:{e(site['email'])}?subject=Adobe%20case%20study%20password">ask me for it</a>.</p>
+  </form>
+  <div id="cs" hidden></div>
+</main>
+<footer><span>© 2026 Arushi</span><span><a href="/#contact">Let's talk</a></span></footer>
+<div class="lightbox" hidden><img alt=""></div>
+<script>window.__SEAL={sealed}</script>
+<script src="/assets/js/gate.js?v={ASSET_V}" defer></script>
+<script src="/assets/js/main.js?v={ASSET_V}" defer></script>
+<script src="/assets/js/critters.js?v={ASSET_V}" defer></script>
+</body>
+</html>
+"""
+    return page.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
 
 
 def redirect_page(to):
@@ -320,12 +424,12 @@ def index():
     more = [by_slug[s] for s in data["more"]]
     priv = data["private"]
     cards = [f"""
-    <a class="work reveal private" href="mailto:{e(site['email'])}?subject=Adobe%20case%20study%20request" data-p="adobe" style="--tint:#bfeed6">
+    <a class="work reveal private" href="{'/adobe/' if os.path.exists(SEALED) else f"mailto:{e(site['email'])}?subject=Adobe%20case%20study%20request"}" data-p="adobe" style="--tint:#bfeed6">
       <div class="work-text">
         <h3>{e(priv['title'])}</h3>
         <p>{e(priv['summary'])}</p>
         <ul class="tags">{''.join(f"<li>{e(t)}</li>" for t in priv['tags'])}</ul>
-        <span class="more">{e(priv['note'])} <i>→</i></span>
+        <span class="more">{'Read the case study (password needed)' if os.path.exists(SEALED) else e(priv['note'])} <i>→</i></span>
       </div>
       <div class="work-art lock" data-tilt>
         <span class="note">shh, it's confidential</span>
@@ -831,7 +935,11 @@ def write(path, content):
     open(path, "w", encoding="utf-8").write(content)
 
 
+seal_adobe()
 write(f"{ROOT}/index.html", index())
+shutil.rmtree(f"{ROOT}/adobe", ignore_errors=True)
+if os.path.exists(SEALED):
+    write(f"{ROOT}/adobe/index.html", adobe_page())
 for i, p in enumerate(projects):
     shutil.rmtree(f"{ROOT}/{p['slug']}", ignore_errors=True)
     write(f"{ROOT}/{p['slug']}/index.html", project_page(i, p))

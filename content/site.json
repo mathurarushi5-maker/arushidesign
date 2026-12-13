@@ -86,7 +86,15 @@
       "Workflows",
       "Design systems"
     ],
-    "note": "Case study available on request"
+    "note": "Case study available on request",
+    "intro": "Adobe Marketo Qualifier (AMQ) is an AI agent that finds, researches and reaches out to prospects for B2B sales teams. I lead its product design, end to end.",
+    "meta": {
+      "Role": "Lead product designer",
+      "Company": "Adobe",
+      "Product": "Marketo Qualifier (AMQ)",
+      "Team": "PM, engineering, Senior Product Director",
+      "Status": "Generally available"
+    }
   },
   "featured": [
     "creative-flow-ai",
@@ -1353,12 +1361,30 @@
             {
               "cols": 3,
               "imgs": [
-                {"n": 27, "cap": "Colour and texture: plum satin set the palette"},
-                {"n": 28, "cap": "On the body: a dainty piece on the wrist"},
-                {"n": 29, "cap": "On the body: a necklace at the collarbone"},
-                {"n": 30, "cap": "Colour in the piece: soft amethyst tones"},
-                {"n": 31, "cap": "Line work: a single-line lotus as a mark"},
-                {"n": 32, "cap": "Packaging: line-art women across a lilac system"}
+                {
+                  "n": 27,
+                  "cap": "Colour and texture: plum satin set the palette"
+                },
+                {
+                  "n": 28,
+                  "cap": "On the body: a dainty piece on the wrist"
+                },
+                {
+                  "n": 29,
+                  "cap": "On the body: a necklace at the collarbone"
+                },
+                {
+                  "n": 30,
+                  "cap": "Colour in the piece: soft amethyst tones"
+                },
+                {
+                  "n": 31,
+                  "cap": "Line work: a single-line lotus as a mark"
+                },
+                {
+                  "n": 32,
+                  "cap": "Packaging: line-art women across a lilac system"
+                }
               ]
             }
           ]
@@ -2227,11 +2253,29 @@
             "Above the snippet list sits a small strip that shows how you work. We drew each chart as an object rather than a dashboard, so it reads at a glance and stays calm enough to leave open all day."
           ],
           "list": [
-            ["The shelf", "Each category is a row of book spines. The taller the spine, the more often you copy that snippet, and the most-used one gets a bookmark."],
-            ["Fourteen days", "Two weeks of copies as bars in the category palette, with today picked out in coral."],
-            ["Hour of day", "A 24-hour clock where each ray is an hour, so you can see when in the day you reach for snippets."]
+            [
+              "The shelf",
+              "Each category is a row of book spines. The taller the spine, the more often you copy that snippet, and the most-used one gets a bookmark."
+            ],
+            [
+              "Fourteen days",
+              "Two weeks of copies as bars in the category palette, with today picked out in coral."
+            ],
+            [
+              "Hour of day",
+              "A 24-hour clock where each ray is an hour, so you can see when in the day you reach for snippets."
+            ]
           ],
-          "img_rows": [{ "cols": 1, "imgs": [{ "n": 6 }] }]
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 6
+                }
+              ]
+            }
+          ]
         },
         {
           "id": "feed",
@@ -2258,7 +2302,10 @@
           "p": [
             "An editorial layout on a porcelain base, with ink and cobalt and six soft hues that tell categories apart. A full dark theme for long days."
           ],
-          "ld": [1, 2]
+          "ld": [
+            1,
+            2
+          ]
         },
         {
           "id": "outcome",
