@@ -2,89 +2,137 @@
  "tactilebrush": [
   {
    "file": "assets/img/tactilebrush/01.webp",
-   "alt": "haptic exp preview.png",
-   "w": 1600,
-   "h": 1591
+   "alt": "Plate 00: glass doesn't push back",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/02.webp",
-   "alt": "Leap-Motion-200000PCS-in-Stock-Game-Cont",
-   "w": 549,
-   "h": 366
+   "alt": "Plate 01: calibrate your pressure range",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/03.webp",
-   "alt": "",
-   "w": 938,
-   "h": 469
+   "alt": "Plate 02: brush and surface specimens",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/04.webp",
-   "alt": "",
-   "w": 760,
-   "h": 405
+   "alt": "Plate 03: painting with the skill-transfer guide",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/05.webp",
-   "alt": "Stylus connection setup 1.png",
-   "w": 1600,
-   "h": 1280
+   "alt": "Plate 04: pressure curve, dials and gestures",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/06.webp",
-   "alt": "Grip detection and haptic sync.png",
-   "w": 1600,
-   "h": 1280
+   "alt": "Plate 05: study findings",
+   "w": 2000,
+   "h": 1250
   },
   {
    "file": "assets/img/tactilebrush/07.webp",
-   "alt": "Sensitivity calliberation.png",
-   "w": 1600,
-   "h": 1328
+   "alt": "Brush ledger and guide score",
+   "w": 2000,
+   "h": 863
   },
   {
    "file": "assets/img/tactilebrush/08.webp",
-   "alt": "haptic experience preview 2.png",
+   "alt": "Ruler navigation and ramp-up meter",
+   "w": 2000,
+   "h": 246
+  },
+  {
+   "file": "assets/img/tactilebrush/09.webp",
+   "alt": "Direction not taken, step 1: Calibrate",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/tactilebrush/10.mp4",
+   "alt": "Tactile Brush walkthrough",
    "w": 1600,
-   "h": 1280
+   "h": 1000
+  },
+  {
+   "file": "assets/img/tactilebrush/11.webp",
+   "alt": "Direction not taken, step 2: Feel",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/tactilebrush/12.webp",
+   "alt": "Direction not taken, step 3: Paint",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/tactilebrush/13.webp",
+   "alt": "Direction not taken, step 4: Tune",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/tactilebrush/14.webp",
+   "alt": "Direction not taken, step 5: Proof",
+   "w": 2000,
+   "h": 1250
   }
  ],
  "creative-flow-ai": [
   {
    "file": "assets/img/creative-flow-ai/01.webp",
-   "alt": "Gradient Background",
-   "w": 1800,
-   "h": 1200
+   "alt": "CreativeFlow dashboard",
+   "w": 2000,
+   "h": 1389
   },
   {
    "file": "assets/img/creative-flow-ai/02.webp",
-   "alt": "Abstract Infinity Loop",
-   "w": 1225,
-   "h": 803
+   "alt": "Script editor with AI margin notes",
+   "w": 2000,
+   "h": 1671
   },
   {
    "file": "assets/img/creative-flow-ai/03.webp",
-   "alt": "Dashboard.png",
-   "w": 1600,
-   "h": 1540
+   "alt": "B-roll matched to each scene",
+   "w": 2000,
+   "h": 1671
   },
   {
    "file": "assets/img/creative-flow-ai/04.webp",
-   "alt": "Music Matcher.png",
-   "w": 1600,
-   "h": 1280
+   "alt": "Mood map for music",
+   "w": 2000,
+   "h": 1671
   },
   {
    "file": "assets/img/creative-flow-ai/05.webp",
-   "alt": "B-roll Finder.png",
-   "w": 1600,
-   "h": 1280
+   "alt": "Final cut timeline and player",
+   "w": 2000,
+   "h": 1671
   },
   {
    "file": "assets/img/creative-flow-ai/06.webp",
-   "alt": "Script Output.png",
+   "alt": "AI notes as tracked changes",
+   "w": 1180,
+   "h": 870
+  },
+  {
+   "file": "assets/img/creative-flow-ai/07.webp",
+   "alt": "Assembled timeline: video, script, music",
+   "w": 2000,
+   "h": 500
+  },
+  {
+   "file": "assets/img/creative-flow-ai/08.mp4",
+   "alt": "CreativeFlow walkthrough",
    "w": 1600,
-   "h": 1280
+   "h": 1000
   }
  ],
  "netflix-game-discovery": [
@@ -243,6 +291,30 @@
    "alt": "26.png",
    "w": 1800,
    "h": 1013
+  },
+  {
+   "file": "assets/img/netflix-game-discovery/27.webp",
+   "alt": "Sign-up screen wireframe and hi-fi: \"Unlimited movies, TV shows, games, and more.\"",
+   "w": 847,
+   "h": 831
+  },
+  {
+   "file": "assets/img/netflix-game-discovery/28.webp",
+   "alt": "Homepage wireframe and hi-fi with a \"Games You'll Love\" row and Cosy Games filter",
+   "w": 479,
+   "h": 831
+  },
+  {
+   "file": "assets/img/netflix-game-discovery/29.webp",
+   "alt": "Episode screen wireframe and hi-fi with the Virgin River interactive story overlay and Explore Game tab",
+   "w": 675,
+   "h": 835
+  },
+  {
+   "file": "assets/img/netflix-game-discovery/30.svg",
+   "alt": "Projected Play-to-Watch ratio rising from 1% to 5% over six months",
+   "w": 1200,
+   "h": 640
   }
  ],
  "catalyst-bank": [
@@ -375,8 +447,8 @@
   {
    "file": "assets/img/catalyst-bank/22.webp",
    "alt": "Landing Page.png",
-   "w": 582,
-   "h": 1800
+   "w": 1440,
+   "h": 4457
   },
   {
    "file": "assets/img/catalyst-bank/23.webp",
@@ -469,14 +541,122 @@
    "alt": "Mau Jewels Mood Board (3)_edited.jpg",
    "w": 1800,
    "h": 1800
+  },
+  {
+   "file": "assets/img/mau-jewels/15.webp",
+   "alt": "Lotus variations",
+   "w": 1800,
+   "h": 720
+  },
+  {
+   "file": "assets/img/mau-jewels/16.webp",
+   "alt": "Rejected direction: gilded luxury",
+   "w": 1200,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/17.webp",
+   "alt": "Rejected direction: sweet pastel",
+   "w": 1200,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/18.webp",
+   "alt": "Concept mockup: earring display cards",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/19.webp",
+   "alt": "Concept mockup: gift box with pattern tissue",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/20.webp",
+   "alt": "Concept mockup: Instagram profile",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/21.webp",
+   "alt": "Concept mockup: website homepage",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/22.webp",
+   "alt": "Concept mockup: thank-you card and sticker",
+   "w": 1800,
+   "h": 1200
+  },
+  {
+   "file": "assets/img/mau-jewels/23.webp",
+   "alt": "Heart charm bracelet",
+   "w": 1200,
+   "h": 1801
+  },
+  {
+   "file": "assets/img/mau-jewels/24.webp",
+   "alt": "Ball-chain necklace",
+   "w": 736,
+   "h": 1104
+  },
+  {
+   "file": "assets/img/mau-jewels/25.webp",
+   "alt": "Circle pavé bracelet",
+   "w": 735,
+   "h": 1105
+  },
+  {
+   "file": "assets/img/mau-jewels/26.webp",
+   "alt": "Pearl bow bracelet",
+   "w": 735,
+   "h": 1105
+  },
+  {
+   "file": "assets/img/mau-jewels/27.webp",
+   "alt": "Plum satin, for texture and colour",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/28.webp",
+   "alt": "Dainty gold heart bracelet on the wrist",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/29.webp",
+   "alt": "Flower necklace on the collarbone",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/30.webp",
+   "alt": "Amethyst ring on the hand",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/31.webp",
+   "alt": "Line-drawn lotus on plum and sand coasters",
+   "w": 800,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/mau-jewels/32.webp",
+   "alt": "Lilac packaging with a line-art woman",
+   "w": 800,
+   "h": 1000
   }
  ],
  "sticks-and-wicks": [
   {
    "file": "assets/img/sticks-and-wicks/01.webp",
    "alt": "Gemini_Generated_Image_4ookb64ookb64ook.png",
-   "w": 1800,
-   "h": 1208
+   "w": 2528,
+   "h": 1696
   },
   {
    "file": "assets/img/sticks-and-wicks/02.webp",
@@ -487,8 +667,8 @@
   {
    "file": "assets/img/sticks-and-wicks/03.webp",
    "alt": "download (31)_edited.jpg",
-   "w": 1800,
-   "h": 900
+   "w": 2400,
+   "h": 1200
   },
   {
    "file": "assets/img/sticks-and-wicks/04.webp",
@@ -511,8 +691,8 @@
   {
    "file": "assets/img/sticks-and-wicks/07.webp",
    "alt": "Hqc88IAXRZM (2)_edited.png",
-   "w": 1800,
-   "h": 1012
+   "w": 2600,
+   "h": 1462
   },
   {
    "file": "assets/img/sticks-and-wicks/08.webp",
@@ -554,7 +734,31 @@
    "file": "assets/img/sticks-and-wicks/14.webp",
    "alt": "",
    "w": 1800,
-   "h": 1013
+   "h": 429
+  },
+  {
+   "file": "assets/img/sticks-and-wicks/15.webp",
+   "alt": "Ampersand variations",
+   "w": 1800,
+   "h": 720
+  },
+  {
+   "file": "assets/img/sticks-and-wicks/16.webp",
+   "alt": "Rejected direction: apothecary calm",
+   "w": 1200,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/sticks-and-wicks/17.webp",
+   "alt": "Rejected direction: neon pop",
+   "w": 1200,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/sticks-and-wicks/18.mp4",
+   "alt": "",
+   "w": 1920,
+   "h": 1080
   }
  ],
  "profile": [
@@ -655,6 +859,234 @@
    "alt": "",
    "w": 1800,
    "h": 1179
+  }
+ ],
+ "giftlet": [
+  {
+   "file": "assets/img/giftlet/01.webp",
+   "alt": "Giftlet home: handmade gifts, made virtual",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/02.webp",
+   "alt": "Choose: make it from scratch or let AI make it",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/03.webp",
+   "alt": "AI crafting a bouquet draft",
+   "w": 1600,
+   "h": 1000
+  },
+  {
+   "file": "assets/img/giftlet/04.webp",
+   "alt": "Bouquet editor with the AI draft",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/05.webp",
+   "alt": "The wrapped gift a recipient opens",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/06.webp",
+   "alt": "Bouquet revealed",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/07.webp",
+   "alt": "Letter editor",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/08.webp",
+   "alt": "Jar of notes editor",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/09.webp",
+   "alt": "Mixtape editor",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/10.webp",
+   "alt": "Card editor",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/11.webp",
+   "alt": "Sealed letter, tap to open",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/12.webp",
+   "alt": "Jar of notes, shake to pull one",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/13.webp",
+   "alt": "Mixtape with tracklist",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/14.webp",
+   "alt": "Card, tap to open",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/15.webp",
+   "alt": "Time capsule, locked until its date",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/16.webp",
+   "alt": "Puzzle, swap pieces to finish the message",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/17.webp",
+   "alt": "Memory wall of notes from friends",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/18.webp",
+   "alt": "Postcard, tap to flip it over",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/19.webp",
+   "alt": "Coupon book, redeem one at a time",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/20.webp",
+   "alt": "Paper crane, tap to unfold it",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/giftlet/21.webp",
+   "alt": "Photo collage on a grid",
+   "w": 2000,
+   "h": 1250
+  }
+ ],
+ "smart-vault": [
+  {
+   "file": "assets/img/smart-vault/01.webp",
+   "alt": "Snippet library with insights",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/02.webp",
+   "alt": "Snippet library in dark mode",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/03.webp",
+   "alt": "Meetings: calendar and prep panel",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/04.webp",
+   "alt": "Meeting record: summary, decisions, actions",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/05.webp",
+   "alt": "Feed: daily signal digest with competitor stocks",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/smart-vault/06.webp",
+   "w": 1740,
+   "h": 436,
+   "alt": "Smart Vault usage strip: totals, the shelf, fourteen days and hour of day"
+  }
+ ],
+ "scope-shield": [
+  {
+   "file": "assets/img/scope-shield/01.webp",
+   "alt": "Scope Shield home",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/02.webp",
+   "alt": "The sample agreement: deliverables, fee and deadline",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/03.webp",
+   "alt": "Writing the change request",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/04.webp",
+   "alt": "The client preview with approve and ask buttons",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/05.webp",
+   "alt": "Approved: the ink stamp and a happy shield",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/06.webp",
+   "alt": "The client asks a question",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/07.webp",
+   "alt": "The designer revises and resends",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/08.webp",
+   "alt": "The agreement after approval",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/09.webp",
+   "alt": "Approval history",
+   "w": 2000,
+   "h": 1250
+  },
+  {
+   "file": "assets/img/scope-shield/10.webp",
+   "alt": "Homepage playground: a friendly, fair proposal",
+   "w": 2000,
+   "h": 840
   }
  ]
 }

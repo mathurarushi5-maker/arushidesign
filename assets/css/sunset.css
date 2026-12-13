@@ -1,0 +1,130 @@
+/* Sunset theme — one palette.
+   Core:    peach #fff1e6 · chocolate #2b1409 · cocoa #7a5846 · vermilion #c0341d · sunflower #ffd23f
+   Pastels: butter #ffeab0/#ffd96a · apricot #ffdcc2/#fbb98a · blush #fbd3c9/#f2a796
+            latte #efdccd/#dbbca6 · clay #f4c6b2/#e2967a   (tint / stage)
+   Deep surfaces are chocolate or vermilion with peach or sunflower text. */
+:root[data-theme="sunset"]{
+  --k:#2b1409;
+  --butter:#ffeab0;--butter-s:#ffd96a;
+  --apricot:#ffdcc2;--apricot-s:#fbb98a;
+  --blush:#fbd3c9;--blush-s:#f2a796;
+  --latte:#efdccd;--latte-s:#dbbca6;
+  --clay:#f4c6b2;--clay-s:#e2967a;
+}
+
+/* project tints (cards, case pages, next links) and thumbnail stages */
+:root[data-theme="sunset"] [data-p="adobe"]{--tint:var(--apricot)!important}
+:root[data-theme="sunset"] [data-p="creative-flow-ai"],:root[data-theme="sunset"] [data-p="scope-shield"]{--tint:var(--butter)!important}
+:root[data-theme="sunset"] [data-p="netflix-game-discovery"],:root[data-theme="sunset"] [data-p="mau-jewels"]{--tint:var(--blush)!important}
+:root[data-theme="sunset"] [data-p="tactilebrush"],:root[data-theme="sunset"] [data-p="smart-vault"]{--tint:var(--latte)!important}
+:root[data-theme="sunset"] [data-p="catalyst-bank"],:root[data-theme="sunset"] [data-p="sticks-and-wicks"]{--tint:var(--apricot)!important}
+:root[data-theme="sunset"] [data-p="giftlet"]{--tint:var(--clay)!important}
+:root[data-theme="sunset"] .stage.s-creative-flow-ai,:root[data-theme="sunset"] .stage.s-scope-shield{--stage:var(--butter-s)!important}
+:root[data-theme="sunset"] .stage.s-netflix-game-discovery,:root[data-theme="sunset"] .stage.s-mau-jewels{--stage:var(--blush-s)!important}
+:root[data-theme="sunset"] .stage.s-tactilebrush,:root[data-theme="sunset"] .stage.s-smart-vault{--stage:var(--latte-s)!important}
+:root[data-theme="sunset"] .stage.s-catalyst-bank,:root[data-theme="sunset"] .stage.s-sticks-and-wicks{--stage:var(--apricot-s)!important}
+:root[data-theme="sunset"] .stage.s-giftlet{--stage:var(--clay-s)!important}
+
+/* text */
+:root[data-theme="sunset"] .work p,
+:root[data-theme="sunset"] .case-hero .lede,
+:root[data-theme="sunset"] .st-body>p{color:color-mix(in srgb,var(--ink) 88%,var(--muted))}
+
+/* deep surfaces */
+:root[data-theme="sunset"] .pill a,
+:root[data-theme="sunset"] .stage.stat .lbl,
+:root[data-theme="sunset"] .about,
+:root[data-theme="sunset"] .hero .s1{color:var(--bg)}
+:root[data-theme="sunset"] .contact{background:var(--ink);color:var(--bg)}
+:root[data-theme="sunset"] .contact :is(h2,.big-link,.social,.social a,.reveal){color:var(--bg)}
+:root[data-theme="sunset"] .contact .social [stroke="#fdf1f1"]{stroke:var(--bg)}
+:root[data-theme="sunset"] footer{background:var(--ink)}
+:root[data-theme="sunset"] :is(.exp[data-v="path"] p,.otc.full){background:var(--bg)}
+:root[data-theme="sunset"] :is(.bk-save,.lib-add button,.lib-export,.lib-reset,.lib-res button){color:var(--bg)}
+
+/* hero + contact stickers */
+:root[data-theme="sunset"] [fill="#ff4f8b"]{fill:var(--blue)}
+:root[data-theme="sunset"] [fill="#ff8a1f"]{fill:var(--apricot-s)}
+:root[data-theme="sunset"] [fill="#6b4eff"]{fill:var(--blue)}
+:root[data-theme="sunset"] [stroke="#6b4eff"]{stroke:var(--blue)}
+:root[data-theme="sunset"] .a2,:root[data-theme="sunset"] .fact:nth-child(2){background:var(--blush-s)}
+
+/* inline illustration colours (post art, flower centres) */
+:root[data-theme="sunset"] [stroke="#16150f"]{stroke:var(--ink)}
+:root[data-theme="sunset"] [fill="#16150f"]{fill:var(--ink)}
+:root[data-theme="sunset"] [fill="#bfeed6"]{fill:var(--butter-s)}
+:root[data-theme="sunset"] [fill="#ffb4a2"]{fill:var(--blush-s)}
+
+/* research & writing tabs */
+:root[data-theme="sunset"] .post:nth-child(1){--tc:var(--butter)}
+:root[data-theme="sunset"] .post:nth-child(2){--tc:var(--blush)}
+:root[data-theme="sunset"] .post:nth-child(3){--tc:var(--apricot)}
+:root[data-theme="sunset"] .post:nth-child(4){--tc:var(--latte)}
+:root[data-theme="sunset"] .post:nth-child(5){--tc:var(--clay)}
+:root[data-theme="sunset"] .post:nth-child(6){--tc:var(--butter-s)}
+
+/* journey */
+:root[data-theme="sunset"] .jd-t{background:var(--apricot)}
+:root[data-theme="sunset"] .jd-t:nth-child(3n+2){background:var(--blush)}
+:root[data-theme="sunset"] .jd-t:nth-child(3n){background:var(--butter)}
+:root[data-theme="sunset"] :is(.jp-ic,.es-nav,.jp-stub){background:var(--lime)}
+
+/* tags */
+:root[data-theme="sunset"] .t-lime{background:var(--butter)}
+:root[data-theme="sunset"] .t-salmon{background:var(--blush)}
+:root[data-theme="sunset"] .t-yellow{background:var(--butter-s)}
+:root[data-theme="sunset"] .t-blue{background:var(--latte)}
+
+/* library */
+:root[data-theme="sunset"] .rl-card:nth-child(3n+1){--bg:var(--butter-s)!important;--fg:var(--ink)!important;--hc:var(--ink)!important}
+:root[data-theme="sunset"] .rl-card:nth-child(3n+2){--bg:var(--blush-s)!important;--fg:var(--ink)!important;--hc:var(--ink)!important}
+:root[data-theme="sunset"] .rl-card:nth-child(3n){--bg:var(--ink)!important;--fg:#fff1e6!important;--hc:var(--lime)!important}
+
+/* gallery */
+:root[data-theme="sunset"] .gl-filters button.on{background:var(--lime)}
+:root[data-theme="sunset"] :is(.gl-wip,.gl-del,.lb-del){background:var(--blush-s)}
+:root[data-theme="sunset"] .lb-try{background:var(--lime)}
+:root[data-theme="sunset"] .lb-tools{color:var(--blue)}
+
+/* poems */
+:root[data-theme="sunset"] .bk-cover{background:var(--blue);color:var(--lime)}
+:root[data-theme="sunset"] .bk-cover::before{border-color:var(--lime)}
+:root[data-theme="sunset"] .bk-hint{color:var(--lime)}
+:root[data-theme="sunset"] .bk-inside{background:repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 6px,transparent 6px 12px) var(--ink)}
+:root[data-theme="sunset"] :is(.pm-badge,.pm-b){background:var(--blue);color:var(--lime)}
+:root[data-theme="sunset"] :is(.pm-sheet h2,.pm-hint,.bk-nudge){color:var(--blue)}
+:root[data-theme="sunset"] :is(.s-note .pm-card h3,.bk-hi,.bk-paper h3){color:var(--ink)}
+:root[data-theme="sunset"] :is(.pm-nav button,.pm-del,.pm-admin button){background:var(--lime)}
+
+/* AI garden corkboard */
+:root[data-theme="sunset"] .shot.c2,:root[data-theme="sunset"] .wbl .l{background:var(--blush)}
+:root[data-theme="sunset"] .shot.c3,:root[data-theme="sunset"] .wbl .b{background:var(--apricot)}
+:root[data-theme="sunset"] .sn-pol .ph{background:linear-gradient(135deg,var(--apricot),var(--blush-s))}
+:root[data-theme="sunset"] .sn-yellow{background:var(--butter)}
+:root[data-theme="sunset"] .sn-pink{background:var(--blush)}
+:root[data-theme="sunset"] .sn-blue{background:var(--latte)}
+:root[data-theme="sunset"] .stk:nth-child(3n+1){--pin:var(--blue)}
+:root[data-theme="sunset"] .stk:nth-child(3n+2){--pin:var(--ink)}
+:root[data-theme="sunset"] .tag.t2{background:var(--clay-s)}
+:root[data-theme="sunset"] :is(.sn-btn,.sn-fails b){background-color:var(--blue)}
+:root[data-theme="sunset"] .sn-fails b{background:none;color:var(--blue)}
+:root[data-theme="sunset"] :is(.sn-cal,.sn-idx){border-top-color:var(--blue)}
+:root[data-theme="sunset"] .sn-fails{border-left-color:var(--blue)}
+:root[data-theme="sunset"] .sn-cal u.ring{border-color:var(--blue);color:var(--blue)}
+:root[data-theme="sunset"] .sn-washi{background:repeating-linear-gradient(90deg,var(--butter-s) 0 10px,var(--blue) 10px 20px)}
+:root[data-theme="sunset"] .sn-washi.w2{background:repeating-linear-gradient(45deg,var(--blush-s) 0 8px,#fff1e6 8px 16px)}
+:root[data-theme="sunset"] i[style*="#6b4eff"]{background:var(--blue)!important}
+:root[data-theme="sunset"] i[style*="#bfeed6"]{background:var(--butter-s)!important}
+:root[data-theme="sunset"] i[style*="#ff9db8"]{background:var(--blush-s)!important}
+:root[data-theme="sunset"] i[style*="#16150f"]{background:var(--ink)!important}
+:root[data-theme="sunset"] .gl-filters button{color:var(--ink)}
+:root[data-theme="sunset"] .ros{color:var(--blue);border-color:var(--blue)}
+:root[data-theme="sunset"] .dk-mug [fill="#a9d8ff"]{fill:var(--latte-s)}
+:root[data-theme="sunset"] .dk-pencil [fill="#ffe27a"]{fill:var(--lime)}
+
+/* AI garden pins + tape */
+:root[data-theme="sunset"] .stk::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 1.5l3.2 7.3 7.8 1-5.8 5.4 1.6 7.8L13 19.1l-6.8 3.9 1.6-7.8L2 9.8l7.8-1z' fill='%23fbb98a' stroke='%232b1409' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='12.5' r='2.3' fill='%232b1409'/%3E%3C/svg%3E")}
+:root[data-theme="sunset"] .stk:nth-child(3n+2)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 1.5l3.2 7.3 7.8 1-5.8 5.4 1.6 7.8L13 19.1l-6.8 3.9 1.6-7.8L2 9.8l7.8-1z' fill='%23f2a796' stroke='%232b1409' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='12.5' r='2.3' fill='%232b1409'/%3E%3C/svg%3E")}
+:root[data-theme="sunset"] .stk:nth-child(3n)::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M13 1.5l3.2 7.3 7.8 1-5.8 5.4 1.6 7.8L13 19.1l-6.8 3.9 1.6-7.8L2 9.8l7.8-1z' fill='%23ffd23f' stroke='%232b1409' stroke-width='1.8' stroke-linejoin='round'/%3E%3Ccircle cx='13' cy='12.5' r='2.3' fill='%232b1409'/%3E%3C/svg%3E")}
+:root[data-theme="sunset"] .stk:nth-child(even)::before{background-color:rgba(255,234,176,.9)}
+:root[data-theme="sunset"] :is(.sn-yellow,.sn-pink,.sn-blue)::before{background:repeating-linear-gradient(90deg,rgba(242,167,150,.85) 0 7px,rgba(255,241,230,.75) 7px 14px)}

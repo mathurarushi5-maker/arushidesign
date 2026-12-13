@@ -50,6 +50,7 @@ def head(title, desc, og_image=None):
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 {FONTS}
 <link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
+<link rel="stylesheet" href="/assets/css/sunset.css?v={ASSET_V}">
 </head>"""
 
 
@@ -163,6 +164,8 @@ def md_html(src):
         lines = blk.splitlines()
         if blk.startswith("!["):
             out.append(f'<figure>{md_inline(blk)}</figure>')
+        elif blk.startswith("<"):
+            out.append(blk)
         elif re.match(r"#{1,6} ", blk):
             lvl = min(len(blk.split()[0]) + 1, 4)
             out.append(f"<h{lvl}>{md_inline(blk.lstrip('# ').strip())}</h{lvl}>")
@@ -194,11 +197,11 @@ def blog_section():
   </section>"""
 
 
-def blog_shell(title, desc, body, og=None):
+def blog_shell(title, desc, body, og=None, active='blog'):
     return head(title, desc, None) + f"""
 <body class="blogpage">
 <div class="grain"></div>
-{nav('blog')}
+{nav(active)}
 <main>
 {body}
 </main>
@@ -256,6 +259,108 @@ def blog_post_page(i, b, allp):
     return blog_shell(f"{b['title']} — Arushi", b["summary"], body)
 
 
+PRIV = f"{ROOT}/private/adobe"
+SEALED = f"{ROOT}/content/adobe.sealed.json"
+
+
+def adobe_story(cs):
+    """Renders private/adobe/case-study.json with the same classes the other project pages use."""
+    def media(m, show=True):
+        cap = f'<figcaption>{e(m["cap"])}</figcaption>' if show and m.get("cap") else ""
+        if m["file"].endswith(".mp4"):
+            return (f'<figure class="shot"><video src="{m["file"]}" poster="{m["poster"]}" controls muted playsinline loop '
+                    f'preload="metadata" aria-label="{e(m["cap"])}"></video>{cap}</figure>')
+        return f'<figure class="shot"><img src="{m["file"]}" alt="{e(m["cap"])}">{cap}</figure>'
+    stats = '<div class="stats">' + "".join(f"<div><b>{e(n)}</b><span>{e(l)}</span></div>" for n, l in cs["stats"]) + "</div>"
+    out = ""
+    for k, sec in enumerate(cs["sections"], 1):
+        body = "".join(f"<p>{e(t)}</p>" for t in sec.get("p", []))
+        if sec.get("figs"):
+            body += '<div class="st-figs">' + "".join(f"<div><b>{e(n)}</b><span>{e(l)}</span></div>" for n, l in sec["figs"]) + "</div>"
+        if sec.get("list"):
+            body += '<dl class="st-list">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in sec["list"]) + "</dl>"
+        if sec.get("bullets"):
+            body += '<ul class="st-bullets">' + "".join(f"<li>{e(b)}</li>" for b in sec["bullets"]) + "</ul>"
+        if sec.get("links"):
+            body += '<p class="st-links">' + "".join(
+                f'<a class="btn" href="{e(u)}" target="_blank" rel="noopener">{e(t)} ↗</a>' for t, u in sec["links"]) + "</p>"
+        if sec.get("note"):
+            body += f'<p class="st-note">{e(sec["note"])}</p>'
+        imgs = "".join(
+            f'<div class="st-imgs" style="--cols:{r.get("cols", 1)}">' + "".join(media(m) for m in r["items"]) + "</div>"
+            for r in sec.get("media", []))
+        if sec.get("moments"):
+            imgs += '<div class="st-moments">' + "".join(
+                f'<div class="st-moment{" flip" if m.get("flip") else ""}">{media(m, False)}<div class="st-ann"><h4>{e(m["t"])}</h4><p>{e(m["d"])}</p></div></div>'
+                for m in sec["moments"]) + "</div>"
+        out += (f'<section class="st" id="{e(sec["id"])}"><div class="st-head"><span class="st-num">{k:02d}</span>'
+                f'<span class="st-label">{e(sec["label"])}</span></div><div class="st-body"><h2>{e(sec["title"])}</h2>{body}</div>{imgs}</section>')
+    return stats + f'<div class="story">{out}</div>'
+
+
+def seal_adobe():
+    """Encrypts private/adobe/case-study.md and its images with ADOBE_PASSWORD into content/adobe.sealed.json.
+    Runs only when both exist, so the plain case study never enters the public repo."""
+    src, pw = f"{PRIV}/case-study.json", os.environ.get("ADOBE_PASSWORD")
+    if not (os.path.exists(src) and pw):
+        return
+    import base64, mimetypes
+    from cryptography.hazmat.primitives import hashes
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+
+    def inline(m):
+        p = os.path.join(PRIV, m.group(2))
+        if not os.path.exists(p):
+            sys.exit(f"private/adobe: file not found: {m.group(2)}")
+        mt = mimetypes.guess_type(p)[0] or "image/png"
+        return f'{m.group(1)}="data:{mt};base64,{base64.b64encode(open(p, "rb").read()).decode()}"'
+
+    body = re.sub(r'\b(src|poster)="(?!https?:|data:|/)([^"]+)"', inline, adobe_story(json.load(open(src, encoding="utf-8"))))
+    salt, iv, it = os.urandom(16), os.urandom(12), 600000
+    key = PBKDF2HMAC(hashes.SHA256(), 32, salt, it).derive(pw.encode())
+    b64 = lambda b: base64.b64encode(b).decode()
+    ct = AESGCM(key).encrypt(iv, body.encode(), None)
+    json.dump({"salt": b64(salt), "iv": b64(iv), "iter": it, "ct": b64(ct)}, open(SEALED, "w"))
+    print("sealed Adobe case study")
+
+
+def adobe_page():
+    priv = data["private"]
+    sealed = open(SEALED, encoding="utf-8").read().strip().replace("</", "<\\/")
+    meta = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in priv["meta"].items())
+    tags = "".join(f"<li>{e(t)}</li>" for t in priv["tags"])
+    page = head("Adobe — Arushi", priv["summary"], None) + f"""
+<body class="case-page adobe-pg" data-p="adobe" style="--tint:#f6c9c4">
+<div class="grain"></div>
+{nav('work')}
+<main>
+  <header class="case-hero">
+    <a class="back" href="/#work">← All work</a>
+    <div class="case-title"><h1>{e(priv['title'])}</h1><span class="note n1">confidential · password protected</span></div>
+    <p class="lede">{e(priv['intro'])}</p>
+    <div class="tags-row"><ul class="tags">{tags}</ul></div>
+    <dl class="meta">{meta}</dl>
+  </header>
+  <form class="gate" id="gate">
+    <label for="pw">Enter the password I shared with you</label>
+    <div class="gate-row"><input id="pw" type="password" autocomplete="current-password" required><button class="btn" type="submit">Unlock</button></div>
+    <p class="gate-err" role="alert" hidden>That password didn't work. Try again, or <a href="mailto:{e(site['email'])}?subject=Adobe%20case%20study%20password">ask me for it</a>.</p>
+  </form>
+  <div id="cs" hidden></div>
+</main>
+<footer><span>© 2026 Arushi</span><span><a href="/#contact">Let's talk</a></span></footer>
+<div class="lightbox" hidden><img alt=""></div>
+<script>window.__SEAL={sealed}</script>
+<script src="/assets/js/gate.js?v={ASSET_V}" defer></script>
+<script src="/assets/js/main.js?v={ASSET_V}" defer></script>
+<script src="/assets/js/critters.js?v={ASSET_V}" defer></script>
+</body>
+</html>
+"""
+    return page.replace("</head>", '<meta name="robots" content="noindex">\n</head>', 1)
+
+
 def redirect_page(to):
     return (f'<!doctype html><meta charset="utf-8"><title>Redirecting…</title>'
             f'<link rel="canonical" href="{to}"><meta http-equiv="refresh" content="0;url={to}">'
@@ -300,7 +405,7 @@ def thumb(p):
             '<div class="base"></div></div>')
         inner = (
             main
-            + img(fl[0], "f1", 5) + img(fl[1], "f2", -5)
+            + (img(fl[0], "f1", 5) + img(fl[1], "f2", -5) if fl else "")
         )
     elif t["type"] == "stat":
         fl = t["floats"]
@@ -319,12 +424,12 @@ def index():
     more = [by_slug[s] for s in data["more"]]
     priv = data["private"]
     cards = [f"""
-    <a class="work reveal private" href="mailto:{e(site['email'])}?subject=Adobe%20case%20study%20request" style="--tint:#bfeed6">
+    <a class="work reveal private" href="{'/adobe/' if os.path.exists(SEALED) else f"mailto:{e(site['email'])}?subject=Adobe%20case%20study%20request"}" data-p="adobe" style="--tint:#bfeed6">
       <div class="work-text">
         <h3>{e(priv['title'])}</h3>
         <p>{e(priv['summary'])}</p>
         <ul class="tags">{''.join(f"<li>{e(t)}</li>" for t in priv['tags'])}</ul>
-        <span class="more">{e(priv['note'])} <i>→</i></span>
+        <span class="more">{'Read the case study (password needed)' if os.path.exists(SEALED) else e(priv['note'])} <i>→</i></span>
       </div>
       <div class="work-art lock" data-tilt>
         <span class="note">shh, it's confidential</span>
@@ -333,7 +438,7 @@ def index():
       </div>
     </a>"""]
     grid = "".join(f"""
-      <a class="tile reveal" data-cat="{p['cat']}" href="/{p['slug']}/" style="--tint:{p['color']}">
+      <a class="tile reveal" data-cat="{p['cat']}" href="/{p['slug']}/" data-p="{p['slug']}" style="--tint:{p['color']}">
         {thumb(p)}
         <div class="tile-info"><h3>{e(p['title'])}</h3><p>{e(p['kind'])}</p><i>→</i></div>
       </a>""" for p in featured + more)
@@ -447,6 +552,90 @@ def index():
 """
 
 
+def pcls(v):
+    return "" if not v else (" paper" + (f" paper-{v}" if isinstance(v, str) else ""))
+
+
+def story_html(p, shots):
+    def fig(m, cls="shot"):
+        s = shots[m["n"] - 1]
+        cap = f'<figcaption>{e(m["cap"])}</figcaption>' if m.get("cap") else ""
+        if s["file"].endswith(".mp4"):
+            return (f'<figure class="{cls} laptop reveal"><div class="lt-screen"><video src="/{s["file"]}" width="{s.get("w", "")}" height="{s.get("h", "")}" '
+                    f'autoplay muted loop playsinline preload="metadata"></video></div><div class="lt-base"></div>{cap}</figure>')
+        if m.get("c") or m.get("r"):
+            cls += " fill" if m.get("r", 1) > 1 else ""
+            sp = f' style="--c:{m.get("c", 1)};--r:{m.get("r", 1)};aspect-ratio:{s.get("w")}/{s.get("h")}"'
+        else:
+            sp = ""
+        return (f'<figure class="{cls} reveal"{sp}><img src="/{s["file"]}" alt="{e(m.get("cap") or p["title"])}" '
+                f'width="{s.get("w", "")}" height="{s.get("h", "")}" loading="lazy">{cap}</figure>')
+    out = ""
+    for k, sec in enumerate(p["story"], 1):
+        body = f'<blockquote class="st-pull reveal">{e(sec["pull"])}</blockquote>' if sec.get("pull") else ""
+        body += "".join(f"<p>{e(t)}</p>" for t in sec.get("p", []))
+        if sec.get("compare"):
+            c = sec["compare"]
+            body += ('<div class="st-table reveal"><table><thead><tr>' + "".join(f"<th>{e(h)}</th>" for h in c["head"]) +
+                     "</tr></thead><tbody>" + "".join("<tr>" + "".join(f"<td>{e(x)}</td>" for x in r) + "</tr>" for r in c["rows"]) +
+                     "</tbody></table></div>")
+        if sec.get("figs"):
+            body += '<div class="st-figs">' + "".join(f'<div class="reveal"><b>{e(n)}</b><span>{e(l)}</span></div>' for n, l in sec["figs"]) + "</div>"
+        if sec.get("bars"):
+            body += '<div class="st-bars">' + "".join(
+                f'<div class="reveal"><h5>{e(b["t"])}</h5><div class="st-bar-cols">'
+                f'<i style="--h:{b["base"] / b["max"] * 100:.1f}%"><em>{e(b.get("bl", str(b["base"])))}</em></i>'
+                f'<i class="t" style="--h:{b["target"] / b["max"] * 100:.1f}%"><em>{e(b.get("tl", str(b["target"])))}</em></i></div>'
+                f'<div class="st-bar-lab"><span>Baseline</span><span>Projected</span></div></div>' for b in sec["bars"]) + "</div>"
+        if sec.get("list"):
+            body += '<dl class="st-list">' + "".join(f'<div class="reveal"><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in sec["list"]) + "</dl>"
+        if sec.get("bullets"):
+            body += '<ul class="st-bullets">' + "".join(f"<li>{e(b)}</li>" for b in sec["bullets"]) + "</ul>"
+        if sec.get("rejected"):
+            body += f'<p class="st-note"><b>Rejected:</b> {e(sec["rejected"])}</p>'
+        if sec.get("note"):
+            body += f'<p class="st-note">{e(sec["note"])}</p>'
+        insights = ""
+        if sec.get("insights"):
+            insights = '<div class="st-insights">' + "".join(
+                f'<article class="reveal"><span class="st-num">{j:02d}</span><h4>{e(c["t"])}</h4><p>{e(c["d"])}</p>'
+                f'<blockquote>“{e(c["q"])}”</blockquote><cite>{e(c["who"])}</cite></article>'
+                for j, c in enumerate(sec["insights"], 1)) + "</div>"
+        moments = ""
+        h2 = f'<h2 class="reveal">{e(sec["title"])}</h2>'
+        # a moments section with no intro text carries its heading into the first annotation
+        lift = bool(sec.get("moments")) and not body
+        if sec.get("moments"):
+            moments = '<div class="st-moments">' + "".join(
+                f'<div class="st-moment{pcls(m.get("paper"))}{" panel" if m.get("panel") else ""}">{fig(m)}<div class="st-ann reveal">{h2 if lift and j == 0 else ""}<h4>{e(m["t"])}</h4><p>{e(m["d"])}</p></div></div>'
+                for j, m in enumerate(sec["moments"])) + "</div>"
+        rows = sec.get("img_rows") or ([{"cols": sec.get("cols", 1), "imgs": sec["imgs"]}] if sec.get("imgs") else [])
+        def row_html(r):
+            grid = " grid" if r.get("grid") else ""
+            return (f'<div class="st-imgs{grid}{pcls(r.get("paper", sec.get("paper")))}" style="--cols:{r["cols"]}">'
+                    + "".join(fig(m) for m in r["imgs"]) + "</div>")
+        imgs = "".join(row_html(r) for r in rows)
+        if sec.get("ld"):
+            lt, dk = (shots[n - 1] for n in sec["ld"])
+            moon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+            sun = ('<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4'
+                   'M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>')
+            imgs += (f'<div class="ld-wrap reveal"><figure class="ld" style="--x:50%;aspect-ratio:{lt["w"]}/{lt["h"]}">'
+                     f'<img src="/{lt["file"]}" alt="{e(lt["alt"])}" width="{lt["w"]}" height="{lt["h"]}" loading="lazy" draggable="false">'
+                     f'<img class="ld-dark" src="/{dk["file"]}" alt="{e(dk["alt"])}" width="{dk["w"]}" height="{dk["h"]}" loading="lazy" draggable="false">'
+                     '<div class="ld-line"><button class="ld-knob" role="slider" aria-label="Drag to compare dark and light mode" '
+                     f'aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% dark">{moon}{sun}</button></div>'
+                     '</figure><p class="ld-cap"><span>&larr; Dark</span><span>Drag the handle to switch themes</span><span>Light &rarr;</span></p></div>')
+        if sec.get("carousel"):
+            imgs += ('<div class="st-car reveal"><div class="st-track">' + "".join(fig(m, "slide" + pcls(m.get("paper"))) for m in sec["carousel"]) +
+                     '</div><div class="st-car-nav"><button class="st-prev" aria-label="Previous">&larr;</button>'
+                     '<button class="st-next" aria-label="Next">&rarr;</button></div></div>')
+        out += (f'<section class="st" id="{e(sec["id"])}"><div class="st-head"><span class="st-num">{k:02d}</span>'
+                f'<span class="st-label">{e(sec["label"])}</span></div><div class="st-body">{"" if lift else h2}{body}</div>'
+                f'{insights}{moments}{imgs}</section>')
+    return f'<div class="story">{out}</div>'
+
+
 def project_page(i, p):
     meta = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in p["meta"].items())
     stats = ""
@@ -464,28 +653,36 @@ def project_page(i, p):
         f'width="{s.get("w", "")}" height="{s.get("h", "")}" loading="lazy"></figure>'
         for n, s in enumerate(shots, 1)
     )
-    nxt = projects[(i + 1) % len(projects)]
+    order = [x for x in data.get("featured", []) + data.get("more", [])]
+    order += [x["slug"] for x in projects if x["slug"] not in order]
+    by = {x["slug"]: x for x in projects}
+    k = order.index(p["slug"])
+    prv, nxt = by[order[k - 1]], by[order[(k + 1) % len(order)]]
     tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
     return head(f"{p['title']} — Arushi", p["summary"], p["cover"]) + f"""
-<body class="case" style="--tint:{p['color']}">
+<body class="case-page" data-p="{p['slug']}" style="--tint:{p['color']}">
 <div class="grain"></div>
 {nav('work')}
 <main>
   <header class="case-hero">
     <a class="back" href="/#work">← All work</a>
-    <span class="note n1">{e(p['kind'])}</span>
-    <h1>{e(p['title'])}</h1>
+    <div class="case-title"><h1>{e(p['title'])}</h1><span class="note n1">{e(p['kind'])}</span></div>
     <p class="lede">{e(p['intro'])}</p>
-    <ul class="tags">{tags}</ul>
+    <div class="tags-row"><ul class="tags">{tags}</ul>{f'<a class="btn case-live" href="{e(p["live"])}" target="_blank" rel="noopener">Try the live prototype ↗</a>' if p.get("live") else ""}</div>
     <dl class="meta">{meta}</dl>
   </header>
   {stats}
-  <section class="blocks">{blocks}</section>
-  <section class="gallery">{gallery}</section>
-  <a class="next" href="/{nxt['slug']}/" style="--tint:{nxt['color']}">
-    <span class="note">up next</span>
-    <h2>{e(nxt['title'])} <i>→</i></h2>
-  </a>
+  {story_html(p, shots) if p.get("story") else f'<section class="blocks">{blocks}</section><section class="gallery">{gallery}</section>'}
+  <nav class="pn" aria-label="More projects">
+    <a class="next prev" href="/{prv['slug']}/" data-p="{prv['slug']}" style="--tint:{prv['color']}">
+      <span class="note">previous</span>
+      <h2><i>←</i> {e(prv['title'])}</h2>
+    </a>
+    <a class="next" href="/{nxt['slug']}/" data-p="{nxt['slug']}" style="--tint:{nxt['color']}">
+      <span class="note">up next</span>
+      <h2>{e(nxt['title'])} <i>→</i></h2>
+    </a>
+  </nav>
 </main>
 <footer><span>© 2026 Arushi</span><span><a href="/#contact">Let's talk</a></span></footer>
 <div class="lightbox" hidden><img alt=""></div>
@@ -718,7 +915,7 @@ def lab_page(v2=False):
 {nav('life')}
 <main class="li">
   <div class="li-top"><a class="li-back" href="/#life">← Beyond the portfolio</a></div>
-  <h1>My AI Garden</h1>
+  <h1><span class="h-sun">My AI Lab</span><span class="h-cot">My AI Garden</span></h1>
   <p class="li-sub">A little garden of AI side projects: finished blooms, seedlings still growing and ideas waiting to be planted. Prompts, prototypes and the occasional face-plant.</p>
   <div id="views"></div>
 </main>
@@ -738,7 +935,11 @@ def write(path, content):
     open(path, "w", encoding="utf-8").write(content)
 
 
+seal_adobe()
 write(f"{ROOT}/index.html", index())
+shutil.rmtree(f"{ROOT}/adobe", ignore_errors=True)
+if os.path.exists(SEALED):
+    write(f"{ROOT}/adobe/index.html", adobe_page())
 for i, p in enumerate(projects):
     shutil.rmtree(f"{ROOT}/{p['slug']}", ignore_errors=True)
     write(f"{ROOT}/{p['slug']}/index.html", project_page(i, p))

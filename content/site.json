@@ -13,61 +13,68 @@
     "creative-flow-ai": {
       "type": "device",
       "stage": "#C9C1FF",
-      "main": "creative-flow-ai/06.webp",
-      "floats": [
-        "creative-flow-ai/03.webp",
-        "creative-flow-ai/04.webp"
-      ]
+      "main": "creative-flow-ai/01.webp",
+      "floats": [],
+      "plain": true
     },
     "tactilebrush": {
       "type": "device",
-      "stage": "#FFBE9F",
-      "main": "tactilebrush/01.webp",
-      "floats": [
-        "tactilebrush/05.webp",
-        "tactilebrush/07.webp"
-      ]
+      "stage": "#B9C6F2",
+      "main": "tactilebrush/thumb.webp",
+      "floats": [],
+      "plain": true
     },
     "netflix-game-discovery": {
       "type": "device",
       "stage": "#E6CFC9",
-      "main": "netflix-game-discovery/01.webp",
-      "floats": [
-        "netflix-game-discovery/06.webp",
-        "netflix-game-discovery/17.webp"
-      ],
-      "sbg": "#ffffff"
+      "main": "netflix-game-discovery/thumb.webp",
+      "floats": [],
+      "plain": true
     },
     "catalyst-bank": {
       "type": "device",
       "plain": true,
       "stage": "#C5D68F",
-      "main": "catalyst-bank/01.webp",
-      "floats": [
-        "catalyst-bank/12.webp",
-        "catalyst-bank/07.webp"
-      ],
+      "main": "catalyst-bank/02.webp",
+      "floats": [],
       "cut": true
     },
     "mau-jewels": {
       "type": "device",
       "stage": "#D9A7E0",
       "main": "mau-jewels/01.webp",
-      "floats": [
-        "mau-jewels/12.webp",
-        "mau-jewels/06.webp"
-      ],
-      "sbg": "#74335f"
+      "floats": [],
+      "sbg": "#74335f",
+      "plain": true
     },
     "sticks-and-wicks": {
       "type": "device",
-      "stage": "#B9A5E3",
-      "main": "sticks-and-wicks/04.webp",
-      "floats": [
-        "sticks-and-wicks/07.webp",
-        "sticks-and-wicks/10.webp"
-      ],
-      "sbg": "#fffbd6"
+      "stage": "#E8A35E",
+      "main": "sticks-and-wicks/14.webp",
+      "floats": [],
+      "sbg": "#fffbd6",
+      "plain": true
+    },
+    "giftlet": {
+      "type": "device",
+      "stage": "#F2C2D6",
+      "main": "giftlet/thumb.webp",
+      "floats": [],
+      "plain": true
+    },
+    "scope-shield": {
+      "type": "device",
+      "stage": "#B8E3C0",
+      "main": "scope-shield/thumb.webp",
+      "floats": [],
+      "plain": true
+    },
+    "smart-vault": {
+      "type": "device",
+      "stage": "#B9CDF0",
+      "main": "smart-vault/thumb.webp",
+      "floats": [],
+      "plain": true
     }
   },
   "private": {
@@ -79,12 +86,23 @@
       "Workflows",
       "Design systems"
     ],
-    "note": "Case study available on request"
+    "note": "Case study available on request",
+    "intro": "Adobe Marketo Qualifier (AMQ) is an AI agent that finds, researches and reaches out to prospects for B2B sales teams. I lead its product design, end to end.",
+    "meta": {
+      "Role": "Lead product designer",
+      "Company": "Adobe",
+      "Product": "Marketo Qualifier (AMQ)",
+      "Team": "PM, engineering, Senior Product Director",
+      "Status": "Generally available"
+    }
   },
   "featured": [
     "creative-flow-ai",
     "netflix-game-discovery",
     "tactilebrush",
+    "smart-vault",
+    "giftlet",
+    "scope-shield",
     "catalyst-bank"
   ],
   "more": [
@@ -171,21 +189,23 @@
     {
       "slug": "tactilebrush",
       "title": "Tactile Brush",
-      "kind": "Case study",
+      "kind": "Workshop project",
       "tags": [
         "Human-Computer Interaction",
         "User Research"
       ],
-      "color": "#FFD9C7",
+      "color": "#EEEAF7",
       "cover": "tactilebrush/01.webp",
       "summary": "A haptic feedback system that bridges the tactile gap between digital and traditional painting.",
-      "intro": "Can gesture-based and haptic interactions make digital creation more intuitive, expressive and physically sustainable? Tactile Brush explores a multisensory interface for realistic digital painting.",
+      "intro": "Can haptic feedback make digital painting feel like painting again? Tactile Brush is an interface that gives a screen the push-back of bristle on canvas. I designed it solo during a five-week workshop and tested it with 22 artists.",
       "meta": {
-        "Role": "HCI Researcher & Interaction Designer",
-        "Duration": "5 weeks",
-        "Tools": "Figma, Adobe Fresco, Sensel Morph / Apple Pencil",
-        "Type": "Multisensory interaction research"
+        "Role": "HCI Researcher & Interaction Designer (solo)",
+        "Timeline": "June 2026 · 5 weeks",
+        "Context": "Workshop project",
+        "Study": "22 artists: 20 offline, 2 online",
+        "Tools": "Figma, Adobe Fresco, Sensel Morph / Apple Pencil"
       },
+      "live": "https://tactile-brush.vercel.app/v2/#0",
       "stats": [
         [
           "50%",
@@ -204,49 +224,381 @@
           "of artists prefer haptics"
         ]
       ],
-      "cat": "research product"
+      "cat": "research product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Teaching a screen to push back.",
+          "p": [
+            "Painters think with their hands. Bristle drag, canvas weave and wet paint all tell them how a stroke is going. A screen answers every stroke the same way, so artists moving from traditional to digital lose that feedback first.",
+            "Tactile Brush is a haptic interface that brings it back: different resistance and texture for every brush and surface, pressure and gesture controls tuned to your hand, and a guide that helps traditional skills carry over."
+          ],
+          "note": "Interactive prototype. Device linking and haptic output are simulated, and a mouse stands in for pressure and tilt. Live prototype: link coming soon."
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Glass doesn't push back.",
+          "p": [
+            "Every brush feels the same on glass, and every surface feels like nothing. Without that feedback, strokes are harder to control, painting is more tiring, and skills built over years with real brushes transfer slowly."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Three rules the design had to keep.",
+          "list": [
+            [
+              "Make feel visible",
+              "Every haptic value, from resistance to grain to vibration, has a readout, so you can see what your hand is meant to feel."
+            ],
+            [
+              "Tune to the hand",
+              "Calibration, the pressure curve and the dials adapt the brush to the artist, not the other way round."
+            ],
+            [
+              "Guide, don't correct",
+              "The skill-transfer guide scores a stroke and offers one fix. The artist decides whether to take it."
+            ]
+          ]
+        },
+        {
+          "id": "flow",
+          "label": "The flow",
+          "title": "Four plates from first touch to first stroke.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "1. Calibrate: set your range",
+              "d": "Every hand presses differently. Press and hold the plate, and your lightest and firmest touch are mapped onto the brush, so firm means the same thing for everyone."
+            },
+            {
+              "n": 3,
+              "t": "2. Specimens: feel before you paint",
+              "d": "Pick a brush and a surface, then rub the plate. Resistance, vibration and grain update live, and a waveform shows the haptic output your hand would feel."
+            },
+            {
+              "n": 4,
+              "t": "3. Paint: a guide that scores the line",
+              "d": "Trace the long curve in one pass and get an accuracy score. If the line wobbles, the guide suggests one fix, like more stabiliser, which you can accept or dismiss."
+            },
+            {
+              "n": 5,
+              "t": "4. Tune: shape the response",
+              "d": "Drag the pressure curve and watch your live pressure plotted on it. Dials set tilt response, stabiliser and haptic strength, and switches turn on gestures like palm rejection and tilt to shade."
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "label": "Details",
+          "title": "Small things that make feel readable.",
+          "p": [
+            "The brush ledger lists every brush with a sample trace and a drag value, so you can compare how they feel before choosing one. And the ruler at the bottom is both the navigation and a progress meter: as each step is done, an illustrative ramp-up to proficiency counts down from ten weeks."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 7
+                }
+              ]
+            },
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 8
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direction",
+          "label": "Another direction",
+          "title": "The direction I didn't take.",
+          "p": [
+            "I explored two directions for the same product. The first, a dark night studio with a sidebar of steps, was moody and atmospheric, but it looked like any creative app and hid the very thing Tactile Brush is about.",
+            "So I went with a material test report. Feel is something you can't see, and the language of a lab report, with specimens, figures and readouts, makes it measurable. It keeps the paint the most expressive thing on screen, and moving across the plates feels like turning the pages of a report rather than clicking through a wizard."
+          ],
+          "carousel": [
+            {
+              "n": 9
+            },
+            {
+              "n": 11
+            },
+            {
+              "n": 12
+            },
+            {
+              "n": 13
+            },
+            {
+              "n": 14
+            }
+          ]
+        },
+        {
+          "id": "findings",
+          "label": "Findings",
+          "title": "Half the time to feel at home.",
+          "p": [
+            "I tested Tactile Brush with 22 artists, 20 offline and 2 online, comparing painting with haptic feedback against painting on plain glass. Skills transferred 50% faster, strokes were 34% more accurate, satisfaction was 31% higher, and 91% of artists (20 of 22) preferred painting with haptics."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "Taking it off the screen.",
+          "bullets": [
+            "Test on an iPad with Apple Pencil, using real pressure and tilt",
+            "Integrate the Sensel Morph SDK for real haptic output",
+            "Run a longer study to see whether the faster skill transfer holds over weeks",
+            "Bring the specimen library to more brushes and surfaces"
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I took away.",
+          "p": [
+            "Designing for touch meant designing for something the screen can't show. The breakthrough was making feel visible: once resistance and grain had a number and a waveform, artists could talk about them, and I could design around them.",
+            "Exploring two directions also showed me that visual language is a design decision, not decoration. The test report made the idea clearer than any single feature did."
+          ]
+        },
+        {
+          "id": "walkthrough",
+          "label": "Walkthrough",
+          "title": "See it in motion.",
+          "p": [
+            "From glass to canvas in under a minute: setting a pressure range, rubbing a specimen, tracing the guide and tuning the curve."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 10
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "creative-flow-ai",
       "title": "CreativeFlow AI",
-      "kind": "UX case study · GenAI",
+      "kind": "Hackathon winner",
       "tags": [
         "AI",
         "Product design",
-        "Design system"
+        "Prototyping"
       ],
       "color": "#DCD6FF",
-      "cover": "creative-flow-ai/03.webp",
-      "summary": "An AI-powered assistant that takes creators from script to final cut.",
-      "intro": "A concept platform helping creators, marketers and businesses produce video faster, with intelligent writing assistance, automated B-roll suggestions and mood-based music matching.",
+      "cover": "creative-flow-ai/01.webp",
+      "summary": "A two-day solo hackathon concept: an AI assistant that takes creators from script to final cut.",
+      "intro": "A concept prototype for creators, marketers and small businesses. You write the script; AI finds the footage, suggests the music and assembles the cut. I built it solo in two days for a Design with AI recruitment hackathon, and it won.",
       "meta": {
-        "Role": "UX / Product Designer",
-        "Duration": "4 weeks",
-        "Tools": "Claude Code, Claude Design",
-        "Type": "Concept project"
+        "Role": "Product Designer (solo)",
+        "Timeline": "Feb 2026 · 2 days",
+        "Context": "Recruitment hackathon: Design with AI",
+        "Outcome": "Winner",
+        "Tools": "Claude Code, Claude Design"
       },
-      "stats": [
-        [
-          "6",
-          "core screens"
-        ],
-        [
-          "45+",
-          "components"
-        ],
-        [
-          "60%",
-          "time saved"
-        ]
-      ],
-      "challenge": "Creators spend around 60% of their time on non-creative tasks like finding stock footage and music. How might AI reduce friction in the creative workflow?",
-      "insight": "Users don't want AI to replace their creativity. They want it to handle the tedious parts so they can focus on telling their story.",
-      "cat": "ai product"
+      "cat": "ai product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Two days, one brief, one win.",
+          "p": [
+            "The brief came from a recruitment hackathon with one theme: Design with AI. I worked solo and had two days to go from a problem to something people could click through.",
+            "CreativeFlow is the result: a concept prototype of a hypothetical product that takes a creator from a written script to a finished video. It won the hackathon."
+          ],
+          "note": "Concept prototype. Footage matching, co-writer replies and music are simulated."
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Creators spend more time searching than creating.",
+          "p": [
+            "Small businesses, marketers and creators all need short videos. Writing the story is the part they enjoy. The hours go everywhere else: hunting stock footage, auditioning music, lining clips up on a timeline."
+          ],
+          "figs": [
+            [
+              "60%",
+              "of a typical edit spent searching for footage and music"
+            ],
+            [
+              "15%",
+              "projected with CreativeFlow"
+            ],
+            [
+              "~42 min",
+              "projected saving on a three-scene video"
+            ]
+          ],
+          "note": "All figures are projected assumptions for the concept, not measured data."
+        },
+        {
+          "id": "insight",
+          "label": "Insight",
+          "title": "Take the tedious parts, not the creative ones.",
+          "pull": "People don't want AI to replace their creativity. They want it to take the tedious parts so they can focus on the story.",
+          "p": [
+            "That became the rule for every screen: AI does the searching and the assembling, and the person makes every creative call."
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Three rules the design had to keep.",
+          "list": [
+            [
+              "AI suggests, you decide",
+              "Every suggestion can be accepted, dismissed or swapped. Nothing changes without the creator saying yes."
+            ],
+            [
+              "Show the time it gives back",
+              "A counter in the sidebar adds up the minutes of searching saved as each step is done."
+            ],
+            [
+              "One flow, script to cut",
+              "Four steps in order. The script drives the footage, the subtitles and the timeline, so nothing is entered twice."
+            ]
+          ]
+        },
+        {
+          "id": "flow",
+          "label": "The flow",
+          "title": "Four steps from script to final cut.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "1. Script: notes in the margin, not a rewrite",
+              "d": "Suggestions appear like tracked changes: the original struck through, a rewrite and a one-line reason. Accept or dismiss each one. A co-writer chat handles bigger asks, like a stronger hook or a call to action."
+            },
+            {
+              "n": 3,
+              "t": "2. B-roll: footage, found",
+              "d": "Each scene is read and matched to a clip, with a match score. Three alternatives sit beside it, so changing your mind is one click instead of a new search."
+            },
+            {
+              "n": 4,
+              "t": "3. Music: pick a feeling, not a genre",
+              "d": "Drag a point across a map from calm to driving and cool to warm, and the tracks re-rank by how close they are. Mood chips give a starting point, and every track can be previewed."
+            },
+            {
+              "n": 5,
+              "t": "4. Final cut: already on the timeline",
+              "d": "Scenes, footage, subtitles from the script and the soundtrack arrive assembled. Press play, check it, export."
+            }
+          ]
+        },
+        {
+          "id": "details",
+          "label": "Details",
+          "title": "Small things that build trust.",
+          "p": [
+            "Two details carry most of the trust. AI notes borrow the tracked-changes pattern people already know from documents, so it's always clear what the AI wrote and what you wrote. And the timeline shows the script under the footage, so you can see exactly which line every clip is serving."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "building",
+          "label": "Building it",
+          "title": "Designed and built with AI in two days.",
+          "p": [
+            "Static screens wouldn't show the idea, because the value is in how the steps connect. So I used Claude Code and Claude Design to build a working prototype: a single HTML file with no build step.",
+            "Where a real product would need models and libraries, the prototype simulates them: footage matching, the co-writer's replies, and music previews synthesised in the browser. That was enough for the judges to click through the whole story themselves."
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "If it became a real product.",
+          "bullets": [
+            "Test with real creators to check the 60% assumption and measure the time actually saved",
+            "Connect real stock footage and music libraries",
+            "Brand kits, so fonts, colours and logos apply automatically",
+            "Export in different sizes for reels, stories and ads"
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I took away.",
+          "p": [
+            "Two days forces a decision about what matters. I cut everything that wasn't on the path from script to cut, and spent the time on the moments where AI hands control back to the person.",
+            "Building the prototype with AI changed what was possible in that time. I could test the flow as a working thing, not a set of mockups, and fix what felt wrong before anyone else saw it."
+          ]
+        },
+        {
+          "id": "walkthrough",
+          "label": "Walkthrough",
+          "title": "See it in motion.",
+          "p": [
+            "From script to final cut in under a minute: accepting an AI note, swapping a clip, choosing a mood and playing the assembled film."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 8
+                }
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "netflix-game-discovery",
       "title": "Netflix Games Discovery",
-      "kind": "Product strategy",
+      "kind": "Case study",
       "tags": [
         "Product strategy",
         "Data-driven design"
@@ -254,14 +606,373 @@
       "color": "#FFC9C9",
       "cover": "netflix-game-discovery/01.webp",
       "summary": "How might we lift game discovery and first-time player conversion by 15% in six months?",
-      "intro": "A product strategy case study on creating a seamless bridge between Netflix's content and its gaming experience.",
+      "intro": "A product strategy case study on turning Netflix's 260 million viewers into players, by putting games where people already watch.",
       "meta": {
-        "Role": "Product Manager (portfolio project)",
-        "Timeline": "January 2026",
-        "Focus": "Product strategy, engagement, cross-platform",
+        "Role": "Product Manager (concept project)",
+        "Timeline": "Nov 2025 – Jan 2026 · 2 months",
+        "Focus": "Product strategy, discovery, engagement",
         "Tools": "Figma, Google Analytics (conceptual), A/B testing"
       },
-      "cat": "research product"
+      "cat": "research product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Netflix has games. Almost nobody knows.",
+          "p": [
+            "Netflix launched games in 2021 at no extra cost to subscribers. Despite more than 260 million members worldwide, only about 1% actively play, which is a big missed opportunity for the platform.",
+            "As a self-initiated, two-month project, I took the product manager's seat. I interviewed 15 subscribers, benchmarked competitors, and defined a strategy, three features, a phased rollout and the metrics to judge it."
+          ],
+          "note": "North-star metric, the Play-to-Watch ratio: the share of monthly active users who play at least one game session for every 10 hours of video they watch. My goal is to move it from an industry estimate of ~1% to 5%."
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Games are a destination nobody visits.",
+          "p": [
+            "Today games live in their own tab and row, cut off from the shows people actually come for. The journey leaks at every step."
+          ],
+          "figs": [
+            [
+              "80%",
+              "never discover the games section"
+            ],
+            [
+              "88%",
+              "of those who do, don't install a game"
+            ],
+            [
+              "65%",
+              "of installers don't return after Day 1"
+            ]
+          ],
+          "note": "Baseline figures are projected estimates, not Netflix data."
+        },
+        {
+          "id": "hypothesis",
+          "label": "Hypothesis",
+          "title": "Meet viewers where they already are.",
+          "pull": "If we create personalised game recommendations based on viewing behaviour and reduce friction in the discovery journey, we will increase first-time game installs by 15% and improve D7 retention by 7 percentage points within six months.",
+          "p": [
+            "Assumptions to validate:"
+          ],
+          "bullets": [
+            "Users who watch specific content are interested in related games",
+            "In-app game previews reduce install hesitation",
+            "Post-content CTAs capture high-intent moments",
+            "Personalisation increases perceived relevance"
+          ]
+        },
+        {
+          "id": "research",
+          "label": "Research",
+          "title": "15 conversations, five barriers.",
+          "p": [
+            "I interviewed 15 Netflix subscribers across the UK, aged 26 to 56: seven non-gamers, five casual gamers and three content bingers. Their answers grouped into five barriers."
+          ],
+          "insights": [
+            {
+              "t": "The invisible product",
+              "d": "People don't know Netflix has games, or assume they cost extra.",
+              "q": "Wait, Netflix has games? I've been a subscriber for 5 years and had no idea. Where are they even located in the app?",
+              "who": "Emma, 34 · Content binger"
+            },
+            {
+              "t": "The content affinity gap",
+              "d": "Love for a show never turns into play, because the game isn't offered when that love peaks.",
+              "q": "By the time I randomly discover there's a Squid Game game three months after I watched the show, I've moved on. Catch me when I'm still emotionally invested.",
+              "who": "Aisha, 29 · Casual gamer"
+            },
+            {
+              "t": "Commitment anxiety",
+              "d": "Downloading an unknown game feels like a gamble with time and storage.",
+              "q": "My phone storage is always full. I'm not installing a 500MB game unless I'm absolutely sure I'll play it. A demo would help me decide.",
+              "who": "Zara, 27 · Non-gamer"
+            },
+            {
+              "t": "The wrong platform",
+              "d": "Netflix is watched on the TV, but its games live on the phone.",
+              "q": "I'm sitting on my couch watching Netflix on my PS5, and you're telling me I have to pull out my phone to play games? The controller is literally in my hand.",
+              "who": "Ryan, 29 · Casual gamer"
+            },
+            {
+              "t": "Gamer identity",
+              "d": "'Gaming' sounds hardcore. Casual players don't see themselves in it.",
+              "q": "I loved playing 'A Little to the Left', but I wouldn't call myself a gamer. If Netflix called it 'cosy puzzles' or something, I'd definitely try it.",
+              "who": "Hannah, 31 · Non-gamer"
+            }
+          ]
+        },
+        {
+          "id": "landscape",
+          "label": "Landscape",
+          "title": "The others make games visible.",
+          "p": [
+            "I looked at how other subscription gaming platforms handle discovery and engagement, and what Netflix could borrow."
+          ],
+          "compare": {
+            "head": [
+              "",
+              "Apple Arcade",
+              "Xbox Game Pass",
+              "PlayStation Plus"
+            ],
+            "rows": [
+              [
+                "Discovery",
+                "Dedicated tab, editorial curation",
+                "Personalised homepage, \"Play with friends\"",
+                "Genre filtering, demos"
+              ],
+              [
+                "Key strength",
+                "Strong visual presentation",
+                "Social features, cloud gaming",
+                "Try before you download"
+              ],
+              [
+                "Opportunity for Netflix",
+                "Use content IP for recommendations",
+                "Integrate with viewing history",
+                "In-app game previews"
+              ]
+            ]
+          },
+          "note": "Key insight: successful platforms make games visible, personal and frictionless. Netflix has one advantage none of them have: it knows exactly what you've just watched."
+        },
+        {
+          "id": "solution",
+          "label": "Solution",
+          "title": "Three features, one idea: games are content.",
+          "p": [
+            "Each feature targets one stage of the journey and the barriers behind it. A fourth piece, instant 'Try Now' demos streamed from the cloud, answers commitment anxiety and arrives in phase 3."
+          ],
+          "moments": [
+            {
+              "n": 27,
+              "panel": true,
+              "t": "1 · Sign-up: say 'games' on day one",
+              "d": "The sign-up hero now reads \"Unlimited movies, TV shows, games, and more.\" New members learn from the first screen that games are part of what they pay for, which raises perceived value and reaches people who'd otherwise pay for Apple Arcade. Tackles the invisible product. Projected: +15% trial conversion."
+            },
+            {
+              "n": 28,
+              "panel": true,
+              "t": "2 · Home: games you'll love, under Continue Watching",
+              "d": "A \"Games You'll Love\" row uses viewing history to recommend games from the same IP or genre, in the busiest spot in the app. A \"Cosy Games\" filter speaks to people who'd never call themselves gamers, and game tiles share the shape and N badge of shows, so they read as just more content. Projected: 3× game discovery, +20% cross-engagement."
+            },
+            {
+              "n": 29,
+              "panel": true,
+              "t": "3 · Post-episode: play while it still matters",
+              "d": "As the credits roll, an overlay offers the Virgin River interactive story with a one-tap Play Now, catching viewers at peak emotional investment. An Explore Game tab sits beside Episodes and Collection, so a show's games become part of its world. Projected: −10% post-series churn, +25% D7 retention."
+            }
+          ]
+        },
+        {
+          "id": "rollout",
+          "label": "Rollout",
+          "title": "Ship in three phases, learn before scaling.",
+          "compare": {
+            "head": [
+              "",
+              "Phase 1 · Foundation",
+              "Phase 2 · Engagement",
+              "Phase 3 · Retention"
+            ],
+            "rows": [
+              [
+                "When",
+                "Months 1–2",
+                "Months 3–4",
+                "Months 5–6"
+              ],
+              [
+                "Objective",
+                "Validate the personalisation hypothesis and set baselines",
+                "Capture high-intent moments and drive installs",
+                "Reduce install friction and improve game–player fit"
+              ],
+              [
+                "Tactics",
+                "Personalised game row on the home screen; A/B test its placement (after Continue Watching vs after Trending Now); genre-to-game mapping",
+                "Post-content game CTAs after binge-worthy series (Stranger Things, Squid Game, Wednesday); 15-second gameplay previews",
+                "In-app previews; 'Try Now' instant demos for 20 casual games; opt-in 'Games for You' notifications"
+              ],
+              [
+                "Success",
+                "+15% game section visits; +10% game detail views; significant within 2 weeks",
+                "20% CTA click-through; 12% install conversion from CTAs; 25% D7 retention",
+                "40% less install drop-off; 30% of preview viewers try 'Try Now'; D7 retention 18% → 25%"
+              ],
+              [
+                "Rollout",
+                "10% of UK users → 50% → full UK, begin US testing",
+                "3 IP-based games → 10 → full catalogue",
+                "Beta with 5 games → 20 with cloud gaming → full rollout"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "experiments",
+          "label": "Experiments",
+          "title": "Three tests, one metric each.",
+          "compare": {
+            "head": [
+              "",
+              "Test 1",
+              "Test 2",
+              "Test 3"
+            ],
+            "rows": [
+              [
+                "Hypothesis",
+                "A personalised carousel increases discovery",
+                "Post-content CTAs drive installs",
+                "Game previews reduce drop-off"
+              ],
+              [
+                "Variants",
+                "Control vs personalised row",
+                "No CTA vs static CTA vs video CTA",
+                "No preview vs 30s preview vs instant demo"
+              ],
+              [
+                "Sample",
+                "200K users",
+                "150K users",
+                "100K users"
+              ],
+              [
+                "Duration",
+                "2 weeks",
+                "2 weeks",
+                "3 weeks"
+              ],
+              [
+                "Primary metric",
+                "Game section visit rate",
+                "Install conversion rate",
+                "Install completion rate"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "risks",
+          "label": "Risks",
+          "title": "What could go wrong, and how I'd guard against it.",
+          "list": [
+            [
+              "Cannibalising watch time",
+              "Games on the home and post-episode screens could pull people away from shows. A guardrail metric tracks viewing hours, games are framed as 'between episodes' entertainment, and rollout pauses if viewing drops more than 2%."
+            ],
+            [
+              "Storage friction",
+              "Being sent to an app store to download a large game is where around 70% drop off. Short term: download in the background while the next show plays. Long term: Instant Play via cloud streaming."
+            ],
+            [
+              "Brand dilution",
+              "Bad recommendations erode trust. A human curation layer checks the algorithm, a 'Not interested' button trains it, and labels explain every pick ('Because you watched…')."
+            ],
+            [
+              "A thin catalogue",
+              "Only promote games rated 4+ stars, show real reviews on detail pages, and invest in high-quality games built on Netflix IP."
+            ]
+          ]
+        },
+        {
+          "id": "impact",
+          "label": "Impact",
+          "title": "Projected impact.",
+          "p": [
+            "If all three phases land, these are the shifts I'd expect within six months."
+          ],
+          "bars": [
+            {
+              "t": "Game discovery rate",
+              "base": 20,
+              "target": 35,
+              "max": 35,
+              "bl": "20%",
+              "tl": "35%"
+            },
+            {
+              "t": "Install conversion",
+              "base": 12,
+              "target": 18,
+              "max": 20,
+              "bl": "12%",
+              "tl": "18%"
+            },
+            {
+              "t": "Monthly installs",
+              "base": 520,
+              "target": 600,
+              "max": 600,
+              "bl": "520K",
+              "tl": "600K"
+            },
+            {
+              "t": "D7 retention",
+              "base": 18,
+              "target": 25,
+              "max": 25,
+              "bl": "18%",
+              "tl": "25%"
+            }
+          ],
+          "figs": [
+            [
+              "3.9M",
+              "additional game players in 6 months (1.5% of subscribers)"
+            ],
+            [
+              "£52M",
+              "perceived subscription value a year (£1/month per engaged gamer)"
+            ]
+          ],
+          "note": "All figures are projections from my own estimates, not Netflix data.",
+          "imgs": [
+            {
+              "n": 30
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "Where it could go after launch.",
+          "list": [
+            [
+              "Interactive hybrids",
+              "Bandersnatch-style stories blended with gameplay: 'choose your adventure' episodes that unlock game levels."
+            ],
+            [
+              "Gamified viewing",
+              "Achievements for watching a series ('Binge Master') that unlock exclusive game content."
+            ],
+            [
+              "Creator economy",
+              "User-generated mods for Netflix IP, community challenges and leaderboards."
+            ],
+            [
+              "Premium gaming tier",
+              "A £5/month add-on for AAA games and early access, with cloud gaming for console-quality play on any screen."
+            ]
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "Starting from the metric, not the screen.",
+          "p": [
+            "This was a project led from the product side rather than the design side. Instead of starting with screens, I started with a metric and worked backwards: which barrier, which moment, which feature, and how we'd know it worked.",
+            "The interviews changed the brief. I expected a visibility problem and found five, and two of them, timing and identity, were about framing rather than features. A 'Cosy Games' label costs almost nothing to build, but it speaks directly to people who'd never call themselves gamers.",
+            "With real data, the first thing I'd validate is the baseline funnel. Every target downstream depends on it."
+          ]
+        }
+      ]
     },
     {
       "slug": "catalyst-bank",
@@ -275,13 +986,282 @@
       "color": "#D9E4B5",
       "cover": "catalyst-bank/01.webp",
       "summary": "A brand identity and landing page for a UK business bank that acts as a growth partner.",
-      "intro": "Catalyst Bank helps entrepreneurs and small business owners. The goal was a clean, elegant identity and landing page that speaks to people looking to elevate their business.",
+      "intro": "A two-week solo concept: I designed the brand and landing page for Catalyst, a UK business bank built to feel like a growth partner, not a vault. The result is a complete identity system and a responsive landing page.",
       "meta": {
+        "Role": "Solo designer: brand and web",
+        "Timeline": "July 2024 · 2 weeks",
+        "Type": "Concept project",
         "Tools": "Figma, Adobe Illustrator, ChatGPT, Canva"
       },
       "vision": "To make banking easier for small businesses by being their growth partner, their catalyst to success.",
       "mission": "To become a leader in business banking for entrepreneurs by delivering reliable financial support and connectivity to technology.",
-      "cat": "brand product"
+      "cat": "brand product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "A bank named after the thing that speeds up a reaction.",
+          "p": [
+            "Catalyst is a hypothetical UK bank for entrepreneurs and small business owners. In chemistry, a catalyst speeds up a reaction without being used up, which is exactly the role a good business bank should play.",
+            "I worked alone across strategy, naming, visual identity and the landing page, over two weeks."
+          ],
+          "imgs": [
+            {
+              "n": 1
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Business banking talks to institutions, not to the people running them.",
+          "p": [
+            "Small business owners (bakers, farmers, first-time founders) open a business account at a stressful moment. They need to feel that the bank understands their ambitions, not just their balance."
+          ],
+          "list": [
+            [
+              "What was broken",
+              "Traditional bank sites lead with products, rates and legal copy. Challenger banks feel friendly but often read as consumer apps, which makes it hard to trust them with a whole business."
+            ],
+            [
+              "Why it mattered",
+              "For the business, a bank is a long relationship that starts with a first impression. If the landing page doesn't build trust and ambition within seconds, the founder moves on to the next tab."
+            ]
+          ]
+        },
+        {
+          "id": "goals",
+          "label": "Goals and success metrics",
+          "title": "Feel established enough to trust, and fresh enough to grow with.",
+          "list": [
+            [
+              "Goal 1: Trust",
+              "Signal stability and credibility on a par with the high-street banks."
+            ],
+            [
+              "Goal 2: Growth",
+              "Make the brand feel like a partner in the customer's success, not a gatekeeper."
+            ],
+            [
+              "Goal 3: Clarity",
+              "Help a founder understand the offer and take the next step within one scroll."
+            ]
+          ],
+          "note": "Because this was a concept, nothing went live. If it launched, I'd track: the click-through rate on “Open an account”, the scroll depth to the pricing and support section, and a 5-second test asking people to describe the brand in three words, with “trustworthy” and “modern” as the target answers."
+        },
+        {
+          "id": "research",
+          "label": "Research and insights",
+          "title": "I audited how UK banks look, speak and sell.",
+          "p": [
+            "I studied the design language of traditional high-street banks (Lloyds, Halifax, Santander, Tesco Bank) and newer banks (Metro Bank, Monzo). I compared logos, colour, typography, photography, tone of voice and landing-page structure."
+          ],
+          "compare": {
+            "head": [
+              "",
+              "Traditional banks",
+              "Newer banks"
+            ],
+            "rows": [
+              [
+                "Colour",
+                "Deep, corporate primaries (green, blue, red)",
+                "Bright, playful accent colours"
+              ],
+              [
+                "Tone",
+                "Formal, product-led, cautious",
+                "Casual, human, app-first"
+              ],
+              [
+                "Imagery",
+                "Stock lifestyle photos",
+                "Product UI and illustration"
+              ],
+              [
+                "Feels",
+                "Safe, but distant",
+                "Friendly, but consumer-grade"
+              ]
+            ]
+          },
+          "list": [
+            [
+              "Insight 1",
+              "Trust comes from restraint. Calm layouts, generous space and a confident mark matter more than bright colour."
+            ],
+            [
+              "Insight 2",
+              "No bank owned “growth” visually. Most brands showed money or security, not progress."
+            ],
+            [
+              "Insight 3",
+              "Real customer faces and stories made newer banks feel accountable. Business owners want to see people like themselves."
+            ]
+          ]
+        },
+        {
+          "id": "exploration",
+          "label": "Exploration",
+          "title": "From a connection diagram to a hexagon.",
+          "p": [
+            "I started from the idea of a catalyst: a central node that connects and accelerates. Early marks were open line-and-node forms. On their own they felt technical and fragile, closer to a tech start-up than a bank.",
+            "Enclosing the node in a hexagon (the shape of a molecule, a honeycomb and a strong structure) gave it the weight a bank needs. The hexagon then extended into a honeycomb pattern for cards, posters and backgrounds."
+          ],
+          "rejected": "I rejected a navy-and-gold direction because it blended into the traditional banks, and a neon palette because it read as a consumer app.",
+          "imgs": [
+            {
+              "n": 8
+            },
+            {
+              "n": 9
+            },
+            {
+              "n": 14
+            },
+            {
+              "n": 15
+            }
+          ],
+          "cols": 4,
+          "paper": true
+        },
+        {
+          "id": "decisions",
+          "label": "Design decisions",
+          "title": "Every choice had to earn trust or signal growth.",
+          "list": [
+            [
+              "Olive and lime, not navy",
+              "Greens say growth and money without copying Lloyds. The olive-to-yellow range keeps the brand warm and optimistic, and stands apart from both camps."
+            ],
+            [
+              "Cream instead of white",
+              "A warm #FEF9E0 base feels softer and more premium than clinical white, and makes the yellows glow."
+            ],
+            [
+              "Honeycomb as a system",
+              "One shape works as the logo, a card texture and a layout motif, so the brand looks consistent even with very little copy."
+            ],
+            [
+              "Real people up front",
+              "Testimonials from real business types (a farmer, a baker) answer “is this bank for someone like me?” before the founder has to ask."
+            ]
+          ],
+          "imgs": [
+            {
+              "n": 3
+            },
+            {
+              "n": 7
+            }
+          ],
+          "cols": 2
+        },
+        {
+          "id": "solution",
+          "label": "Solution",
+          "title": "A landing page and a brand that work everywhere.",
+          "moments": [
+            {
+              "n": 22,
+              "t": "1. One scroll, one story",
+              "d": "The page runs from the hero, to why Catalyst, to cards, to support for every business type, to client stories. Each section answers the next question a founder would ask."
+            },
+            {
+              "n": 6,
+              "t": "2. Cards that sell the relationship",
+              "d": "Instead of a list of features, the cards section shows savings and current accounts together, so the product feels like a dashboard for growth."
+            },
+            {
+              "n": 12,
+              "t": "3. Proof from people like you",
+              "d": "A testimonial carousel with faces, star ratings and real business types closes the page on trust, right before the footer."
+            }
+          ],
+          "img_rows": [
+            {
+              "cols": 3,
+              "imgs": [
+                {
+                  "n": 17
+                },
+                {
+                  "n": 16
+                },
+                {
+                  "n": 18
+                }
+              ]
+            },
+            {
+              "cols": 2,
+              "imgs": [
+                {
+                  "n": 2
+                },
+                {
+                  "n": 23
+                }
+              ]
+            },
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "A complete, ready-to-build brand in two weeks.",
+          "p": [
+            "As a concept project, success meant a coherent system rather than live metrics. I delivered:"
+          ],
+          "bullets": [
+            "A name, positioning, vision and mission",
+            "A logo, palette, honeycomb pattern and type system",
+            "A full responsive landing page in Figma",
+            "Debit card designs in three colourways",
+            "Business cards, subway posters and a campaign line (#YourSuccessElement)"
+          ],
+          "imgs": [
+            {
+              "n": 19
+            },
+            {
+              "n": 20
+            },
+            {
+              "n": 21
+            }
+          ],
+          "cols": 3
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I learned, and what I'd do next.",
+          "list": [
+            [
+              "What I learned",
+              "A strong brand idea makes many decisions for you. Once “catalyst” meant both a molecule and a hexagon, colour, pattern and layout all fell into place."
+            ],
+            [
+              "What I'd do differently",
+              "Test with real small business owners earlier. I relied on a design-language audit; a few interviews would have sharpened the copy and the order of the sections."
+            ],
+            [
+              "What's next",
+              "Design the account-opening flow and a mobile app home screen, then run a 5-second test and a first-click test on the landing page."
+            ]
+          ]
+        }
+      ]
     },
     {
       "slug": "mau-jewels",
@@ -294,11 +1274,281 @@
       "color": "#E7C6EB",
       "cover": "mau-jewels/01.webp",
       "summary": "A lotus-inspired identity for dainty, artisanal jewellery.",
-      "intro": "A brand identity for customers who love expressing themselves through jewellery, inspiring confidence and celebrating womanhood from product to visual identity.",
+      "intro": "A lotus-inspired brand identity for a small UK jewellery business. I designed it end to end, from mood board to packaging.",
       "meta": {
-        "Tools": "Adobe Illustrator, ChatGPT, Canva"
+        "Role": "Brand designer (solo)",
+        "Timeline": "July 2024 · 1 week",
+        "Client": "Small jewellery business, UK",
+        "Type": "Client project",
+        "Tools": "Adobe Illustrator"
       },
-      "cat": "brand"
+      "cat": "brand",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "A lotus for a jewellery brand that celebrates women.",
+          "p": [
+            "Mau Jewels is a small UK business making dainty, artisanal jewellery. The founder wanted a brand that felt as delicate as the pieces themselves and celebrated the women who wear them.",
+            "I was the sole designer, working directly with the founder, from mood boards and strategy to the logo, illustration system, stationery and packaging."
+          ],
+          "imgs": [
+            {
+              "n": 1
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Beautiful pieces, no brand to carry them.",
+          "p": [
+            "The jewellery was selling through word of mouth and social media, but nothing tied it together. There was no logo, no colours and no consistent look across posts, cards and packaging.",
+            "Her customers are women in their twenties to forties, buying for themselves or as a gift. Next to high-street names, a maker without an identity looks like a hobby, and a gift buyer needs to trust the brand before they trust the piece."
+          ]
+        },
+        {
+          "id": "goals",
+          "label": "Goals",
+          "title": "Delicate, confident and unmistakably hers.",
+          "list": [
+            [
+              "Feel delicate, not fragile",
+              "Match the dainty pieces, but feel confident next to bigger names and hold up at tiny sizes on tags, cards and an Instagram avatar."
+            ],
+            [
+              "Celebrate womanhood",
+              "The wearer, not just the product, should be at the centre of the brand."
+            ],
+            [
+              "Stand apart from the high street",
+              "Own a look that isn't borrowed from the big luxury houses or the fast-fashion chains."
+            ]
+          ],
+          "note": "Success meant the founder could run the brand herself across social, packaging and print, and felt it truly represented her business."
+        },
+        {
+          "id": "research",
+          "label": "Research",
+          "title": "Looking at small brands, not big ones.",
+          "p": [
+            "I looked at how jewellery brands present themselves in the UK, and built a mood board around texture, femininity and craft.",
+            "Most small independent jewellers had little or no branding, and I deliberately stayed away from the big luxury houses because their language would feel out of reach for an artisan brand. Lovisa was the most useful reference: approachable, feminine and consistent from store to packaging to social."
+          ],
+          "list": [
+            [
+              "The gap is the opportunity",
+              "Local competitors barely had brands, so even a simple, consistent identity would stand out."
+            ],
+            [
+              "Jewellery lives on the body",
+              "The most memorable imagery showed pieces on a neck, ear or collarbone, not on a plain background. That led to the line-art women."
+            ],
+            [
+              "Delicacy sells",
+              "Thin lines, soft colour and plenty of space suited the dainty pieces far better than bold, heavy marks."
+            ]
+          ]
+        },
+        {
+          "id": "moodboard",
+          "label": "Mood board",
+          "title": "Soft texture, real skin, one colour story.",
+          "p": [
+            "Before drawing anything, I gathered references for how the brand should feel. Three threads ran through them: the sheen and colour of plum satin, dainty pieces shown on the body rather than on a plain background, and small brands that use a single line drawing across their packaging."
+          ],
+          "img_rows": [
+            {
+              "cols": 3,
+              "imgs": [
+                {
+                  "n": 27,
+                  "cap": "Colour and texture: plum satin set the palette"
+                },
+                {
+                  "n": 28,
+                  "cap": "On the body: a dainty piece on the wrist"
+                },
+                {
+                  "n": 29,
+                  "cap": "On the body: a necklace at the collarbone"
+                },
+                {
+                  "n": 30,
+                  "cap": "Colour in the piece: soft amethyst tones"
+                },
+                {
+                  "n": 31,
+                  "cap": "Line work: a single-line lotus as a mark"
+                },
+                {
+                  "n": 32,
+                  "cap": "Packaging: line-art women across a lilac system"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "exploration",
+          "label": "Exploration",
+          "title": "The lotus was fixed. Everything around it wasn't.",
+          "p": [
+            "The founder wanted a lotus from the start, so exploration focused on which lotus, and on the colour and type around it.",
+            "I tried a closed bud, an open lotus on water and a solid silhouette before arriving at the final open, line-drawn form."
+          ],
+          "rejected": "The bud read as a leaf, the lotus on water felt like a spa or yoga studio, and the solid silhouette was too heavy for dainty pieces. Gilded luxury (black, gold, Didot) borrowed the language of the big houses, and sweet pastel with a script face felt too young and was hard to read on small tags.",
+          "img_rows": [
+            {
+              "cols": 1,
+              "paper": true,
+              "imgs": [
+                {
+                  "n": 15
+                }
+              ]
+            },
+            {
+              "cols": 2,
+              "paper": true,
+              "imgs": [
+                {
+                  "n": 16
+                },
+                {
+                  "n": 17
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decisions",
+          "label": "Design decisions",
+          "title": "Delicate lines, warm colour, real women.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "The lotus is a neckline",
+              "d": "The upper curve of the lotus traces the line of a woman's neck, right where a necklace sits. It's subtle and delicate, which is exactly how the brand wants to be seen in the market."
+            },
+            {
+              "n": 5,
+              "paper": true,
+              "t": "Plum and blush",
+              "d": "Plum #763563 feels rich and grown-up without the coldness of black and gold. Blush #FDE9DD softens it and brings warmth to packaging and backgrounds."
+            },
+            {
+              "n": 4,
+              "paper": true,
+              "t": "Pierson for type",
+              "d": "A high-contrast face with fine hairlines that echo the thin lines of the jewellery. Regular for everyday use, Bold for headlines."
+            },
+            {
+              "n": 9,
+              "paper": "plum",
+              "t": "Line-art women",
+              "d": "A set of hand-drawn, continuous-line portraits shows the jewellery on the body and celebrates the wearer, not just the piece. The same drawings repeat into a brand pattern."
+            }
+          ]
+        },
+        {
+          "id": "solution",
+          "label": "Solution",
+          "title": "A small toolkit the founder can run herself.",
+          "p": [
+            "The final identity is a lotus mark and wordmark, a two-colour palette, one typeface and an illustration set that doubles as a pattern. Together they cover everything a small jewellery business needs, from a business card to a gift box."
+          ]
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "Delivered, and loved by the client.",
+          "p": [
+            "The client loved the final identity. I'm not sure whether it went on to launch, so I can't share sales or engagement numbers."
+          ],
+          "bullets": [
+            "Logo suite: primary lockup, wordmark and standalone lotus",
+            "Colour and type guidelines",
+            "Four line-art illustrations and a repeat pattern",
+            "Business card and packaging artwork"
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I learned, and what I'd do next.",
+          "list": [
+            [
+              "What I learned",
+              "A fixed brief isn't a limit on creativity. Having to use a lotus pushed me to find meaning inside the shape, and the neckline idea came from that."
+            ],
+            [
+              "What I'd do differently",
+              "Agree how we'd measure success before handover, and plan a follow-up after launch so I could see how the brand performs."
+            ],
+            [
+              "What's next",
+              "Product photography guidelines and Instagram templates, so the jewellery is shown as consistently as the brand."
+            ]
+          ]
+        },
+        {
+          "id": "in-the-world",
+          "label": "In the world",
+          "title": "The brand, out in the world",
+          "p": [
+            "Concept mockups of the identity across packaging, cards and social, alongside the kind of dainty pieces Mau sells."
+          ],
+          "carousel": [
+            {
+              "n": 23
+            },
+            {
+              "n": 3,
+              "paper": true
+            },
+            {
+              "n": 18
+            },
+            {
+              "n": 7,
+              "paper": "plum"
+            },
+            {
+              "n": 26
+            },
+            {
+              "n": 12,
+              "paper": true
+            },
+            {
+              "n": 8,
+              "paper": "plum"
+            },
+            {
+              "n": 25
+            },
+            {
+              "n": 13
+            },
+            {
+              "n": 10,
+              "paper": "plum"
+            },
+            {
+              "n": 24
+            },
+            {
+              "n": 9,
+              "paper": "plum"
+            },
+            {
+              "n": 22
+            }
+          ]
+        }
+      ]
     },
     {
       "slug": "sticks-and-wicks",
@@ -308,14 +1558,765 @@
         "Brand strategy",
         "Packaging"
       ],
-      "color": "#C9E5B0",
+      "color": "#FBE6CC",
       "cover": "sticks-and-wicks/01.webp",
       "summary": "A quirky, minimal brand for homegrown soy candles inspired by seasonal fruit.",
-      "intro": "A fun but premium identity for environmentally conscious, aesthetic customers. The hand-drawn '&' joins the S and W and echoes the fumes of a candle wick.",
+      "intro": "A self-initiated brand and packaging concept for a hypothetical homegrown soy-candle maker. In one week I built a quirky, premium identity around a hand-drawn ampersand and three seasonal fruit scents.",
       "meta": {
+        "Role": "Brand and packaging designer (solo)",
+        "Timeline": "April 2025 · 1 week",
+        "Type": "Concept project",
         "Tools": "Adobe Illustrator, Nano Banana Pro, Claude Sonnet 4.5, Canva"
       },
-      "cat": "brand"
+      "cat": "brand",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Candles that taste like summer.",
+          "p": [
+            "Sticks & Wicks is a hypothetical maker of handmade, 100% soy wax candles, with scents and designs inspired by seasonal fruit. It is aimed at younger buyers who love quirky, playful craft.",
+            "As a one-week self-initiated project, I was the sole designer: I set the strategy and created the logo suite, pattern, packaging dielines and product mockups for three launch scents."
+          ],
+          "imgs": [
+            {
+              "n": 1
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Fun products, homemade-looking brand.",
+          "p": [
+            "Candle shelves tend to split two ways. Premium brands go beige, serif and serious, while fun, colourful candles often look cheap or homemade.",
+            "Sticks & Wicks' buyers are young, environmentally conscious and care about how things look on a shelf or on Instagram. They want something playful that still feels worth paying a little more for, and a handmade product without a strong brand struggles to justify that price."
+          ]
+        },
+        {
+          "id": "goals",
+          "label": "Goals",
+          "title": "Quirky enough to smile at, premium enough to gift.",
+          "list": [
+            [
+              "Playful, not childish",
+              "Bright and full of character, but with restraint so it still reads as a considered, premium product."
+            ],
+            [
+              "A system, not just a logo",
+              "One structure that new seasonal scents can slot into, each with its own colour and fruit without redesigning anything."
+            ],
+            [
+              "Honest about being eco",
+              "Show the soy wax and handmade craft clearly, without falling back on the usual kraft-paper and leaf clichés."
+            ]
+          ],
+          "note": "Success meant a shopper could recognise a Sticks & Wicks box from across a market stall, and tell the scents apart at a glance."
+        },
+        {
+          "id": "research",
+          "label": "Research",
+          "title": "Reading the candle shelf.",
+          "p": [
+            "I looked at indie candle makers on Instagram and Etsy alongside the bigger lifestyle brands, and built mood boards around fruit, summer picnics and sunlit colour.",
+            "I mapped my process before starting so the week stayed focused: brief, research, sketching, revisions, mockups and delivery."
+          ],
+          "list": [
+            [
+              "The shelf is beige",
+              "Most premium candles share the same muted palette and serif type, so colour itself becomes a way to stand out."
+            ],
+            [
+              "Scent is hard to sell online",
+              "Buyers can't smell a candle on a screen, so the packaging has to describe the scent visually through fruit, colour and mood."
+            ],
+            [
+              "Gen-Z buys the unboxing",
+              "The box is part of the gift and the post. It needs to look good in a hand and in a photo, not just on a shelf."
+            ]
+          ]
+        },
+        {
+          "id": "exploration",
+          "label": "Exploration",
+          "title": "Finding the right ampersand.",
+          "p": [
+            "The name has a built-in hero: the \"&\" that joins Sticks and Wicks. I explored classic serif, geometric and script ampersands before drawing my own by hand.",
+            "In parallel I tested two colour and type directions at opposite ends of the shelf."
+          ],
+          "rejected": "The serif ampersand felt too formal, the geometric one too heavy, and the script too wedding-like. Apothecary calm (oat, sage, Baskerville) blended straight back into the beige shelf, and Neon pop (hot pink, acid green, Arial Black) was fun but read as cheap and loud, not premium.",
+          "img_rows": [
+            {
+              "cols": 1,
+              "paper": true,
+              "imgs": [
+                {
+                  "n": 15
+                }
+              ]
+            },
+            {
+              "cols": 2,
+              "paper": true,
+              "imgs": [
+                {
+                  "n": 16
+                },
+                {
+                  "n": 17
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "decisions",
+          "label": "Design decisions",
+          "title": "One ampersand, many fruits.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "An ampersand that smokes",
+              "d": "The hand-drawn \"&\" joins the S and W, and its loose upper curl mimics the wisp of smoke from a freshly blown-out wick. The primary logo, submark and secondary lockup all share it."
+            },
+            {
+              "n": 12,
+              "t": "The ampersand becomes a pattern",
+              "d": "Repeated across lilac paper, the mark turns into wrapping, tissue and backgrounds, so the brand is recognisable even without the name."
+            },
+            {
+              "n": 4,
+              "t": "One colour per fruit",
+              "d": "Each scent owns a colour pulled straight from its fruit: green for kiwi, orange for mango, pink for raspberry. Shared stripes and a fixed layout keep the family together, while colour does the work of telling scents apart."
+            },
+            {
+              "n": 7,
+              "t": "Let the candle be quiet",
+              "d": "The jar keeps just a small wordmark, so the coloured wax and the fruit-themed box do the talking. It looks good on a shelf long after the box is gone."
+            }
+          ]
+        },
+        {
+          "id": "solution",
+          "label": "Solution",
+          "title": "A summer range, ready for the stall.",
+          "p": [
+            "The final identity is a hand-drawn ampersand logo suite, a lilac pattern and a modular striped box system with three launch scents: Kiwi Delight, Equatorial Mango and Twilight Raspberry. Each box has its own dieline with ingredients, care instructions and a scent description."
+          ],
+          "img_rows": [
+            {
+              "cols": 4,
+              "grid": true,
+              "imgs": [
+                {
+                  "n": 5,
+                  "c": 2,
+                  "r": 2
+                },
+                {
+                  "n": 10,
+                  "c": 2
+                },
+                {
+                  "n": 3,
+                  "c": 2
+                },
+                {
+                  "n": 9,
+                  "c": 2
+                },
+                {
+                  "n": 8,
+                  "c": 2,
+                  "r": 2
+                },
+                {
+                  "n": 6,
+                  "c": 2
+                }
+              ]
+            },
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 14
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "A complete brand in a week.",
+          "p": [
+            "As a concept project there are no sales figures, but the week produced a full, production-ready brand system that a small maker could take straight to print."
+          ],
+          "bullets": [
+            "Logo suite: primary logo, submark and secondary lockup",
+            "Ampersand pattern for wrapping and backgrounds",
+            "Three print-ready box dielines, one per scent",
+            "Scent seals and labels for jars",
+            "Product and lifestyle mockups for social and a shop page"
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 18
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "reflection",
+          "label": "Reflection",
+          "title": "What I'd take further.",
+          "list": [
+            [
+              "AI as a mockup studio",
+              "Generating picnic and lifestyle scenes with Nano Banana Pro let me show the brand in context in hours, not days. The craft still had to come from the logo and dielines."
+            ],
+            [
+              "Test with real buyers",
+              "Next time I'd put the boxes in front of a few young candle buyers to check whether the colours alone really communicate each scent."
+            ],
+            [
+              "Plan for winter",
+              "The system is built for summer fruit. I'd like to test it with an autumn or winter range, such as spiced apple or fig, to prove it scales."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "giftlet",
+      "title": "Giftlet",
+      "kind": "Personal project",
+      "tags": [
+        "AI",
+        "Product design",
+        "Prototyping"
+      ],
+      "color": "#F9D9E7",
+      "cover": "giftlet/01.webp",
+      "summary": "Handmade gifts, made virtual: e-gifts that feel crafted, with AI that drafts and you finish.",
+      "intro": "A clickable prototype for e-gifts that feel made, not bought. Seventeen kinds, from bouquets and letters with wax seals to mixtapes and jars of notes. Make one from scratch, or describe the person and let AI draft it. Then send a link that opens with a little reveal.",
+      "meta": {
+        "Role": "Product Designer (solo)",
+        "Timeline": "Dec 2026",
+        "Context": "Personal project",
+        "Type": "Clickable prototype",
+        "Tools": "GitHub Copilot, Next.js, Framer Motion"
+      },
+      "live": "https://mathurarushi5-maker.github.io/giftlet/",
+      "cat": "ai product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "Gifts you make, not buy.",
+          "p": [
+            "I wanted sending something online to feel like giving a handmade gift: the paper, the handwriting, the way it's wrapped and the moment it's opened.",
+            "Giftlet is a clickable prototype of that idea. I designed it end to end and built it with AI, so every gift can be made, sent and opened for real."
+          ],
+          "note": "Clickable prototype. The AI drafting is simulated, and gifts live in the link and on your device. There are no accounts and no backend.",
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "E-gifts feel like receipts.",
+          "p": [
+            "Digital cards are quick, but most of them feel the same: a template, a name, a send button. The things that make a physical gift personal get lost on a screen.",
+            "Making something by hand online is also slow. A blank canvas asks for a lot of decisions before you've written a word."
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Four rules for every gift.",
+          "list": [
+            [
+              "Feel made, not generated",
+              "Paper textures, handwriting fonts, wax seals, ribbons and stickers. Every gift has a material, so it reads as something someone made."
+            ],
+            [
+              "AI drafts, you finish",
+              "Describe the person and the occasion, and AI drafts the whole gift. Every word, colour and sticker stays editable."
+            ],
+            [
+              "The opening is part of the gift",
+              "Every gift arrives wrapped. Each type opens its own way: stems bloom, a seal breaks, reels spin."
+            ],
+            [
+              "One link, any screen",
+              "No account and nothing to install. The gift is packed into the link, and it scales so it looks the same on a phone or a laptop."
+            ]
+          ]
+        },
+        {
+          "id": "flow",
+          "label": "The flow",
+          "title": "From an idea to an opened gift.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "1. Start: from scratch or with AI",
+              "d": "Every gift offers two doors. Make it by hand, or pick an occasion and a vibe, add a line about the person, and let AI make it."
+            },
+            {
+              "n": 3,
+              "t": "2. AI drafts it",
+              "d": "While it works, the steps show what it's doing: reading your idea, picking a palette and paper, writing the message, arranging stickers. Waiting feels like watching someone make it."
+            },
+            {
+              "n": 4,
+              "t": "3. Make it yours",
+              "d": "The draft lands in the editor with a banner that says AI drafted it and everything is editable. Swap stems, change the wrap, rewrite the note, or ask for another draft."
+            },
+            {
+              "n": 5,
+              "t": "4. Wrapped and sent",
+              "d": "The link opens on a wrapped box with who it's for and who it's from. Nothing is shown until they choose to open it."
+            },
+            {
+              "n": 6,
+              "t": "5. The reveal",
+              "d": "Tap to open, and the gift plays its moment. For a bouquet, the stems bloom in one by one."
+            }
+          ]
+        },
+        {
+          "id": "range",
+          "label": "Gift types",
+          "title": "Seventeen gifts, one system.",
+          "p": [
+            "Cards, letters, bouquets, jars of notes, mixtapes, puzzles, time capsules and group memory walls all share one editor. Seven handwriting fonts, six papers and seven palettes work across every type, so learning one gift teaches you all of them."
+          ],
+          "carousel": [
+            {
+              "n": 7
+            },
+            {
+              "n": 8
+            },
+            {
+              "n": 9
+            },
+            {
+              "n": 10
+            }
+          ]
+        },
+        {
+          "id": "reveals",
+          "label": "Reveals",
+          "title": "Every gift opens differently.",
+          "p": [
+            "The reveal is designed per gift. A letter waits in a sealed envelope, a jar is shaken to pull one note at a time, a mixtape spins through its tracklist and a card folds open. A time capsule stays locked until its date, and a puzzle has to be solved before the message reads."
+          ],
+          "carousel": [
+            {
+              "n": 11
+            },
+            {
+              "n": 12
+            },
+            {
+              "n": 13
+            },
+            {
+              "n": 14
+            },
+            {
+              "n": 15
+            },
+            {
+              "n": 16
+            },
+            {
+              "n": 17
+            },
+            {
+              "n": 18
+            },
+            {
+              "n": 19
+            },
+            {
+              "n": 20
+            },
+            {
+              "n": 21
+            }
+          ]
+        },
+        {
+          "id": "building",
+          "label": "Building it",
+          "title": "Designed and built with AI.",
+          "p": [
+            "I built Giftlet with GitHub Copilot as a working prototype rather than a set of screens, because the feeling lives in the motion and the opening.",
+            "Building it for real changed the design. Packing the whole gift into the link meant there was no server to lose it, and sizing every gift to its container meant the sender and the recipient see exactly the same thing."
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "If it became a real product.",
+          "bullets": [
+            "Connect a real model for drafting and test whether people keep or rewrite its words",
+            "Test the reveal with recipients: does opening it feel like a gift?",
+            "Let friends add to a memory wall from their own phones",
+            "Reminders for birthdays and time capsules that unlock"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "scope-shield",
+      "title": "Scope Shield",
+      "kind": "Personal project",
+      "tags": [
+        "Product design",
+        "Prototyping",
+        "Freelance tools"
+      ],
+      "color": "#D5EFD9",
+      "cover": "scope-shield/01.webp",
+      "summary": "Turns a client's “little extra” into an approved change, before the work starts.",
+      "intro": "A prototype for freelancers and small studios. When a client asks for something extra, Scope Shield turns it into a clear change request with a fee and new dates, and the client approves it in one tap. Only an approved change updates the agreement.",
+      "meta": {
+        "Role": "Product Designer (solo)",
+        "Timeline": "Oct 2026",
+        "Context": "Personal project",
+        "Type": "Interactive prototype",
+        "Tools": "GitHub Copilot, Claude, Vite, Playwright"
+      },
+      "cat": "product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "That little extra? Make it official.",
+          "p": [
+            "“Could you also make a few social templates?” Most scope creep starts as a friendly message. Saying yes feels easy, and saying “that costs extra” feels awkward.",
+            "Scope Shield is a showcase homepage and an interactive prototype that makes the second answer as easy as the first."
+          ],
+          "note": "Prototype with fictional sample data. No login, payments or legal contracts.",
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "Extras get agreed in chat and forgotten in the invoice.",
+          "p": [
+            "Freelancers agree changes in messages, then try to recover the cost at the end. By then nobody remembers what was agreed, and asking for more money feels like a fight."
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Three rules the design had to keep.",
+          "list": [
+            [
+              "Make the ask feel normal",
+              "A change request is a calm document, not a confrontation: what's added, what it costs, how many days it adds and why."
+            ],
+            [
+              "Nothing changes until they say yes",
+              "Only approval updates the deliverables, fee and deadline. A question sends it back for a revision, not a reset."
+            ],
+            [
+              "Keep the record",
+              "Every proposal, question and approval is kept in a history both sides can see."
+            ]
+          ]
+        },
+        {
+          "id": "flow",
+          "label": "The flow",
+          "title": "From a client's ask to an agreed change.",
+          "moments": [
+            {
+              "n": 2,
+              "t": "1. Start from the agreement",
+              "d": "The sample project is a branding agreement for Meadow & Form, with its deliverables, fee and deadline."
+            },
+            {
+              "n": 3,
+              "t": "2. Write the change",
+              "d": "Add the extra, set the fee and the extra days, and explain it in a line. Six social templates become +$450 and +4 days."
+            },
+            {
+              "n": 4,
+              "t": "3. The client's view",
+              "d": "Switch to the client's preview to see exactly what they get: the change, its cost and two clear buttons."
+            },
+            {
+              "n": 5,
+              "t": "4. Approve or ask",
+              "d": "Approval lands with an ink stamp and a rolling fee counter: “You're both on the same page.” A question goes back to the designer to revise and resend."
+            }
+          ]
+        },
+        {
+          "id": "ask",
+          "label": "Asking instead",
+          "title": "A question isn't a no.",
+          "p": [
+            "If something is unclear, the client asks instead of approving. The question goes back to the designer, who adds a friendly explanation and sends an updated request. Nothing in the agreement changes until it's approved."
+          ],
+          "img_rows": [
+            {
+              "cols": 2,
+              "imgs": [
+                {
+                  "n": 6
+                },
+                {
+                  "n": 7
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "record",
+          "label": "After yes",
+          "title": "The agreement updates itself.",
+          "p": [
+            "Once approved, the new deliverable, fee and deadline are part of the project, and every proposal, question and approval stays in the history."
+          ],
+          "img_rows": [
+            {
+              "cols": 2,
+              "imgs": [
+                {
+                  "n": 8
+                },
+                {
+                  "n": 9
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "label": "Design",
+          "title": "Calm workspace, playful moments.",
+          "p": [
+            "The workspace is quiet and document-like, so the agreement reads like something you can trust. The personality sits on the homepage and in the approval moment: a draggable pinboard, a ticker of classic client asks, a mascot that cheers, and an ink stamp when a change is approved.",
+            "Teal and spring green, flat two-tone illustrations with no gradients, and every animation respects reduced motion."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "building",
+          "label": "Building it",
+          "title": "Designed and built with AI.",
+          "p": [
+            "I built the homepage and the full approval flow with GitHub Copilot, with browser tests covering approval, clarification and reset on desktop and mobile."
+          ]
+        },
+        {
+          "id": "next",
+          "label": "What's next",
+          "title": "If it became a real product.",
+          "bullets": [
+            "Send the change as a real link the client can open",
+            "Test the wording with freelancers and their clients",
+            "Connect invoicing so approved extras land on the bill"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "smart-vault",
+      "title": "Smart Vault",
+      "live": "https://mathurarushi5-maker.github.io/snippet-vault/",
+      "kind": "GenAI Hackathon · 3rd prize",
+      "tags": [
+        "AI",
+        "Product design",
+        "Desktop app"
+      ],
+      "color": "#D6E2F7",
+      "cover": "smart-vault/01.webp",
+      "summary": "An always-on-top workspace for PMs: snippets, a daily signal digest and meetings in one place.",
+      "intro": "Our brief was to build something PMs could use every day. Smart Vault is a floating workspace that keeps the links and replies you retype one click away, brings a short AI digest of the signals you follow, and gives every meeting a prep sheet and a searchable record. It won 3rd prize.",
+      "meta": {
+        "Role": "Product Designer (team of two)",
+        "Timeline": "May 2026",
+        "Context": "GenAI Hackathon 2026",
+        "Outcome": "3rd prize",
+        "Tools": "Claude Code, Claude API, Electron, GitHub Copilot"
+      },
+      "cat": "ai product",
+      "story": [
+        {
+          "id": "overview",
+          "label": "Overview",
+          "title": "A PM's day, one click away.",
+          "p": [
+            "The GenAI Hackathon 2026 brief was simple: build something PMs can use in their day-to-day life. We were a team of two, and I was the product designer.",
+            "Smart Vault is a desktop app that floats on top of everything else. It ships under the name Signal Vault, and it won 3rd prize."
+          ],
+          "note": "Everything is stored on the device. There are no accounts and no backend."
+        },
+        {
+          "id": "problem",
+          "label": "Problem",
+          "title": "PMs retype the same things all day.",
+          "p": [
+            "The same ticket links, stakeholder replies and status updates, many times a day. Market news is scattered across tabs, and meeting notes end up in a different place every time."
+          ]
+        },
+        {
+          "id": "principles",
+          "label": "Principles",
+          "title": "Three rules for an always-on tool.",
+          "list": [
+            [
+              "One click, or it won't get used",
+              "Copy any snippet in a click, or press ⌘K and type. Placeholders ask for the name or date first."
+            ],
+            [
+              "Signal, not noise",
+              "The digest is short. AI summarises each story and labels it high, medium or low signal."
+            ],
+            [
+              "Stay out of the way",
+              "It floats beside your work, it's quiet by default, and nothing leaves your device."
+            ]
+          ]
+        },
+        {
+          "id": "modules",
+          "label": "The product",
+          "title": "Three tools in one window.",
+          "moments": [
+            {
+              "n": 1,
+              "t": "Snippets: the things you retype",
+              "d": "Snippets by category with pins and search. Copy any snippet in one click, or press ⌘K and type."
+            },
+            {
+              "n": 3,
+              "t": "Meetings: the week, the room",
+              "d": "Connect a calendar to see the week and today's timeline. Each meeting has a prep panel with attendees, the agenda, carried-over actions and snippets that may help."
+            },
+            {
+              "n": 4,
+              "t": "The record",
+              "d": "Turn on recording for a meeting, then mark decisions, actions and questions as you go. Each meeting keeps a summary, transcript and notes, and search covers all of them."
+            }
+          ]
+        },
+        {
+          "id": "habits",
+          "label": "Insights",
+          "title": "Your habits, drawn as objects.",
+          "p": [
+            "Above the snippet list sits a small strip that shows how you work. We drew each chart as an object rather than a dashboard, so it reads at a glance and stays calm enough to leave open all day."
+          ],
+          "list": [
+            [
+              "The shelf",
+              "Each category is a row of book spines. The taller the spine, the more often you copy that snippet, and the most-used one gets a bookmark."
+            ],
+            [
+              "Fourteen days",
+              "Two weeks of copies as bars in the category palette, with today picked out in coral."
+            ],
+            [
+              "Hour of day",
+              "A 24-hour clock where each ray is an hour, so you can see when in the day you reach for snippets."
+            ]
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "feed",
+          "label": "Feed",
+          "title": "A daily digest of the signals you follow.",
+          "p": [
+            "The Feed pulls from the RSS sources a PM follows and uses Claude to summarise each story in a line, with a signal level. Save it for later, add a note, or send it to Slack. Competitor stock prices sit alongside."
+          ],
+          "img_rows": [
+            {
+              "cols": 1,
+              "imgs": [
+                {
+                  "n": 5
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "design",
+          "label": "Design",
+          "title": "Quiet enough to leave open all day.",
+          "p": [
+            "An editorial layout on a porcelain base, with ink and cobalt and six soft hues that tell categories apart. A full dark theme for long days."
+          ],
+          "ld": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "outcome",
+          "label": "Outcome",
+          "title": "3rd prize, and real users.",
+          "p": [
+            "Smart Vault won 3rd prize at the GenAI Hackathon 2026. It runs as a macOS app, with a web version for snippets and meetings.",
+            "It didn't stay a hackathon project. More than 25 PMs across Adobe's B2B enterprise team now use it in their day-to-day work, and engineers, designers and people from other teams have picked it up too."
+          ]
+        }
+      ]
     }
   ],
   "blog": [
