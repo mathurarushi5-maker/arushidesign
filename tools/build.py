@@ -64,7 +64,7 @@ def nav(active=""):
   {a('/#work', 'Work', 'work')}
   {a('/#about', 'Journey', 'about')}
   {a('/#life', 'Off the clock', 'life')}
-  {a('/#blog', 'Research &amp; writing', 'blog')}
+  {a('/#blog', 'Research<span class="xs"> &amp; writing</span>', 'blog')}
   {a('/#contact', 'Contact', 'contact')}
 </nav>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
