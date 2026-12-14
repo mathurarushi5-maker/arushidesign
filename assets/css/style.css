@@ -315,11 +315,15 @@ footer { display: flex; justify-content: space-between; padding: 22px var(--pad)
 
 @media (max-width: 520px) {
   .pill { gap: 0; max-width: calc(100vw - 16px); }
-  .pill a { font-size: 12px; padding: 9px 9px; white-space: nowrap; }
+  .pill a { font-size: 11.5px; padding: 9px 7px; white-space: nowrap; }
+  .pill .xs { display: none; }
+  .contact { padding-top: 12vh; padding-bottom: 12vh; }
   .pill .dot { width: 32px; height: 32px; padding: 0; }
   .pill .dot::after { inset: 8px 6px; }
   .contact .c2 { left: auto; right: 4%; width: 90px; height: 90px; font-size: 21px; }
 }
+
+@media (max-width: 340px) { .pill a { font-size: 10.5px; padding: 9px 5px; } .pill .dot { margin-right: 2px; } }
 
 .stage.s-mau-jewels .f1 { background: transparent; box-shadow: none; overflow: visible; width: 56%; left: -9%; right: auto; bottom: 4%; }
 .stage.s-mau-jewels .f2 { left: auto; right: 3%; bottom: 5%; width: 34%; }
