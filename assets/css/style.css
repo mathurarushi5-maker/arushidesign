@@ -2432,3 +2432,12 @@ html[data-theme="cottage"] .adobe-cs .bp-body .cs-callout { background: #f6dcd2;
 .adobe-pg #beyond .st-list dt { color: #ff4a3d; }
 .adobe-pg #beyond .st-list > div:nth-child(2) { background: #ff4a3d; color: #2b1409; }
 .adobe-pg #beyond .st-list > div:nth-child(2) dt { color: #2b1409; }
+
+/* writing pages: grid fades out behind the text, same as case studies */
+.blogpage main{position:relative;isolation:isolate}
+.blogpage main::before{content:"";position:absolute;inset:0 calc(var(--pad)*.4);z-index:-1;background:var(--bg);pointer-events:none;
+  -webkit-mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent),linear-gradient(to bottom,transparent,#000 64px,#000 calc(100% - 64px),transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent),linear-gradient(to bottom,transparent,#000 64px,#000 calc(100% - 64px),transparent);
+  mask-composite:intersect}
+@media (max-width:760px){.blogpage main::before{inset:0 4px}}
