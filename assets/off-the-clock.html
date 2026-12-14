@@ -2703,12 +2703,12 @@ function sideHTML(){return '<g id="sRoot" style="display:none">'+
   paintF('.o-top','fill','#F9C6D8');paintF('.o-jeans','fill','#8FB0DE');paintF('.o-skinU','stroke','#F1C7A4');paintF('.o-skinF','stroke','#F1C7A4');paintF('.o-sleeve','fill','#F9C6D8');paintF('.o-pants','stroke','#8FB0DE');paintF('.o-shoe','fill','#FFFFFF');
   var cur={al:112,be:36,dy:72,lean:0,aRu:-14,aRf:55,aLu:14,aLf:-55}, mode='sit', tm=0, shown=false, dismissed=false, vis=false, running=false, last=0, t=0, uNow=0, uStart=0, uBase=0;
   var thoughts=['just one more chapter…','what if she opens the door?','poem idea: a kettle, a breath…','should I paint a butterfly today?','Jimmy needs a walk soon','plot twist incoming…','coffee first, then genius','this paragraph is so good','what will the AI invent today?','ooh, a new colour combo!','one more page… (it is never one)'];
-  var thoughtEl=$('#trThought'), thoughtOn=false, nextThought=3, hideAt=0, lastThought=-1, thoughtN=0;
+  var thoughtEl=$('#trThought'), thoughtOn=false, nextThought=1, hideAt=0, lastThought=-1, thoughtN=0;
   function showThought(){
     var i; do{i=Math.floor(Math.random()*thoughts.length);}while(i===lastThought&&thoughts.length>1);
     lastThought=i;
     thoughtEl.textContent=(thoughtN++%2===0)?'Click me and I will show you my room':thoughts[i];
-    thoughtEl.classList.add('on'); thoughtOn=true; hideAt=t+2.8; nextThought=t+2.8+3+Math.random()*4;
+    thoughtEl.classList.add('on'); thoughtOn=true; hideAt=t+2.6; nextThought=t+2.6+.6+Math.random()*1.2;
   }
   function hideThought(){thoughtEl.classList.remove('on');thoughtOn=false;}
   F.aRo.parentNode.insertBefore(F.fBook,F.aRo.nextSibling); var PI=Math.PI, standDelay=1.0, hand={R:'g',L:'g'};
@@ -2854,7 +2854,7 @@ function sideHTML(){return '<g id="sRoot" style="display:none">'+
     requestAnimationFrame(loop);
   }
   function run(){vis=true;if(!running){running=true;last=performance.now();requestAnimationFrame(loop);}}
-  function setMode(m){if(mode===m)return;if(m==='sit'){nextThought=t+3;}if(m==='sit'){uStart=uNow;shown=false;bubble.classList.remove('on');}else{uBase=uNow;}mode=m;tm=0;}
+  function setMode(m){if(mode===m)return;if(m==='sit'){nextThought=t+1;}if(m==='sit'){uStart=uNow;shown=false;bubble.classList.remove('on');}else{uBase=uNow;}mode=m;tm=0;}
   apply(0,1);
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){es.forEach(function(e){
