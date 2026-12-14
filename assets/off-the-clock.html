@@ -1717,12 +1717,26 @@ function stopAct(){
 }
 var DSTOP={reading:[215,495],'water:rubber':[580,525],poetry:[772,545],paint:[985,620],ai:[1440,540]};
 function dream(){return document.body.classList.contains('s-dreamy');}
+// furniture footprints on the floor: she walks around them (via the front lane), never through them
+var BLOCKS=[[200,505,330,584],[348,575,412,600],[425,535,468,566]], LANE=628;
+function hitsBlock(ax,ay,bx,by,r){
+  var n=Math.max(2,Math.ceil(Math.hypot(bx-ax,by-ay)/6));
+  for(var i=0;i<=n;i++){var x=ax+(bx-ax)*i/n,y=ay+(by-ay)*i/n; if(x>r[0]&&x<r[2]&&y>r[1]&&y<r[3])return true;}
+  return false;
+}
+function planRoute(sx,sy,tx,ty){
+  var hit=BLOCKS.filter(function(r){return hitsBlock(sx,sy,tx,ty,r);});
+  if(!hit.length)return [];
+  var x0=Math.min.apply(null,hit.map(function(r){return r[0];}))-14, x1=Math.max.apply(null,hit.map(function(r){return r[2];}))+14;
+  return sx<=tx?[[x0,LANE],[x1,LANE]]:[[x1,LANE],[x0,LANE]];
+}
 function go(g,byUser){
   if(byUser)S.lastInput=performance.now();
   if(S.goal===g&&(S.target!==null||S.at===g))return;
   stopAct();
   S.goal=g; S.target=(CORNERS[g]||VIS[g]).x; S.targetY=(CORNERS[g]||VIS[g]).y; S.wave=0;
   if(dream()&&DSTOP[g]){S.target=DSTOP[g][0];S.targetY=DSTOP[g][1];}
+  S.via=planRoute(S.x,S.y,S.target,S.targetY);
   setInfo(g,true);
   document.querySelectorAll('.rug,.sign').forEach(function(n){n.classList.remove('lift');});
 }
@@ -2050,11 +2064,12 @@ function frame(now){
   // movement across the floor (x and depth)
   var walking=false, v=0;
   if(S.target!==null){
-    var dx=S.target-S.x, dy=S.targetY-S.y, dist=Math.hypot(dx,dy);
-    if(dist<2){S.x=S.target;S.y=S.targetY;arrive(S.goal);}
+    var viaP=S.via&&S.via.length?S.via[0]:null, gx=viaP?viaP[0]:S.target, gy=viaP?viaP[1]:S.targetY;
+    var dx=gx-S.x, dy=gy-S.y, dist=Math.hypot(dx,dy);
+    if(dist<2){if(viaP){S.via.shift();}else{S.x=S.target;S.y=S.targetY;arrive(S.goal);}}
     else{
       walking=true; if(Math.abs(dx)>3)S.dir=dx>0?1:-1;
-      v=reduce?4000:clamp(dist*3+50,50,250);
+      v=reduce?4000:(viaP?Math.max(160,clamp(dist*3+50,50,250)):clamp(dist*3+50,50,250));
       var step=Math.min(dist,v*dt); S.x+=dx/dist*step; S.y+=dy/dist*step; S.phase+=step*(Math.PI/52)/dScale(S.y);
     }
   }
@@ -2459,14 +2474,14 @@ requestAnimationFrame(frame);
     COZY.enter={t:'Just walked in',p:'Make yourself at home. Pick a corner or a sign and I’ll show you around.',h:'click a sign or a corner of the room'};
     ACTV.enter={start:function(g2,tk){ leaf.classList.remove('open'); S.wave=2.6; say('hi! welcome in.',{ttl:2600}); },stop:function(){}};
     window.__roomEnter=function(){
-      stopAct(); S.goal=null; S.target=null; S.at=null; S.x=52; S.y=498; S.dir=1; S.lastInput=performance.now();
+      stopAct(); S.goal=null; S.target=null; S.via=[]; S.at=null; S.x=52; S.y=498; S.dir=1; S.lastInput=performance.now();
       charEl.style.transition='none'; charEl.style.opacity=0; leaf.classList.add('open');
       setTimeout(function(){ charEl.style.opacity=1; },900);                                              // she appears in the doorway
       setTimeout(function(){ go('enter',false); },1500);                                                  // then steps out into the room
       setTimeout(function(){ leaf.classList.remove('open'); },2700);                                       // and the door swings shut behind her
     };
     window.__roomReset=function(){
-      stopAct(); S.goal=null; S.target=null; S.x=820; S.y=620;
+      stopAct(); S.goal=null; S.target=null; S.via=[]; S.x=820; S.y=620;
       charEl.style.opacity=''; leaf.classList.remove('open'); S.lastInput=performance.now();
     };
   })();
