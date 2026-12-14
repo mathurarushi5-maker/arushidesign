@@ -241,7 +241,7 @@
           "label": "Problem",
           "title": "Glass doesn't push back.",
           "p": [
-            "Every brush feels the same on glass, and every surface feels like nothing. Without that feedback, strokes are harder to control, painting is more tiring, and skills built over years with real brushes transfer slowly."
+            "Every brush feels the same on glass, and every surface feels like nothing. Without that feedback, strokes are harder to control, painting is more tiring, and skills built over years with physical brushes transfer slowly."
           ],
           "img_rows": [
             {
@@ -375,8 +375,8 @@
           "label": "What's next",
           "title": "Taking it off the screen.",
           "bullets": [
-            "Test on an iPad with Apple Pencil, using real pressure and tilt",
-            "Integrate the Sensel Morph SDK for real haptic output",
+            "Test on an iPad with Apple Pencil, using true pressure and tilt",
+            "Integrate the Sensel Morph SDK for genuine haptic output",
             "Run a longer study to see whether the faster skill transfer holds over weeks",
             "Bring the specimen library to more brushes and surfaces"
           ]
@@ -552,16 +552,16 @@
           "title": "Designed and built with AI in two days.",
           "p": [
             "Static screens wouldn't show the idea, because the value is in how the steps connect. So I used Claude Code and Claude Design to build a working prototype: a single HTML file with no build step.",
-            "Where a real product would need models and libraries, the prototype simulates them: footage matching, the co-writer's replies, and music previews synthesised in the browser. That was enough for the judges to click through the whole story themselves."
+            "Where a production product would need models and libraries, the prototype simulates them: footage matching, the co-writer's replies, and music previews synthesised in the browser. That was enough for the judges to click through the whole story themselves."
           ]
         },
         {
           "id": "next",
           "label": "What's next",
-          "title": "If it became a real product.",
+          "title": "If it became a shipping product.",
           "bullets": [
-            "Test with real creators to check the 60% assumption and measure the time actually saved",
-            "Connect real stock footage and music libraries",
+            "Test with working creators to check the 60% assumption and measure the time actually saved",
+            "Connect licensed stock footage and music libraries",
             "Brand kits, so fonts, colours and logos apply automatically",
             "Export in different sizes for reels, stories and ads"
           ]
@@ -877,7 +877,7 @@
             ],
             [
               "A thin catalogue",
-              "Only promote games rated 4+ stars, show real reviews on detail pages, and invest in high-quality games built on Netflix IP."
+              "Only promote games rated 4+ stars, show verified reviews on detail pages, and invest in high-quality games built on Netflix IP."
             ]
           ]
         },
@@ -969,7 +969,7 @@
           "p": [
             "This was a project led from the product side rather than the design side. Instead of starting with screens, I started with a metric and worked backwards: which barrier, which moment, which feature, and how we'd know it worked.",
             "The interviews changed the brief. I expected a visibility problem and found five, and two of them, timing and identity, were about framing rather than features. A 'Cosy Games' label costs almost nothing to build, but it speaks directly to people who'd never call themselves gamers.",
-            "With real data, the first thing I'd validate is the baseline funnel. Every target downstream depends on it."
+            "With live data, the first thing I'd validate is the baseline funnel. Every target downstream depends on it."
           ]
         }
       ]
@@ -1096,7 +1096,7 @@
             ],
             [
               "Insight 3",
-              "Real customer faces and stories made newer banks feel accountable. Business owners want to see people like themselves."
+              "Genuine customer faces and stories made newer banks feel accountable. Business owners want to see people like themselves."
             ]
           ]
         },
@@ -1144,8 +1144,8 @@
               "One shape works as the logo, a card texture and a layout motif, so the brand looks consistent even with very little copy."
             ],
             [
-              "Real people up front",
-              "Testimonials from real business types (a farmer, a baker) answer “is this bank for someone like me?” before the founder has to ask."
+              "Actual people up front",
+              "Testimonials from everyday business types (a farmer, a baker) answer “is this bank for someone like me?” before the founder has to ask."
             ]
           ],
           "imgs": [
@@ -1176,7 +1176,7 @@
             {
               "n": 12,
               "t": "3. Proof from people like you",
-              "d": "A testimonial carousel with faces, star ratings and real business types closes the page on trust, right before the footer."
+              "d": "A testimonial carousel with faces, star ratings and everyday business types closes the page on trust, right before the footer."
             }
           ],
           "img_rows": [
@@ -1253,7 +1253,7 @@
             ],
             [
               "What I'd do differently",
-              "Test with real small business owners earlier. I relied on a design-language audit; a few interviews would have sharpened the copy and the order of the sections."
+              "Test with actual small business owners earlier. I relied on a design-language audit; a few interviews would have sharpened the copy and the order of the sections."
             ],
             [
               "What's next",
@@ -1353,7 +1353,7 @@
         {
           "id": "moodboard",
           "label": "Mood board",
-          "title": "Soft texture, real skin, one colour story.",
+          "title": "Soft texture, natural skin, one colour story.",
           "p": [
             "Before drawing anything, I gathered references for how the brand should feel. Three threads ran through them: the sheen and colour of plum satin, dainty pieces shown on the body rather than on a plain background, and small brands that use a single line drawing across their packaging."
           ],
@@ -1425,7 +1425,7 @@
         {
           "id": "decisions",
           "label": "Design decisions",
-          "title": "Delicate lines, warm colour, real women.",
+          "title": "Delicate lines, warm colour, everyday women.",
           "moments": [
             {
               "n": 2,
@@ -1781,7 +1781,7 @@
               "Generating picnic and lifestyle scenes with Nano Banana Pro let me show the brand in context in hours, not days. The craft still had to come from the logo and dielines."
             ],
             [
-              "Test with real buyers",
+              "Test with actual buyers",
               "Next time I'd put the boxes in front of a few young candle buyers to check whether the colours alone really communicate each scent."
             ],
             [
@@ -1821,7 +1821,7 @@
           "title": "Gifts you make, not buy.",
           "p": [
             "I wanted sending something online to feel like giving a handmade gift: the paper, the handwriting, the way it's wrapped and the moment it's opened.",
-            "Giftlet is a clickable prototype of that idea. I designed it end to end and built it with AI, so every gift can be made, sent and opened for real."
+            "Giftlet is a clickable prototype of that idea. I designed it end to end and built it with AI, so every gift can be made, sent and opened in practice."
           ],
           "note": "Clickable prototype. The AI drafting is simulated, and gifts live in the link and on your device. There are no accounts and no backend.",
           "img_rows": [
@@ -1970,15 +1970,15 @@
           "title": "Designed and built with AI.",
           "p": [
             "I built Giftlet with GitHub Copilot as a working prototype rather than a set of screens, because the feeling lives in the motion and the opening.",
-            "Building it for real changed the design. Packing the whole gift into the link meant there was no server to lose it, and sizing every gift to its container meant the sender and the recipient see exactly the same thing."
+            "Building it properly changed the design. Packing the whole gift into the link meant there was no server to lose it, and sizing every gift to its container meant the sender and the recipient see exactly the same thing."
           ]
         },
         {
           "id": "next",
           "label": "What's next",
-          "title": "If it became a real product.",
+          "title": "If it became a full product.",
           "bullets": [
-            "Connect a real model for drafting and test whether people keep or rewrite its words",
+            "Connect a live model for drafting and test whether people keep or rewrite its words",
             "Test the reveal with recipients: does opening it feel like a gift?",
             "Let friends add to a memory wall from their own phones",
             "Reminders for birthdays and time capsules that unlock"
@@ -2154,9 +2154,9 @@
         {
           "id": "next",
           "label": "What's next",
-          "title": "If it became a real product.",
+          "title": "If it became a live product.",
           "bullets": [
-            "Send the change as a real link the client can open",
+            "Send the change as a shareable link the client can open",
             "Test the wording with freelancers and their clients",
             "Connect invoicing so approved extras land on the bill"
           ]
@@ -2310,7 +2310,7 @@
         {
           "id": "outcome",
           "label": "Outcome",
-          "title": "3rd prize, and real users.",
+          "title": "3rd prize, and actual users.",
           "p": [
             "Smart Vault won 3rd prize at the GenAI Hackathon 2026. It runs as a macOS app, with a web version for snippets and meetings.",
             "It didn't stay a hackathon project. More than 25 PMs across Adobe's B2B enterprise team now use it in their day-to-day work, and engineers, designers and people from other teams have picked it up too."
