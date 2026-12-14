@@ -230,6 +230,25 @@ def short_txt(t, n=110):
     return t if len(t) <= n else t[:n].rsplit(" ", 1)[0] + "…"
 
 
+def drop_cover_dupe(html, cover):
+    """Removes the first body image when it is the same picture as the cover."""
+    m = re.search(r'<figure[^>]*>\s*<img[^>]*src="([^"]+)"[^>]*>\s*</figure>|<p>\s*<img[^>]*src="([^"]+)"[^>]*>\s*</p>', html)
+    if not (m and cover):
+        return html
+    src = m.group(1) or m.group(2)
+    try:
+        from PIL import Image
+        def sig(f):
+            im = Image.open(f).convert("L").resize((16, 16))
+            px = list(im.getdata()); avg = sum(px) / len(px)
+            return [v > avg for v in px]
+        a, c = sig(f"{ROOT}{src}"), sig(f"{ROOT}{cover}")
+    except Exception:
+        return html
+    same = sum(x == y for x, y in zip(a, c)) / len(a)
+    return html[:m.start()] + html[m.end():] if same > .9 else html
+
+
 def blog_post_page(i, b, allp):
     cover = ""
     if b.get("cover") and os.path.exists(f"{ROOT}{b['cover']}"):
@@ -252,7 +271,7 @@ def blog_post_page(i, b, allp):
   </header>
   {cover}
   <div class="bp-body">
-{md_html(b["body"])}
+{drop_cover_dupe(md_html(b["body"]), b.get("cover"))}
   </div>
 </article>
 {nx}"""
