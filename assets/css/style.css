@@ -1299,7 +1299,7 @@ html.embed,.embed body{background:transparent!important}
 .es-stage{position:relative;top:-1vh;height:min(86vh,860px);aspect-ratio:2/3;max-width:94vw;animation:dpop .6s cubic-bezier(.3,1.4,.5,1) both}
 .es-legs{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(4px 6px 5px rgba(0,0,0,.3))}
 .es-canvas{position:absolute;left:9.3%;right:9.3%;top:6.4%;bottom:33.5%;display:flex;align-items:flex-end;justify-content:center;z-index:2}
-.es-canvas img{display:block;min-height:0;max-width:100%;max-height:100%;border:10px solid #fffdf6;outline:3px solid var(--k,#16150f);box-shadow:6px 10px 22px rgba(0,0,0,.4);opacity:0;transform:scale(.97);transition:opacity .35s,transform .35s}
+.es-canvas img{display:block;min-height:0;max-width:100%;max-height:100%;border:8px solid #fffdf6;outline:1.5px solid var(--k,#16150f);box-shadow:6px 10px 22px rgba(0,0,0,.3);opacity:0;transform:scale(.97);transition:opacity .35s,transform .35s}
 .es-canvas img.in{opacity:1;transform:none}
 .es-cap{position:absolute;left:0;right:0;top:73.5%;text-align:center;z-index:2}
 .es-cap span{display:inline-block;background:#fffdf6;color:var(--k,#16150f);border:2.5px solid var(--k,#16150f);border-radius:10px;padding:2px 14px;font:600 clamp(16px,2.6vh,24px)/1.3 'Caveat','Segoe Print',cursive;transform:rotate(-1.5deg)}
