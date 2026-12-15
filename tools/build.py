@@ -298,6 +298,8 @@ def adobe_story(cs):
             body += '<div class="st-figs">' + "".join(f"<div><b>{e(n)}</b><span>{e(l)}</span></div>" for n, l in sec["figs"]) + "</div>"
         if sec.get("list"):
             body += '<dl class="st-list">' + "".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in sec["list"]) + "</dl>"
+        if sec.get("steps"):
+            body += '<ol class="st-steps">' + "".join(f"<li><b>{e(a)}</b><span>{e(b)}</span></li>" for a, b in sec["steps"]) + "</ol>"
         if sec.get("bullets"):
             body += '<ul class="st-bullets">' + "".join(f"<li>{e(b)}</li>" for b in sec["bullets"]) + "</ul>"
         if sec.get("links"):

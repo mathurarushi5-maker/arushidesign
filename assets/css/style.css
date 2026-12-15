@@ -2441,3 +2441,11 @@ html[data-theme="cottage"] .adobe-cs .bp-body .cs-callout { background: #f6dcd2;
   mask-image:linear-gradient(to right,transparent,#000 64px,#000 calc(100% - 64px),transparent),linear-gradient(to bottom,transparent,#000 64px,#000 calc(100% - 64px),transparent);
   mask-composite:intersect}
 @media (max-width:760px){.blogpage main::before{inset:0 4px}}
+
+.st-steps { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; padding: 0; margin: 28px 0 0; }
+.st-steps li { counter-increment: step; position: relative; display: flex; flex-direction: column; gap: 6px; }
+.st-steps li::before { content: counter(step); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; margin-bottom: 8px; font: 700 15px var(--mono); background: var(--tint, var(--lime)); border: 2px solid var(--ink); position: relative; z-index: 1; }
+.st-steps li:not(:last-child)::after { content: ""; position: absolute; top: 18px; left: 44px; right: -14px; height: 2px; background: var(--ink); opacity: .35; }
+.st-steps b { font-size: 18px; line-height: 1.2; }
+.st-steps span { font-size: 15px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 760px) { .st-steps { grid-template-columns: 1fr; gap: 18px; } .st-steps li { padding-left: 54px; min-height: 40px; } .st-steps li::before { position: absolute; left: 0; top: 0; margin: 0; } .st-steps li:not(:last-child)::after { top: 40px; bottom: -18px; left: 18px; right: auto; width: 2px; height: auto; } }
