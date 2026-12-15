@@ -13,6 +13,11 @@
     try {
       cs.innerHTML = await unlock(pass);
       cs.hidden = false; form.hidden = true;
+      const steps = cs.querySelector('.st-steps');
+      if (steps && 'IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        steps.classList.add('anim');
+        new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { steps.classList.add('go'); o.disconnect(); } }, { threshold: .4 }).observe(steps);
+      }
       sessionStorage.setItem('adobe-pw', pass);
     } catch (_) {
       err.hidden = false; sessionStorage.removeItem('adobe-pw'); pw.select();
