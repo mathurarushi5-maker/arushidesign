@@ -871,12 +871,13 @@ def gallery_page():
 <div class="es" id="es" hidden aria-label="Artwork on an easel">
   <div class="es-stage">
     <svg class="es-legs" viewBox="0 0 300 450" aria-hidden="true">
-      <g stroke-linecap="round"><path d="M150 190 L150 430" stroke="#16150f" stroke-width="14"/><path d="M150 190 L150 430" stroke="#9c6a40" stroke-width="8"/>
-      <path d="M70 20 L28 440" stroke="#16150f" stroke-width="18"/><path d="M70 20 L28 440" stroke="#b98355" stroke-width="12"/>
-      <path d="M230 20 L272 440" stroke="#16150f" stroke-width="18"/><path d="M230 20 L272 440" stroke="#b98355" stroke-width="12"/>
-      <path d="M44 372 L256 372" stroke="#16150f" stroke-width="14"/><path d="M44 372 L256 372" stroke="#9c6a40" stroke-width="8"/></g>
-      <rect x="24" y="298" width="252" height="16" rx="6" fill="#b98355" stroke="#16150f" stroke-width="3.5"/>
-      <rect x="96" y="10" width="108" height="18" rx="6" fill="#b98355" stroke="#16150f" stroke-width="3.5"/>
+      <g stroke-linecap="round"><path d="M150 190 L150 430" stroke="#16150f" stroke-width="8" stroke-opacity=".7"/><path d="M150 190 L150 430" stroke="#9c6a40" stroke-width="5.5"/>
+      <path d="M70 20 L28 440" stroke="#16150f" stroke-width="11" stroke-opacity=".7"/><path d="M70 20 L28 440" stroke="#b98355" stroke-width="8"/><path d="M68.6 30 L31 430" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+      <path d="M230 20 L272 440" stroke="#16150f" stroke-width="11" stroke-opacity=".7"/><path d="M230 20 L272 440" stroke="#b98355" stroke-width="8"/><path d="M228.6 30 L269 430" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+      <path d="M44 372 L256 372" stroke="#16150f" stroke-width="8" stroke-opacity=".7"/><path d="M44 372 L256 372" stroke="#9c6a40" stroke-width="5.5"/></g>
+      <rect x="24" y="298" width="252" height="12" rx="3" fill="#b98355" stroke="#16150f" stroke-opacity=".7" stroke-width="1.5"/>
+      <rect x="96" y="10" width="108" height="13" rx="3" fill="#b98355" stroke="#16150f" stroke-opacity=".7" stroke-width="1.5"/>
+      <g fill="#9c6a40" stroke="#16150f" stroke-opacity=".6" stroke-width="1"><circle cx="70" cy="304" r="2.4"/><circle cx="230" cy="304" r="2.4"/><circle cx="150" cy="16.5" r="2.4"/></g>
     </svg>
     <div class="es-canvas"><img id="esImg" alt=""></div>
     <div class="es-cap"><span id="esCap"></span></div>
