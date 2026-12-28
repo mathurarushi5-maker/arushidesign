@@ -2040,7 +2040,7 @@ html[data-theme="cottage"] #work.wz-on .wz{display:block}
 :root[data-theme="cottage"] .marquee::before{content:"";position:absolute;left:0;right:0;top:7px;bottom:7px;border-top:2px dashed #c0623f;border-bottom:2px dashed #c0623f;pointer-events:none}
 :root[data-theme="cottage"] .marquee b{color:#c0623f;font-size:.7em;align-self:center}
 :root[data-theme="cottage"] .hero{min-height:82svh;padding-bottom:12vh}
-:root[data-theme="cottage"] .hero .hint{bottom:4vh}
+:root[data-theme="cottage"] .hero .hint{bottom:4vh;transform:translateY(14px)}
 /* Cottage contact: flower garden */
 .cg{display:none}
 :root[data-theme="cottage"] .contact{padding-bottom:300px;overflow:hidden}
