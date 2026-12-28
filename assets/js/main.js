@@ -261,6 +261,31 @@ addEventListener("pointerdown", (e) => {
   }
 });
 
+// cottage: a light trail of petals follows the flower cursor
+{
+  const C = ["#fbf3e0", "#f4a6bd", "#f5e2a0", "#cfdcb8"];
+  let x = 0, y = 0, last = 0, active = false;
+  addEventListener("pointermove", (e) => {
+    if (document.documentElement.dataset.theme !== "cottage" || matchMedia("(prefers-reduced-motion: reduce)").matches || e.pointerType !== "mouse") {
+      active = false;
+      return;
+    }
+    const dx = e.clientX - x, dy = e.clientY - y, now = performance.now();
+    const trailX = active ? dx : 0;
+    const trailY = active ? dy : 0;
+    x = e.clientX;
+    y = e.clientY;
+    if (active && (now - last < 38 || Math.hypot(dx, dy) < 9)) return;
+    active = true;
+    last = now;
+    const p = document.createElement("i");
+    p.className = "cpetal cpetal-trail";
+    p.style.cssText = `left:${x - 5}px;top:${y - 7}px;background:${C[(Math.random() * C.length) | 0]};--x:${-trailX * .12 + (Math.random() - .5) * 10}px;--y:${8 + trailY * .05 + Math.random() * 14}px;--r:${(Math.random() - .5) * 180}deg`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1000);
+  }, { passive: true });
+}
+
 document.querySelectorAll(".st-car").forEach(c => {
   const t = c.querySelector(".st-track");
   const go = d => t.scrollBy({ left: d * t.clientWidth * .8, behavior: "smooth" });
