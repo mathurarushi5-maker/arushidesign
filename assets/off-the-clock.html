@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-room="cottage">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -464,14 +464,15 @@ html[data-theme="cottage"]:not(.inroom) #trCharG{display:none}
 .tr-back2,.tr-back{font-family:var(--script);font-weight:600;font-size:24px;border:2px solid #17130F;background:var(--cream);color:#17130F;border-radius:999px;padding:2px 16px 4px;cursor:pointer;margin:0 0 18px;}
 .tr-backrow{position:sticky;top:10px;z-index:50;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 16px;margin:18px 0 14px;padding:8px 12px;border-radius:22px;background:var(--cream);background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);}
 .tr-backrow .styles{margin:0;}
-.tr-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto;}
+.tr-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;width:100%;}
+.tr-room-controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;max-width:100%;margin-left:auto;}
 .tr-auto{font-family:var(--script);font-weight:600;font-size:24px;border:2px solid #17130F;background:var(--cream);color:#17130F;border-radius:999px;padding:2px 16px 4px;cursor:pointer;pointer-events:auto;box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .15s;}
 .tr-auto:hover{transform:translateY(-2px);}
 .tr-auto[aria-pressed=true]{background:#17130F;color:var(--cream);}
 .tr-auto:focus-visible,.tr-back:focus-visible{outline:3px dashed #2233FF;outline-offset:3px;}
 .tr-autowrap{position:relative;display:inline-block;pointer-events:auto;}
-.tr-autotip{position:absolute;right:0;top:calc(100% + 12px);width:min(270px,70vw);background:#17130F;color:#F4F0E6;font-family:var(--sans);font-weight:400;font-size:14px;line-height:1.45;padding:10px 14px;border-radius:12px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none;}
-.tr-autotip::before{content:"";position:absolute;right:26px;top:-6px;width:12px;height:12px;background:#17130F;transform:rotate(45deg);border-radius:2px;}
+.tr-autotip{position:absolute;left:0;top:calc(100% + 12px);width:min(270px,70vw);background:#17130F;color:#F4F0E6;font-family:var(--sans);font-weight:400;font-size:14px;line-height:1.45;padding:10px 14px;border-radius:12px;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .18s,transform .18s,visibility .18s;pointer-events:none;}
+.tr-autotip::before{content:"";position:absolute;left:26px;top:-6px;width:12px;height:12px;background:#17130F;transform:rotate(45deg);border-radius:2px;}
 .tr-autowrap:hover .tr-autotip,.tr-autowrap:focus-within .tr-autotip{opacity:1;visibility:visible;transform:none;}
 .tr-back{margin:0;pointer-events:auto;box-shadow:0 5px 0 rgba(0,0,0,.18);}
 #exitLeaf{transform-box:fill-box;transform-origin:0 50%;transition:transform .7s cubic-bezier(.3,1.2,.5,1);}
@@ -589,8 +590,9 @@ body.s-dreamy .rx3,body.s-lib .rx3,body.s-dreamy #rxFloor,body.s-lib #rxFloor,bo
 .rx3 .rxSw{animation:rxSwing 6s ease-in-out infinite alternate}
 .rx3 .rxSw.b{animation-duration:7.5s;animation-delay:-2s}.rx3 .rxSw.c{animation-duration:5.2s;animation-delay:-3.5s}
 @keyframes rxSwing{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-.rx3 .rxBig{transform-box:fill-box;transform-origin:50% 100%;animation:rxBig 7s ease-in-out infinite alternate}
-@keyframes rxBig{from{transform:rotate(-1deg)}to{transform:rotate(1.2deg)}}
+/* Use SVG coordinates, not the leaf bounds, to keep the stem fixed in its pot. */
+.rx3 .rxBig{transform-box:view-box;animation:rxBig 9s ease-in-out infinite alternate}
+@keyframes rxBig{from{transform:rotate(-.65deg)}to{transform:rotate(.65deg)}}
 .rx3 .rxHeart{transform-box:fill-box;transform-origin:50% 0;animation:rxSwing 4s ease-in-out infinite alternate}
 .night .rxWarm{opacity:0}
 @media (prefers-reduced-motion:reduce){.rx3 *{animation:none!important}}
@@ -653,10 +655,25 @@ html[data-room="cottage"] h1{font-family:'Fraunces','Instrument Serif',Georgia,s
 html[data-room="cottage"] .lede{font-family:'Fraunces',Georgia,serif;color:#6b5240;font-size:clamp(18px,1.9vw,24px);line-height:1.3;}
 html[data-room="cottage"] .tr-auto,html[data-room="cottage"] .tr-back{background:#fbf3df;color:#33271c;border:2px solid #6a4528;box-shadow:0 4px 0 #a8743f;}
 html[data-room="cottage"] .tr-auto[aria-pressed=true]{background:#c0623f;color:#fbf3df;}
-html[data-room="cottage"] .tr-theme[aria-pressed=true]{background:#cfdcb8;color:#33271c;}
+/* One icon-only switch: the cottage itself stays the same. */
+.tr-time-toggle{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;align-items:center;justify-items:center;flex:none;width:88px;height:44px;padding:3px;gap:0;border:2px solid #6a4528;border-radius:999px;background:#fbf3df;color:#694c33;box-shadow:0 4px 0 #a8743f;cursor:pointer;transition:transform .15s,background .25s;}
+.tr-time-toggle::before{content:"";position:absolute;left:3px;top:3px;bottom:3px;width:38px;border:1px solid #a8743f;border-radius:999px;background:#f5e2a0;transition:transform .25s ease,background .25s;}
+.tr-time-toggle svg{position:relative;z-index:1;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
+.tr-time-toggle .time-sun{color:#925119;}
+.tr-time-toggle .time-moon{color:#776b83;}
+.tr-time-toggle[aria-checked=true]{background:#dedcf0;}
+.tr-time-toggle[aria-checked=true]::before{transform:translateX(40px);background:#44466d;border-color:#44466d;}
+.tr-time-toggle[aria-checked=true] .time-sun{color:#786e67;}
+.tr-time-toggle[aria-checked=true] .time-moon{color:#fff5d4;}
+.tr-time-toggle:hover{transform:translateY(-2px);}
+.tr-time-toggle:focus-visible{outline:3px solid #8c2f4b;outline-offset:4px;}
+@media (prefers-reduced-motion:reduce){.tr-time-toggle,.tr-time-toggle::before{transition:none;}}
 html[data-room="cottage"] svg#room{border:3px solid #6a4528!important;box-shadow:0 8px 0 #a8743f;}
 html[data-room="cottage"] svg#room{filter:saturate(.72) brightness(.92)!important}
-html[data-room="cottage"] .lt-day,html[data-room="cottage"] .rxWarm,html[data-room="cottage"] #golden{opacity:.25!important}
+html[data-room="cottage"] svg#room:not(.night) :is(.lt-day,.rxWarm,#golden){opacity:.25!important}
+html[data-room="cottage"] svg#room.night :is(.lt-day,.rxWarm,#golden){opacity:0!important;}
+html[data-room="cottage"] svg#room.night #tint{fill:#25284d;opacity:.48;}
+html[data-room="cottage"] svg#room.night #cotFlowers{filter:brightness(.62) saturate(.8);}
 /* cottage me: green cardigan, purple trousers, brown hair, glasses */
 .cg{display:none}
 html[data-room="cottage"] .cg{display:inline}
@@ -719,7 +736,7 @@ html[data-room="cottage"] .chip,html[data-room="cottage"] .vibe{background:#fbf3
     
   </div>
 
-  <div class="tr-backrow"><div class="tr-actions"><span class="tr-autowrap"><button class="tr-auto" id="auto" type="button" aria-pressed="true" aria-describedby="autoTip">autoplay: on</button><span class="tr-autotip" id="autoTip" role="tooltip">With autoplay on, I wander to the next corner when you’ve been idle for a bit. Anything you click takes over.</span></span><button class="tr-auto tr-theme" id="roomTheme" type="button" aria-pressed="false" title="Switch the room look">room: night</button><button class="tr-back" id="trBack" type="button">← back to the portfolio</button></div></div>
+  <div class="tr-backrow"><div class="tr-actions"><span class="tr-autowrap"><button class="tr-auto" id="auto" type="button" aria-pressed="true" aria-describedby="autoTip">autoplay: on</button><span class="tr-autotip" id="autoTip" role="tooltip">With autoplay on, I wander to the next corner when you’ve been idle for a bit. Anything you click takes over.</span></span><div class="tr-room-controls"><button class="tr-time-toggle" id="roomTheme" type="button" role="switch" aria-label="Night mode" aria-checked="false" title="Switch to night"><svg class="time-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg class="time-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.8 15.1A9 9 0 0 1 8.9 3.2 9 9 0 1 0 20.8 15.1Z"/></svg></button><button class="tr-back" id="trBack" type="button">← back to the portfolio</button></div></div></div>
   <div class="roomwrap" id="wrap">
   <svg id="room" viewBox="0 0 1600 760" role="img" aria-label="A cutaway room with four corners: a reading nook, a poetry desk, a painting easel and an AI tinkering desk. A small character walks between them.">
     <defs>
@@ -1070,7 +1087,7 @@ html[data-room="cottage"] .chip,html[data-room="cottage"] .vibe{background:#fbf3
     </g>
 
     <!-- CHARACTER -->
-    <g id="char" data-tip="that’s me (placeholder)"></g>
+    <g id="char" data-tip="Hi, I am Arushi"></g>
 
     <!-- night tint + glows -->
     <g class="deco">
@@ -1843,15 +1860,15 @@ bind('#char',function(n){
   world.before(wl);
   el('rect',{x:262,y:334,width:150,height:10,rx:4,fill:'#E2B47C'},wl);
   el('path',{d:'M274 344v16M400 344v16',fill:'none'},wl);
-  mug(286,334,PINK_L,'scorpio','pink scorpio mug (swap for your real ones)',false,wl);
-  mug(324,334,'#fff','dots','mug #2: polka dots',false,wl);
-  mug(362,334,YEL_L,'smile','mug #3: a smiley one',false,wl);
+  mug(286,334,PINK_L,'scorpio','Pink Scorpio mug',false,wl);
+  mug(324,334,'#fff','dots','Polka-dot mug',false,wl);
+  mug(362,334,YEL_L,'smile','Smiley mug',false,wl);
   mug(782,592,PINK_L,'heart','coffee on the poetry desk',true,$('#o_desk')).id='deskMug';
   mug(1180,588,'#fff','dots','coffee for painting hours',true,$('#o_easel'));
   mug(1466,592,PURPLE_L,'scorpio','night-shift coffee',true,$('#o_ai'));
 
   (function(){
-    var g=el('g',{class:'thing',transform:'translate(398 334)','data-tip':'a tiny scorpion stands guard. (subtle, as promised)'},wl);
+    var g=el('g',{class:'thing',transform:'translate(398 334)','data-tip':'Tiny scorpion'},wl);
     el('ellipse',{cx:0,cy:-6,rx:9,ry:5,fill:'#3B2A66'},g);
     el('path',{d:'M-8 -7Q-18 -8 -14 -18Q-10 -26 -2 -22',fill:'none','stroke-width':4,class:'wig'},g);
     el('path',{d:'M-2 -22l5 2-4 3',fill:'#FFE27A','stroke-width':1.8},g);
@@ -1870,11 +1887,11 @@ bind('#char',function(n){
     lines.forEach(function(l,i){var ts=el('tspan',{x:0,y:y0+i*fs*1.05},t);ts.textContent=l;});
     g.addEventListener('click',function(){g.classList.remove('go');void g.getBoundingClientRect();g.classList.add('go');});
   }
-  poster(388,228,76,94,2,'#fff',BLUE,['soft heart,','strong','spine.'],17,'quote #2 (your real quotes go here)');
-  poster(806,214,96,126,-2,PURPLE_L,INK,['small','steps','count.'],24,'quote #3 (your real quotes go here)');
-  poster(1346,206,68,96,0,PINK_L,INK,['bloom','where','you’re','planted.'],16,'quote #4 (your real quotes go here)');
+  poster(388,228,76,94,2,'#fff',BLUE,['soft heart,','strong','spine.'],17,'Soft heart, strong spine.');
+  poster(806,214,96,126,-2,PURPLE_L,INK,['small','steps','count.'],24,'Small steps count.');
+  poster(1346,206,68,96,0,PINK_L,INK,['bloom','where','you’re','planted.'],16,'Bloom where you’re planted.');
   (function(){
-    var g=el('g',{transform:'translate(1490 226) rotate(0)',class:'swing thing','data-tip':'quote #5 with a rainbow (your real quote goes here)'},$('#o_wall'));
+    var g=el('g',{transform:'translate(1490 226) rotate(0)',class:'swing thing','data-tip':'Good things take time.'},$('#o_wall'));
     el('rect',{x:-52,y:-68,width:104,height:136,fill:'#fff','stroke-width':2.5},g);
     el('rect',{x:-12,y:-76,width:24,height:12,fill:'#F2C14E',opacity:.9,stroke:'none'},g);
     ['#F28FA8','#FFE27A','#9FD9A5','#7DB7FF','#B79AF0'].forEach(function(c,i){var r=38-i*6;el('path',{d:'M'+(-r)+' -6A'+r+' '+r+' 0 0 1 '+r+' -6',fill:'none',stroke:c,'stroke-width':6,'stroke-linecap':'butt'},g);});
@@ -2015,7 +2032,7 @@ bind('#char',function(n){
     o.addEventListener('click',function(e){e.stopPropagation();S.lastInput=performance.now();m.classList.remove('dart');void m.getBoundingClientRect();m.classList.add('dart');sparkle(x,y-20,6,['#fff','#F9C6D8','#FFE27A']);});
   }
   // framed butterfly painting on the wall
-  var fr=el('g',{transform:'translate(960 352) rotate(0)',class:'swing thing','data-tip':'one of my butterflies (swap in a real painting)'},$('#o_wall'));
+  var fr=el('g',{transform:'translate(960 352) rotate(0)',class:'swing thing','data-tip':'Butterfly painting'},$('#o_wall'));
   el('rect',{x:-34,y:-44,width:68,height:88,fill:'#fff','stroke-width':3.5},fr);
   el('rect',{x:-26,y:-36,width:52,height:72,fill:'#F4EAFE','stroke-width':1.5},fr);
   var inner=el('g',{transform:'translate(0 -2) scale(.4)'},fr); butterfly(inner,'#B79AF0','#F9C6D8',false);
@@ -2025,11 +2042,20 @@ bind('#char',function(n){
 // clock
 (function(){var hh=$('#hHand'),mm=$('#mHand');function tick(){var d=new Date();mm.setAttribute('transform','rotate('+(d.getMinutes()*6+d.getSeconds()*.1)+')');hh.setAttribute('transform','rotate('+((d.getHours()%12)*30+d.getMinutes()*.5)+')');}tick();setInterval(tick,1000);})();
 // day / night
-function setNight(v){
-  S.night=v; setOutfit(v?'pj':'day'); if(S.arrivedAt||true){say(v?'pj time.':'back to jeans.',{ttl:1800});} svg.classList.toggle('night',v); page.classList.toggle('night-on',v);
-  var vb=$('#vibe');if(vb)vb.setAttribute('aria-pressed',v?'true':'false');
+var timeToggle=$('#roomTheme');
+function setNight(v,save){
+  S.night=!!v; svg.classList.toggle('night',S.night); page.classList.toggle('night-on',S.night);
+  timeToggle.setAttribute('aria-checked',String(S.night));
+  timeToggle.title=S.night?'Switch to day':'Switch to night';
+  if(save!==false){try{localStorage.setItem('roomDayNight',S.night?'night':'day');}catch(e){}}
+  if(window.__refreshRoomLighting)window.__refreshRoomLighting();
+  var vb=$('#vibe');if(vb)vb.setAttribute('aria-pressed',S.night?'true':'false');
 }
-window.__setNight=setNight;window.__S=S;var vbtn=$('#vibe');if(vbtn)vbtn.addEventListener('click',function(){S.lastInput=performance.now();setNight(!S.night);});
+window.__setNight=setNight;window.__S=S;
+timeToggle.addEventListener('click',function(){S.lastInput=performance.now();setNight(!S.night);});
+var vbtn=$('#vibe');if(vbtn)vbtn.addEventListener('click',function(){S.lastInput=performance.now();setNight(!S.night);});
+var savedNight=false;try{savedNight=localStorage.getItem('roomDayNight')==='night';}catch(e){}
+setNight(savedNight,false);
 $('#roomArt').addEventListener('click',function(){});
 // window click: hot rect is above; add small invisible window hit
 (function(){var w=el('rect',{x:552,y:180,width:200,height:250,fill:'transparent',class:'thing','data-tip':'click the window'},svg.querySelector('#hots').parentNode);
@@ -2301,10 +2327,10 @@ requestAnimationFrame(frame);
       el('image',{href:href,x:0,y:0,width:1600,height:763,preserveAspectRatio:'none'},m);
       hit(x,y,w,h,tip,function(r){g.classList.add('on');m.classList.remove('go');void m.getBoundingClientRect();m.classList.add('go');clearTimeout(g._t);g._t=setTimeout(function(){g.classList.remove('on');m.classList.remove('go');},1600);if(line)cheer(r,line);});
     }
-    swing(358,176,80,100,398,176,'quote #2 (your real quotes go here)','soft heart, strong spine.');
-    swing(766,150,100,126,816,150,'quote #3 (your real quotes go here)','small steps count.');
-    swing(1320,154,76,104,1358,154,'quote #4 (your real quotes go here)','bloom where you’re planted.');
-    swing(1408,154,110,144,1463,154,'quote #5 with a rainbow (your real quote goes here)','good things take time.');
+    swing(358,176,80,100,398,176,'Soft heart, strong spine.','soft heart, strong spine.');
+    swing(766,150,100,126,816,150,'Small steps count.','small steps count.');
+    swing(1320,154,76,104,1358,154,'Bloom where you’re planted.','bloom where you’re planted.');
+    swing(1408,154,110,144,1463,154,'Good things take time.','good things take time.');
     swing(1144,268,92,140,1190,268,'♏ the scorpion constellation','♏ scorpio season.');
     [[954,176],[1018,176],[1085,176],[1150,176],[1213,176]].forEach(function(p,i){
       swing(p[0],p[1],64,64,p[0]+32,p[1],'one of my memories (placeholder)',i===2?'a memory goes here.':'');
@@ -2373,7 +2399,7 @@ requestAnimationFrame(frame);
     el('path',{d:'M530 177H760',fill:'none',stroke:'#C99A66','stroke-width':2},ex);
     [528,762].forEach(function(x){el('circle',{cx:x,cy:177,r:6,fill:'#C99A66'},ex);});
     // wall to-do list (click a line to tick it off)
-    var td=el('g',{transform:'translate(298 352) rotate(-2) scale(.6)','data-tip':'Sample to-do list. Click a line to tick it.',style:'pointer-events:auto;cursor:pointer'},ex);
+    var td=el('g',{transform:'translate(298 352) rotate(-2) scale(.6)','data-tip':'To-do list',style:'pointer-events:auto;cursor:pointer'},ex);
     el('rect',{x:0,y:0,width:116,height:132,rx:4,fill:'#FFF9DC'},td);
     el('rect',{x:36,y:-7,width:44,height:14,rx:3,fill:'#F4B3A3',stroke:'none'},td);
     var tt=el('text',{x:58,y:27,'text-anchor':'middle','font-family':'Caveat,Segoe Print,cursive','font-weight':700,'font-size':22,fill:'#17130F',stroke:'none'},td); tt.textContent='to do';
@@ -2388,7 +2414,7 @@ requestAnimationFrame(frame);
     });
     // big corner monsteras
     function corner(x,flip){
-      var g=el('g',{class:'rxBig',style:'transform-origin:'+x+'px 740px'},ex), d=flip?-1:1;
+      var g=el('g',{class:'rxBig',style:'transform-origin:'+x+'px 700px;animation-delay:'+(flip?'-4s':'0s')},ex), d=flip?-1:1;
       [[-4*d,-50,-40*d,.9],[30*d,-80,42*d,.9],[-16*d,-110,-25*d,1],[22*d,-125,22*d,1],[2,-150,2,1]].forEach(function(l,i){
         var lx=x+l[0]*(l[0]?1:1), ly=740+l[1]-30;
         el('path',{d:'M'+x+' 700Q'+(x+l[0]*.3)+' '+(ly+60)+' '+lx+' '+ly,fill:'none',stroke:INK,'stroke-width':6},g);
@@ -2509,28 +2535,26 @@ requestAnimationFrame(frame);
     function phase(h){return h<5.5||h>=20?'night':h<8?'dawn':h<12?'morning':h<16.5?'afternoon':h<19?'golden':'dusk';}
     var QUIPS={dawn:'early light, early coffee.',morning:'good reading light.',afternoon:'perfect painting hours.',golden:'golden hour. the best light of the day.',dusk:'time to wind down, soon pyjamas.',night:'pyjamas and poems time.'};
     var SKY={dawn:'#FFD6C4',morning:'#CFE8FF',afternoon:'#BFE6FF',golden:'#FFD0A0',dusk:'#C9B3EE'};
-    var sky=$('#sky'), sun=$('#sun'), manual=false, lastPhase=null;
+    var sky=$('#sky'), sun=$('#sun');
     function applyTime(){
       var d=now(), h=d.getHours()+d.getMinutes()/60, ph=phase(h);
       var tstr=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
       hit.setAttribute('data-tip','it’s '+tstr+' where you are · click me');
-      if(ph!==lastPhase){
-        lastPhase=ph;
-        if(!manual){ if(typeof setNight==='function' && S.night!==(ph==='night'))setNight(ph==='night'); }
-        sky.style.fill=(ph==='night')?'':SKY[ph];
-      }
-      // the sun travels across the window between 6am and 7pm
-      var u=Math.min(1,Math.max(0,(h-6)/13)), dx=-60+120*u, dy=118*(1-4*Math.pow(u-.5,2))*-1+118*0+ (u<=0||u>=1?0:0);
-      var height=118*(1-Math.pow(2*u-1,2)); sun.style.transform='translate('+(dx).toFixed(1)+'px,'+(112-height).toFixed(1)+'px)';
+      // The clock stays real, but lighting follows the visitor's chosen day/night mode.
+      sky.style.fill=S.night?'':(SKY[ph]||SKY.afternoon);
+      // Keep daylight visible even if the visitor chooses day after dark.
+      var daylightHour=ph==='night'?12:h;
+      var u=Math.min(1,Math.max(0,(daylightHour-6)/13)), dx=-60+120*u;
+      var height=118*(1-Math.pow(2*u-1,2));
+      sun.style.transform=S.night?'':'translate('+(dx).toFixed(1)+'px,'+(112-height).toFixed(1)+'px)';
     }
     function sweep(){
       var d=now(), sec=d.getSeconds()+d.getMilliseconds()/1000;
       sH.setAttribute('transform','rotate('+(sec*6).toFixed(1)+')');
     }
+    window.__refreshRoomLighting=applyTime;
     applyTime(); setInterval(applyTime,20000); setInterval(sweep,200); sweep();
-    window.__applyRoomTime=function(h){window.__roomClockOverride=h;lastPhase=null;manual=false;applyTime();};
-    // if you flip day/night by clicking the window, stop auto-switching
-    var win=document.querySelector('rect.thing[data-tip="click the window"]'); if(win)win.addEventListener('click',function(){manual=true;});
+    window.__applyRoomTime=function(h){window.__roomClockOverride=h;applyTime();};
     function tellTime(){
       var d=now(), h=d.getHours()+d.getMinutes()/60;
       say('it’s '+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'. '+QUIPS[phase(h)],{ttl:3800});
@@ -2945,20 +2969,6 @@ if(window.ResizeObserver)new ResizeObserver(post).observe(sec);addEventListener(
 <script src="js/otc-cottage.js?v=8"></script>
 <script>
 (function(){
-  var h=document.documentElement,b=document.getElementById('roomTheme');
-  function set(v,save){
-    if(v==='cottage')h.setAttribute('data-room','cottage');else h.removeAttribute('data-room');
-    b.setAttribute('aria-pressed',v==='cottage'?'true':'false');
-    b.textContent='room: '+(v==='cottage'?'cottage':'night');
-    if(save){try{localStorage.setItem('roomLook',v)}catch(e){}}
-  }
-  var saved='night';try{saved=localStorage.getItem('roomLook')||'night'}catch(e){}
-  set(saved);
-  var rm=document.getElementById('room');
-  function day(){if(h.getAttribute('data-room')==='cottage'&&rm&&rm.classList.contains('night')&&window.__setNight){window.__S.auto=window.__S.auto;window.__setNight(false);}}
-  if(rm)new MutationObserver(day).observe(rm,{attributes:true,attributeFilter:['class']});
-  b.addEventListener('click',function(){setTimeout(day,50);});
-  b.addEventListener('click',function(){set(h.getAttribute('data-room')==='cottage'?'night':'cottage',true);});
   function flowers(){
     var J=(parent&&parent.JA_PLANTS)||window.JA_PLANTS;
     if(!J)return false;
